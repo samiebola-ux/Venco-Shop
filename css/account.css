@@ -1,0 +1,165 @@
+/* Account group — Notifications (12:1668, 13:1752) and Venco Support (13:2098, 24:5908, 25:6164).
+   Values are the Figma file's own. */
+
+.acc { display: flex; flex-direction: column; }
+
+/* Page header (13:1769 / 12:1690 / 13:2172): 40px status bar, 16 gap, 36px row, 16 bottom padding */
+.acc-top {
+  position: sticky; top: 0; z-index: 5; background: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 16px;
+}
+.acc-top .status-bar, .acc .status-bar.sb-40 { height: 40px; }
+.acc-row { width: 353px; max-width: calc(100% - 40px); display: flex; align-items: center; justify-content: space-between; }
+.acc-row .lead { display: flex; align-items: center; gap: 12px; }
+.acc-row h1 { font: 600 16px/32px var(--font-sora); letter-spacing: -.32px; color: var(--ink); white-space: nowrap; }
+
+/* Bottom strip that holds the home indicator (pt 10, sits 0.37 above the frame bottom) */
+.acc-foot { position: sticky; bottom: 0; z-index: 4; margin-top: auto; background: #fff; padding: 10px 0 .37px; display: flex; flex-direction: column; align-items: center; }
+
+/* Lime icon tile (12:1678 / 25:6279): 70 × 70, swoosh vector rotated 60°, white 44 disc */
+.lime-tile { position: relative; flex-shrink: 0; width: 70px; height: 70px; border-radius: 21px; background: var(--lime); overflow: clip; }
+.lime-tile .swoosh {
+  position: absolute; left: calc(50% - .86px); top: calc(50% + 25.51px); transform: translate(-50%, -50%);
+  width: 132.162px; height: 126.262px; display: flex; align-items: center; justify-content: center;
+}
+.lime-tile .swoosh img { flex: none; width: 86.53px; height: 102.649px; transform: rotate(60deg); }
+.lime-tile .disc {
+  position: absolute; left: calc(50% - .5px); top: 50%; transform: translate(-50%, -50%);
+  width: 44px; height: 44px; border-radius: 98.214px; background: #fff; overflow: clip;
+}
+.lime-tile .disc img { position: absolute; }
+
+/* ── Notifications ─────────────────────────────────────────── */
+.nt-empty { width: 353px; max-width: calc(100% - 40px); margin: 133px auto 0; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.nt-empty .copy { width: 100%; height: 71px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.nt-empty h2 { width: 100%; font: 600 18px/32px var(--font-sora); letter-spacing: -.36px; color: var(--ink); }
+.nt-empty p { width: 299px; font: 400 14px/22px var(--font-inter); color: #757575; }
+
+.nt-list { width: 353px; max-width: calc(100% - 40px); margin: 14px auto 0; padding-bottom: 24px; display: flex; flex-direction: column; gap: 14px; }
+.nt {
+  position: relative; display: flex; gap: 16px; align-items: flex-start; padding: 15px; width: 100%; /* Figma strokes sit inside: 16 − 1 */
+  background: #fff; border: 1px solid #eaeaed; border-radius: 12px; cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.nt.unread { background: #f7ffea; border-color: #c9dda6; }
+.nt .tile { position: relative; flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px; background: #efeff1; }
+.nt .tile.dark, .nt.unread .tile { background: var(--green-500); }
+.nt .tile > img { position: absolute; left: 6px; top: 6.52px; width: 20px; height: 20px; }
+.nt .tile .dot { position: absolute; left: 24px; top: -2px; width: 8px; height: 8px; border-radius: 75px; background: var(--orange); display: none; }
+.nt.unread .tile .dot { display: block; }
+.nt .body { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+.nt .txt { display: flex; flex-direction: column; gap: 12px; height: 31px; } /* Figma rounds trimmed boxes: 10 + 12 + 9 */
+.nt h3 { font: 500 14px/32px var(--font-inter); letter-spacing: -.28px; color: var(--ink); }
+.nt.unread h3 { font-weight: 600; }
+.nt .txt p { font: 400 13px/22px var(--font-inter); color: #313131; white-space: nowrap; }
+/* long lines end in an ellipsis inside the card; trim swapped for negative margins so descenders survive the clip */
+.nt .txt h3, .nt .txt p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-box: none; }
+.nt .txt h3 { margin-block: -10.9px; }
+.nt .txt p { margin-block: -6.27px; }
+.nt .meta { height: 9px; display: flex; align-items: center; gap: 8px; font: 400 12px/18px var(--font-inter); white-space: nowrap; }
+/* ellipsis text: trimmed with margins instead of text-box (cap 0.727em → (18 − 8.73) / 2) */
+.nt .meta > span, .nt .meta > a { margin-block: -4.64px; overflow: hidden; text-overflow: ellipsis; }
+.nt .meta .ago { color: #757575; }
+.nt .meta i { width: 4px; height: 4px; border-radius: 40px; background: var(--ink); opacity: .2; flex-shrink: 0; }
+.nt .meta a { font-weight: 500; color: #679a0f; }   /* Figma 13:1947 */
+
+/* "More" popover from the kebab button */
+.nt-pop[hidden] { display: none; }
+.nt-more { position: relative; }
+.nt-pop {
+  position: absolute; right: 0; top: 44px; z-index: 6; min-width: 180px; padding: 6px;
+  background: #fff; border: 1px solid #eaeaed; border-radius: 12px; box-shadow: 0 10px 30px rgba(16, 24, 40, .12);
+  display: flex; flex-direction: column;
+}
+.nt-pop button, .nt-pop a { text-align: left; padding: 10px 12px; border-radius: 8px; font: 500 14px/18px var(--font-inter); color: var(--ink); }
+.nt-pop button:hover, .nt-pop a:hover { background: #f2f4f7; }
+
+/* ── Help & Support ────────────────────────────────────────── */
+.sp-body { width: 353px; max-width: calc(100% - 40px); margin: 14px auto 0; padding-bottom: 24px; display: flex; flex-direction: column; gap: 24px; }
+.sp-body > h2 { width: 100%; font: 600 16px/32px var(--font-sora); letter-spacing: -.32px; color: var(--ink); }
+
+.faqs { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.faq {
+  display: flex; flex-direction: column; gap: 16px; padding: 19px; width: 100%; text-align: left; /* 20 − 1px inside stroke */
+  background: #fff; border: 1px solid #eaeaed; border-radius: 12px; cursor: pointer;
+}
+.faq.h95 { height: 95px; }
+.faq h3 { font: 600 14px/32px var(--font-inter); letter-spacing: -.28px; color: var(--ink); }
+.faq p { font: 400 13px/20px var(--font-inter); color: #313131; }
+/* Figma rounds the cap-trimmed boxes to whole pixels (12 / 10 / 29 / 12) */
+.sp-body > h2 { height: 12px; }
+.faq h3 { height: 10px; }
+.faq p { height: 29px; }
+.cta > span { height: 12px; }
+.faq.closed { height: auto; }
+.faq.closed p { display: none; }
+
+.cta {
+  display: flex; align-items: center; justify-content: center; width: 100%; padding: 20px; border-radius: 8px;
+  background: var(--lime); color: var(--green-500); font: 600 16px/normal var(--font-sora); text-align: center; white-space: nowrap;   /* Figma 18:5771: lime, green text */
+}
+
+/* Variant 24:5908 — dark hero, grey page */
+.sp2 { background: #f8f8f8; }
+.sp2-hero { position: relative; flex-shrink: 0; height: 275px; margin-top: -5px; background: var(--green-500); overflow: clip; }
+.sp2-hero .pattern-rows {
+  position: absolute; left: calc(50% + .13px); top: calc(50% - .09px); transform: translate(-50%, -50%);
+  width: 458.749px; display: flex; flex-direction: column; gap: 4.634px;
+}
+.sp2-hero .pattern-rows img { width: 458.749px; height: 101.284px; }
+.sp2-hero .status-bar { position: absolute; left: 0; top: 5px; }
+.sp2-close { position: absolute; left: 20px; top: 61px; width: 36px; height: 36px; border-radius: 112.5px; background: #07443e; display: grid; place-items: center; }
+.sp2-close img { width: 20px; height: 20px; }
+.sp2-hero h1 {
+  position: absolute; left: 20px; top: 163px; transform: translateY(-50%);
+  font: 600 28px/40px var(--font-sora); letter-spacing: -.56px; color: #fff; white-space: nowrap;
+}
+.sp2 .faqs { position: relative; z-index: 1; width: 353px; max-width: calc(100% - 40px); margin: -48px auto 0; gap: 12px; }
+.sp2 .faq p { font-size: 12px; }
+.sp2-foot { position: sticky; bottom: 0; z-index: 4; margin-top: auto; padding-top: 24px; background: #f8f8f8; display: flex; flex-direction: column; align-items: center; }
+.sp2-foot .cta { width: 353px; max-width: calc(100% - 40px); margin-bottom: 11px; } /* 743 + 52 → 11 above the indicator strip */
+.sp2-foot .acc-foot { position: static; width: 100%; background: #f8f8f8; }
+
+/* Sheet over the variant (25:6164): 80% black + 5px blur, 508px white sheet */
+.sp3 { overflow: clip; }
+.sp3 .bdrop { pointer-events: none; user-select: none; display: flex; flex-direction: column; flex: 1; }
+.dim { position: absolute; inset: 0; z-index: 10; background: rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.sheet-sp {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 11; height: 508px;
+  background: #fff; border-radius: 24px 24px 0 0; overflow: clip;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 52px;
+  animation: sp-in .28s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes sp-in { from { transform: translateY(40%); opacity: .6; } }
+.sheet-sp .handle { position: absolute; left: calc(50% - .5px); top: 11px; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 100px; background: #e2e3e5; }
+.sheet-sp .home-indicator { position: absolute; left: 0; bottom: .37px; }
+.sheet-sp form { width: 353px; max-width: calc(100% - 40px); display: flex; flex-direction: column; align-items: center; gap: 44px; }
+.sheet-sp .intro { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.sheet-sp .copy { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.sheet-sp h2 { width: 100%; font: 600 20px/32px var(--font-sora); letter-spacing: -.4px; color: var(--ink); }
+.sheet-sp .copy p { width: 100%; font: 400 15px/26px var(--font-inter); color: #757575; }
+.sheet-sp textarea {
+  display: block; width: 100%; height: 88px; padding: 15px; resize: none; margin: 0;
+  background: #fff; border: 1px solid #e1e1e1; border-radius: 12px; outline: none;
+  font: 500 14px/18px var(--font-inter); letter-spacing: -.28px; color: var(--ink);
+}
+/* placeholder sits on the cap-trimmed line (18px line → 4.64px half-leading) like the Figma text box */
+.sheet-sp textarea { padding-top: calc(15px - 4.64px); }
+.sheet-sp textarea::placeholder { color: #919191; }
+.sheet-sp textarea:focus { border-color: var(--green-500); }
+.sheet-sp .send { display: flex; align-items: center; justify-content: center; width: 100%; padding: 22px 20px; border-radius: 12px; background: var(--lime); color: var(--green-500); font: 600 16px/normal var(--font-sora); text-align: center; white-space: nowrap; }
+.sheet-sp .send[disabled] { opacity: .6; cursor: default; }
+.sheet-sp form { position: relative; }
+.sheet-sp .sent { display: none; position: absolute; left: 0; right: 0; top: 318px; font: 500 12px/16px var(--font-inter); color: #679a0f; text-align: center; } /* under the field, no layout shift */
+.sheet-sp.is-sent .sent { display: block; }
+/* whole-pixel trimmed boxes as in the file (15 / 37 / 12) */
+.sheet-sp h2 { height: 15px; }
+.sheet-sp .copy p { height: 37px; }
+.sheet-sp .send > span { height: 12px; }
+
+/* In-page support sheet over the plain Help & Support page (18:5775): same sheet as 25:6164 */
+.sp-sheet[hidden] { display: none; }
+.sp-sheet .dim { position: fixed; }
+.sp-sheet .sheet-sp { position: fixed; left: 50%; right: auto; width: 100%; max-width: 393px; transform: translateX(-50%); }
+@keyframes sp-in-c { from { transform: translate(-50%, 40%); opacity: .6; } }
+.sp-sheet .sheet-sp { animation-name: sp-in-c; }

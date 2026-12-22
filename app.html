@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resident App · Venco Shop</title>
+<script>
+  // On a phone the app is already phone-sized: skip the frame and open it directly.
+  if (Math.min(screen.width, innerWidth) < 760) location.replace("screens/home.html" + location.search);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green: #11302d; --lime: #c1f16d; --ink: #16191b; --muted: #6e7377; --line: #e4e7e3; --bg: #eef0ec; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  .stage { height: 100%; display: grid; grid-template-columns: minmax(260px, 340px) auto minmax(260px, 340px); align-items: center; justify-content: center; gap: 64px; padding: 24px; }
+
+  /* the device: 393 × 852 screen in a 12px bezel, scaled to fit the window height */
+  .device { --s: 1; width: calc(417px * var(--s)); height: calc(876px * var(--s)); position: relative; }
+  .frame { position: absolute; left: 0; top: 0; width: 417px; height: 876px; transform: scale(var(--s)); transform-origin: 0 0;
+    padding: 12px; border-radius: 64px; background: #0e1514;
+    box-shadow: inset 0 0 0 2px #2b3533, 0 0 0 1px rgba(0,0,0,.06), 0 40px 80px -30px rgba(17,48,45,.45), 0 18px 36px -18px rgba(0,0,0,.35); }
+  .frame::before, .frame::after { content: ""; position: absolute; right: -3px; width: 3px; border-radius: 0 3px 3px 0; background: #1d2725; }
+  .frame::before { top: 190px; height: 92px; }
+  .frame::after { top: 120px; height: 44px; left: -3px; right: auto; border-radius: 3px 0 0 3px; }
+  iframe { display: block; width: 393px; height: 852px; border: 0; border-radius: 52px; background: #fff; }
+
+  .side h1 { font: 700 28px/1.15 "Sora", sans-serif; letter-spacing: -.02em; margin: 14px 0 10px; }
+  .side p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 500; }
+  .back:hover { color: var(--ink); }
+  .back svg { width: 16px; height: 16px; }
+  .k { display: inline-block; font: 600 11px/1 "Inter"; color: var(--green); background: var(--lime); padding: 5px 8px; border-radius: 6px; }
+  .tips { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .tips li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 13.5px; color: var(--ink); }
+  .tips i { width: 28px; height: 28px; border-radius: 8px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font: 600 12px "Sora"; font-style: normal; color: var(--green); }
+  .acts { display: grid; gap: 8px; }
+  .acts a, .acts button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line);
+    font: 500 14px "Inter"; color: var(--ink); cursor: pointer; text-align: left; transition: border-color .15s; }
+  .acts a:hover, .acts button:hover { border-color: var(--green); }
+  .acts a.on { border-color: var(--green); }
+  .acts small { color: var(--muted); font-size: 12.5px; }
+  .acts h2 { font: 600 13px "Inter"; color: var(--muted); margin: 0 0 4px; }
+
+  /* public Vercel link: just the phone (29 Nov 2026, Samuel); the side panels stay on the local dev server */
+  .pub .side > :not(.back), .pub .acts { display: none; }
+  .pub .stage { grid-template-columns: auto; }
+  .pub .side { position: fixed; left: 32px; top: 28px; }
+  @media (max-width: 1100px) { .stage { grid-template-columns: auto minmax(240px, 300px); gap: 40px; } .acts { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<script>if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.body.classList.add("pub");</script>
+<div class="stage">
+  <aside class="side">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All platforms</a>
+    <h1>Resident App</h1>
+    <p>The app running at real phone size. Tap through it the way a resident would.</p>
+    <ol class="tips">
+      <li><i>1</i><span>Pick a store or category and add a few items.</span></li>
+      <li><i>2</i><span>Check out with the Venco wallet, delivery or pickup.</span></li>
+      <li><i>3</i><span>Open the Merchant Portal in another tab to accept the order, then watch tracking update here.</span></li>
+    </ol>
+  </aside>
+
+  <div class="device" id="device"><div class="frame"><iframe id="app" name="app" title="Venco Shop Resident App" src="screens/home.html"></iframe></div></div>
+
+  <aside class="acts">
+    <h2>Jump to</h2>
+    <a href="screens/home.html" target="app">Homepage <small>Shop</small></a>
+    <a href="screens/stores-near-you.html" target="app">Stores near you <small>Swift</small></a>
+    <a href="screens/scheduled-stores.html" target="app">Scheduled stores <small>24–48 hr</small></a>
+    <a href="screens/cart.html" target="app">Cart <small>Checkout</small></a>
+    <a href="screens/orders.html" target="app">Orders <small>Tracking</small></a>
+    <a href="merchant/index.html" target="_blank" rel="noopener">Merchant Portal <small>New tab ↗</small></a>
+  </aside>
+</div>
+<script>
+  (function () {
+    var dev = document.getElementById("device"), app = document.getElementById("app");
+    app.name = "app";
+    // "Jump to" changes only the phone's screen; the page itself stays put (the Merchant Portal still opens a new tab)
+    document.querySelectorAll('.acts a[target="app"]').forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        app.contentWindow.location.href = new URL(a.getAttribute("href"), location.href).href;
+        document.querySelectorAll('.acts a[target="app"]').forEach(function (x) { x.classList.toggle("on", x === a); });
+      });
+    });
+    function fit() { var s = Math.min(1, (innerHeight - 48) / 876); dev.style.setProperty("--s", Math.max(.55, s).toFixed(4)); }
+    fit(); addEventListener("resize", fit);
+    // phones have overlay scrollbars: hide the desktop scrollbar inside the frame (same origin)
+    app.addEventListener("load", function () { try { var d = app.contentDocument, st = d.createElement("style"); st.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar{display:none}"; d.head.appendChild(st); } catch (e) {} });
+    // ?s=screens/cart.html opens that screen in the phone
+    var m = /[?&]s=([^&]+)/.exec(location.search); if (m && /^screens\/[\w.-]+(\?.*)?$/.test(decodeURIComponent(m[1]))) app.src = decodeURIComponent(m[1]);
+  })();
+</script>
+</body>
+</html>

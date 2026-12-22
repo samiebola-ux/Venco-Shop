@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Notifications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/account.css">
+<style>
+  /* Figma: "Notifications - Empty State" (12:1668). Bell 13:2288 sits at inset 28.84% 27.27% 25.71% of the 44 disc. */
+  .nt-empty .disc img { left: 12px; top: 12.69px; width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<main class="screen acc" data-node-id="12:1668">
+
+  <header class="acc-top">
+    <div class="status-bar"></div>
+    <div class="acc-row">
+      <div class="lead">
+        <a class="icon-btn" href="home.html" data-back aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Notifications</h1>
+      </div>
+    </div>
+  </header>
+
+  <section class="nt-empty">
+    <div class="lime-tile">
+      <span class="swoosh"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.53" height="102.649"></span>
+      <span class="disc"><img alt="" src="../assets/figma/378df7e7c284535841d0f9d3272c11074faf0cd4.svg" width="20" height="20"></span>
+    </div>
+    <div class="copy">
+      <h2 class="trim">No notification yet</h2>
+      <p class="trim">You do not have any notifications. You will get notified when you have any.</p>
+    </div>
+  </section>
+
+  <footer class="acc-foot"><div class="home-indicator"></div></footer>
+</main>
+<script src="../js/common.js"></script>
+<script>
+  document.querySelector("[data-back]").addEventListener("click", function (e) {
+    if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+  });
+</script>
+</body>
+</html>

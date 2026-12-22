@@ -1,0 +1,23 @@
+/* Bottom tab bar — Figma "Tab bar" (5168:8720 on 5168:8379), 393 × 71 + 22 px home indicator.
+   Shared by home.html (Shop), profile.html (Profile) and any other tab screen. Mark the current tab with
+   aria-current="page"; icons are the Figma SVGs used as masks so the active tab can switch to #0c0c0c. */
+.tabbar { position: sticky; bottom: 0; z-index: 5; margin-top: auto; background: #fff; }
+.tabbar .tb-row { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+.tabbar .tb-row::before { content: ""; display: block; height: 1px; background: #eef0f4; }
+.tabbar nav { display: grid; grid-template-columns: repeat(5, 1fr); }
+.tb { position: relative; height: 54px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 5px; color: #6b6f7b; -webkit-tap-highlight-color: transparent; }
+.tb .ico { position: relative; z-index: 1; width: 24px; height: 24px; flex: none; background: currentColor;
+  -webkit-mask: center / 24px 24px no-repeat; mask: center / 24px 24px no-repeat; }
+.tb .lbl { position: relative; z-index: 1; font: 400 12px/1.45 var(--font-inter); white-space: nowrap; }
+.tb .pill { position: absolute; left: 50%; top: 2px; width: 59px; height: 29px; transform: translateX(-50%); border-radius: 13.1px; background: #a7e0f7; display: none; }
+.tb[aria-current="page"] { color: #0c0c0c; }
+.tb[aria-current="page"] .pill { display: block; }
+.tb[aria-current="page"] .lbl { font-weight: 600; }
+.tb .new { position: absolute; z-index: 2; left: calc(50% + .5px); top: 1.2px; padding: 1px 4px; border-radius: 4px; background: #e88b2d; color: #fff; font: 600 8px/10px var(--font-inter); white-space: nowrap; }
+.tb:active .ico { transform: scale(.94); }
+.tabbar .home-indicator { height: 22px; }
+.tb--socials .ico { -webkit-mask-image: url("../assets/figma/tab-socials.svg"); mask-image: url("../assets/figma/tab-socials.svg"); }
+.tb--wallet .ico { -webkit-mask-image: url("../assets/figma/tab-wallet.svg"); mask-image: url("../assets/figma/tab-wallet.svg"); }
+.tb--home .ico { -webkit-mask-image: url("../assets/figma/tab-home.svg"); mask-image: url("../assets/figma/tab-home.svg"); }
+.tb--shop .ico { -webkit-mask-image: url("../assets/figma/tab-shop-on.svg"); mask-image: url("../assets/figma/tab-shop-on.svg"); }
+.tb--profile .ico { -webkit-mask-image: url("../assets/figma/tab-profile.svg"); mask-image: url("../assets/figma/tab-profile.svg"); }

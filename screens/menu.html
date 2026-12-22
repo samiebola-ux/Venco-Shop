@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/lists.css">
+<style>
+  /* Figma: "Venco Marketplace - Menu Bar" (4098:4477, over the 4098:3550 homepage; was 1:1454) — sheet 393 × 448 */
+  .menu { --sheet-h: 448px; }
+  .menu .sheet-body { position: absolute; left: 20px; top: 47px; gap: 32px; }
+  .bd-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<main class="screen sheet-screen menu" data-node-id="4098:4477">
+
+  <!-- Backdrop: the live homepage (4098:3550) drawn under the scrim, inert -->
+  <iframe class="bd-frame" src="home.html%3Fbg=1.html" tabindex="-1" aria-hidden="true" title=""></iframe>
+
+  <a class="scrim" href="home.html" data-close aria-label="Close menu"></a>
+
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <span class="handle"></span>
+    <div class="sheet-body">
+      <h2 class="sheet-title trim" id="menuTitle">Quick Access</h2>
+      <nav class="opts">
+        <a class="opt" href="orders.html" data-orders-entry>
+          <span class="ico"><img alt="" src="../assets/figma/1fef42f2cfc19c853b149a10cbf05c473e3db170.svg" width="20" height="20"><span class="cnt one"><span class="trim">2</span></span></span>
+          <span class="txt"><b class="trim">Orders</b><small class="trim">2 ongoing orders</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="notifications.html">
+          <span class="ico"><img alt="" src="../assets/figma/378df7e7c284535841d0f9d3272c11074faf0cd4.svg" width="20" height="20"><span class="cnt"><span class="trim">20</span></span></span>
+          <span class="txt"><b class="trim">Notifications</b><small class="trim">20 unreads</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="wallet.html">
+          <span class="ico" style="overflow:clip"><img alt="" src="../assets/figma/b55546efe0928280754563c69ab94393b338b4c0.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Venco Wallet</b><small class="trim" data-wallet-balance>Balance: ₦25,000</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="support.html">
+          <span class="ico" style="overflow:clip"><img alt="" src="../assets/figma/60650f118b91b39e77008ddc39c26db8e5ad5252.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Help &amp; Support</b><small class="trim">Venco support.</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+      </nav>
+    </div>
+    <div class="home-indicator"></div>
+  </section>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/orders-hub.js"></script>
+<script>
+  // Ad backdrop pattern: 5 columns × 4 tiles of the Figma "Vector" (1:1494).
+  document.querySelectorAll(".pattern > div").forEach(function (el) {
+    var col = '<div>' + Array(5).join('<img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969">') + '</div>';
+    el.innerHTML = Array(6).join(col);
+  });
+  // Tapping the dimmed backdrop closes the sheet (back to where we came from).
+  document.querySelector("[data-close]").addEventListener("click", function (e) {
+    if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+  });
+</script>
+</body>
+</html>

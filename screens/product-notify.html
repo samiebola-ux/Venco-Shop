@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- New screen (not in Figma): "Back-in-stock alert set" — sheet over product-out-of-stock.html (17:4655).
+     Sheet modelled on support-3.html (25:6276: 80% black + 5px blur, 24px-radius sheet, lime 70px tile,
+     20/32 Sora title, 15/26 grey copy, dark CTA) and the product reviews sheet (14:3282);
+     product row from the tracking order summary (Frame 1597884230). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Notify Me When Back in Stock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/product.css">
+<style>
+  .pn { min-height: max(852px, 100vh); overflow: clip; }
+  @media (min-width: 500px) { .pn { min-height: max(852px, calc(100vh - 48px)); } }
+  .pn .bdrop { pointer-events: none; user-select: none; display: flex; flex-direction: column; flex: 1; }
+
+  /* scrim + sheet — support-3 (25:6164 / 25:6276) */
+  .dim { position: absolute; inset: 0; z-index: 10; background: rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+  .nsheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 11;
+    background: #fff; border-radius: 24px 24px 0 0; overflow: clip;
+    display: flex; flex-direction: column; align-items: center; padding: 44px 0 49px;   /* Figma 93:18280 */
+    animation: pn-in .28s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes pn-in { from { transform: translateY(40%); opacity: .6; } }
+  .nsheet .handle { position: absolute; left: calc(50% - .5px); top: 11px; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 100px; background: #e2e3e5; }
+  .nsheet .home-indicator { position: absolute; left: 0; bottom: .37px; }
+  .nbody { width: 353px; max-width: calc(100% - 40px); display: flex; flex-direction: column; align-items: center; gap: 35px; }
+  .nbody > .acts { margin-top: -3px; }   /* 93:18292: product card → buttons 32px */
+  .intro { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+  .copy { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .copy h2 { width: 100%; font: 600 20px/32px var(--font-sora); letter-spacing: -.4px; color: var(--ink); }
+  .copy p { width: 100%; font: 400 15px/26px var(--font-inter); color: #757575; }
+
+  /* Lime icon tile (12:1678 / 25:6279) */
+  .lime-tile { position: relative; flex-shrink: 0; width: 70px; height: 70px; border-radius: 21px; background: var(--lime); overflow: clip; }
+  .lime-tile .swoosh { position: absolute; left: calc(50% - .86px); top: calc(50% + 25.51px); transform: translate(-50%, -50%); width: 132.162px; height: 126.262px; display: flex; align-items: center; justify-content: center; }
+  .lime-tile .swoosh img { flex: none; width: 86.53px; height: 102.649px; transform: rotate(60deg); }
+  .lime-tile .disc { position: absolute; left: calc(50% - .5px); top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 98.214px; background: #fff; overflow: clip; }
+  .lime-tile .disc img { position: absolute; left: 11.63px; top: 9.96px; width: 20.743px; height: 25.457px; }   /* 93:18286 location pin */
+
+  /* product row — order-summary item on the review-card grey (#F7F8F7) */
+  .prod { width: 100%; padding: 16px; border-radius: 12px; background: #f7f8f7; display: flex; align-items: center; gap: 12px; }
+  .thumb { position: relative; flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; border: .786px solid #e5e8ef; background: #fff; overflow: clip; }
+  .thumb .crop { position: absolute; left: calc(50% + .21px); top: calc(50% - .39px); transform: translate(-50%, -50%); width: 32.885px; height: 30.643px; overflow: hidden; }
+  .thumb .crop img { position: absolute; left: -14.77%; top: -21.95%; width: 143.18%; height: 153.66%; }
+  .prod .txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 12px; }
+  .prod h4 { margin-block: -3.91px; font: 500 14px/18px var(--font-inter); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .prod .meta { display: flex; align-items: center; gap: 6px; font: 400 12px/normal var(--font-inter); letter-spacing: -.24px; color: #757575; white-space: nowrap; }
+  .prod .meta i { width: 3px; height: 3px; border-radius: 100px; background: #757575; }
+  .prod .meta b { font-weight: 500; color: #e33516; }
+
+  .acts { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .acts .cta { width: 100%; flex: none; height: 56px; padding: 0 20px; }
+  .btn-link { font: 600 16px/normal var(--font-sora); color: var(--green-500); text-align: center; width: 100%; }
+</style>
+</head>
+<body>
+<main class="screen pd pn" data-node-id="93:18030" data-new-screen>
+
+  <div class="bdrop" aria-hidden="true" inert>
+    <header class="pd-hero">
+      <div class="pd-photo"><img style="left:0;top:0;width:100%;height:100%;object-fit:contain" alt="Rose Belle Serviettes (1ply)" src="../assets/stores/pricepally/rose-belle-serviettes.jpg"></div>
+      <div class="pd-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pd-strip"><span><img alt="" src="../assets/figma/b879267b067eb4f0ff93e94ada361d8fe0b85a3c.svg" width="10" height="10"><span class="trim">Delivery within 30-45mins</span></span></div>
+      <div class="status-bar"></div>
+      <nav class="pd-nav">
+        <a class="icon-btn" href="store.html" data-back aria-label="Back"><img alt="" src="../assets/figma/37a1937c64177bb1c33684a85481ad0d27a04234.svg" width="20" height="20"></a>
+        <div class="actions">
+          <button class="icon-btn" type="button" aria-label="Share"><img alt="" src="../assets/figma/1cd660a795dc4d16271bfb30411fab56fde3782e.svg" width="20" height="20"></button>
+          <a class="icon-btn" href="cart.html" aria-label="Cart"><img alt="" src="../assets/figma/d85d59256fb496b3b7ab23bf3cd117fb7e53a23e.svg" width="20" height="20"><span class="badge pd-badge" hidden>1</span></a>
+        </div>
+      </nav>
+    </header>
+  
+    <div class="pd-body">
+      <div class="pd-head">
+        <div class="pd-titlewrap">
+          <h1 class="pd-title trim w249">Rose Belle Serviettes (1ply)</h1>
+          <span class="pd-oos trim">Out of stock</span>
+        </div>
+        <div class="pd-seller">
+          <p class="trim">Sold by <b>PricePally</b></p>
+          <button class="pd-rating" type="button" data-open-sheet aria-label="4.5 stars, see reviews"><span class="trim">4.5</span><img alt="" src="../assets/figma/267756e6e7a3e035d83ada7a700aa5cae73cd4c2.svg" width="82.2362" height="13"></button>
+        </div>
+      </div>
+  
+      <div class="pd-buy">
+        <div class="stepper">
+          <button class="minus" type="button" aria-label="Decrease quantity"><img alt="" src="../assets/figma/b4714335f7170bc7f743d64ca11c9f68289e4ba1.svg" width="16" height="16"></button>
+          <output class="trim" aria-live="polite">1</output>
+          <button class="plus" type="button" aria-label="Increase quantity"><img alt="" src="../assets/figma/35deed24aafc5cf82ea34a38c1f4fb49f6385393.svg" width="16" height="16"></button>
+        </div>
+        <p class="pd-price trim">₦555</p>
+      </div>
+  
+      <div class="acc">
+        <img class="rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <section class="acc-sec" data-sec="size">
+          <button class="acc-hd" type="button" aria-expanded="false"><span class="trim">Size</span><span class="chev" aria-hidden="true"><span><img alt="" src="../assets/figma/490c4efa96d25d902d2024e92d49bf5d44cc26b2.svg" width="7.5" height="13.5"></span></span></button>
+          <div class="acc-body sizes"><button class="size" type="button" aria-pressed="false"><span class="trim">25ml</span></button><button class="size" type="button" aria-pressed="false"><span class="trim">50ml</span></button><button class="size" type="button" aria-pressed="false"><span class="trim">100ml</span></button></div>
+        </section>
+        <img class="rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <section class="acc-sec" data-sec="desc">
+          <button class="acc-hd" type="button" aria-expanded="false"><span class="trim">Product Description</span><span class="chev" aria-hidden="true"><span><img alt="" src="../assets/figma/490c4efa96d25d902d2024e92d49bf5d44cc26b2.svg" width="7.5" height="13.5"></span></span></button>
+          <p class="acc-body pd-desc trim">Rose Belle Serviettes are soft, absorbent 1-ply paper napkins for everyday meals and parties. Sold by PricePally, Lagos’ online grocery store.</p>
+        </section>
+        <img class="rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <section class="acc-sec last" data-sec="reviews">
+          <button class="acc-hd" type="button" aria-expanded="false"><span class="trim">Reviews <small>(4)</small></span><span class="chev" aria-hidden="true"><span><img alt="" src="../assets/figma/490c4efa96d25d902d2024e92d49bf5d44cc26b2.svg" width="7.5" height="13.5"></span></span></button>
+          <div class="acc-body rail reviews"><article class="rcard" data-open-sheet><div class="rrow"><div class="who"><span class="avatar"><span class="trim">AO</span></span><div class="who-txt"><h4>Amaka O.</h4><div class="who-meta"><img alt="" src="../assets/figma/56b0d8b519ed75aae008c36e109f5cfdfe64f9bb.svg" width="75.9103" height="12"><i></i><span class="trim">28 Sept</span></div></div></div><span class="verified"><span class="ic"><img alt="" src="../assets/figma/220efacce8170627ef998f02aec27193ac16f4db.svg" width="13.5" height="13.5"></span><span class="trim">Verified order</span></span></div><p class="rtext trim full">Rice arrived in 25 minutes and the rider was lovely. Exactly what I ordered.</p><button class="helpful" type="button" aria-pressed="false"><span class="lbl"><img alt="" src="../assets/figma/5db0a6bd71a894def2712ea38e30381f146ccc3b.svg" width="13.4405" height="12"><span class="trim">Helpful</span></span><i class="dot"></i><span class="n trim">1</span></button></article><article class="rcard" data-open-sheet><div class="rrow"><div class="who"><span class="avatar"><span class="trim">CM</span></span><div class="who-txt"><h4>Chidi M.</h4><div class="who-meta"><img alt="" src="../assets/figma/e565c0e7dc5b86b0d74caefecdeb8237cfeadac1.svg" width="75.9103" height="12"><i></i><span class="trim">16 Sept</span></div></div></div><span class="verified"><span class="ic"><img alt="" src="../assets/figma/220efacce8170627ef998f02aec27193ac16f4db.svg" width="13.5" height="13.5"></span><span class="trim">Verified order</span></span></div><p class="rtext trim">Chicken was fresh. Would love to see more cuts on the menu.</p><button class="helpful on" type="button" aria-pressed="true"><span class="lbl"><img alt="" src="../assets/figma/5db0a6bd71a894def2712ea38e30381f146ccc3b.svg" width="13.4405" height="12"><span class="trim">Helpful</span></span><i class="dot"></i><span class="n trim">1</span></button></article><article class="rcard fill" data-open-sheet><div class="top"><div class="rrow"><div class="who"><span class="avatar"><span class="trim">F3</span></span><div class="who-txt"><h4>Flat 3A</h4><div class="who-meta"><img alt="" src="../assets/figma/f269aefb8fdad9f498daf782d6e6cf9deb3349c1.svg" width="75.9103" height="12"><i></i><span class="trim">12 Sept</span></div></div></div><span class="verified"><span class="ic"><img alt="" src="../assets/figma/220efacce8170627ef998f02aec27193ac16f4db.svg" width="13.5" height="13.5"></span><span class="trim">Verified order</span></span></div><p class="rtext trim">Best eggs in the estate, honestly.</p></div><button class="helpful" type="button" aria-pressed="false"><span class="lbl"><img alt="" src="../assets/figma/5db0a6bd71a894def2712ea38e30381f146ccc3b.svg" width="13.4405" height="12"><span class="trim">Helpful</span></span><i class="dot"></i><span class="n trim">1</span></button></article></div>
+        </section>
+        <img class="rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+      </div>
+    </div>
+  
+    <footer class="pd-cta">
+      <div class="cta-row" data-mode="select" hidden><button class="cta select" type="button"><span class="trim">Select an Option</span></button></div>
+      <div class="cta-row" data-mode="notify"><a class="cta notify" href="product-notify.html"><img alt="" src="../assets/figma/177b6979fa8a5b0a7e688f14a9638ff4bae7fae4.svg" width="18.8065" height="20.2541"><span class="trim">Notify Me</span></a></div>
+      <div class="cta-row" data-mode="ready" hidden><button class="cta ghost add" type="button"><span class="trim">Add to cart</span></button><a class="cta" href="checkout.html"><span class="trim">Buy Now</span></a></div>
+      <div class="cta-row" data-mode="added" hidden><a class="cta" href="cart.html"><span class="trim">Proceed to Order</span><i class="dot"></i><span class="trim total">₦555</span></a></div>
+      <div class="home-indicator"></div>
+    </footer>
+  </div>
+
+  <a class="dim" href="product-out-of-stock.html" data-back aria-label="Close"></a>
+
+  <section class="nsheet" role="dialog" aria-modal="true" aria-labelledby="pnTitle">
+    <span class="handle"></span>
+    <div class="nbody">
+      <div class="intro">
+        <div class="lime-tile">
+          <span class="swoosh"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.53" height="102.649"></span>
+          <span class="disc"><img alt="" src="../assets/figma/755f5476d320a1036ce4fbf833e275d223431bc1.svg" width="20.7429" height="25.4571"></span>
+        </div>
+        <div class="copy">
+          <h2 class="trim" id="pnTitle">We’ll let you know</h2>
+          <p class="trim">You’ll get a notification as soon as this item is back in stock at PricePally</p>
+        </div>
+      </div>
+      <div class="prod">
+        <span class="thumb"><span class="crop"><img style="left:0;top:0;width:100%;height:100%;object-fit:contain" alt="" src="../assets/stores/pricepally/rose-belle-serviettes.jpg"></span></span>
+        <div class="txt">
+          <h4>Rose Belle Serviettes (1ply)</h4>
+          <div class="meta"><span class="trim">₦555</span><i></i><b class="trim">Out of stock</b></div>
+        </div>
+      </div>
+      <div class="acts">
+        <a class="cta" href="product-out-of-stock.html" data-back><span class="trim">Got it</span></a>
+        <a class="btn-link trim" href="product-out-of-stock.html" data-back data-alert-off>Turn off alert</a>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </section>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/resident-sync.js"></script>
+<script>
+  // RES-011: the alert is saved (VencoStore.restockAlert) so the product page shows it on when the resident comes back.
+  (function () {
+    var S = window.VencoStore; if (!S) return;
+    var pid = new URLSearchParams(location.search).get("p"), id = pid && S.catalog[pid] ? pid : "vas", it = S.catalog[id];
+    S.restockAlert(id, true);
+    var back = id === "vas" ? "product-out-of-stock.html" : "product.html?p=" + encodeURIComponent(id);
+    document.querySelectorAll("[data-back]").forEach(function (a) { a.setAttribute("href", back); });
+    document.querySelector(".copy p").textContent = "You’ll get a notification as soon as this item is back in stock at " + (it.store || "the store");
+    if (id !== "vas") {
+      document.querySelector(".prod h4").textContent = it.name;
+      document.querySelector(".prod .meta span").textContent = S.naira(it.price);
+      document.querySelector(".prod .thumb").innerHTML = S.thumb(id, 34);
+      document.querySelector(".prod .thumb").style.cssText = "display:grid;place-items:center";
+      var box = document.querySelector(".bdrop .pd-photo"), ph = box && box.querySelector("img");
+      if (ph) {
+        ph.src = S.src(it);
+        if (it.box) { var k = Math.min(202.829 / it.box[0], 189 / it.box[1]); box.style.width = (it.box[0] * k).toFixed(2) + "px"; box.style.height = (it.box[1] * k).toFixed(2) + "px"; ph.setAttribute("style", it.crop + ";filter:grayscale(1);opacity:.55"); }
+        else ph.setAttribute("style", "left:0;top:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1);opacity:.55");
+      }
+      var t = document.querySelector(".bdrop .pd-title"); if (t) t.textContent = it.name;
+    }
+    document.querySelector("[data-alert-off]").addEventListener("click", function () { S.restockAlert(id, false); S.toast("Alert turned off"); });
+  })();
+  document.querySelectorAll("[data-back]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+    });
+  });
+</script>
+</body>
+</html>

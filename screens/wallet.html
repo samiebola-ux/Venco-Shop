@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- New screen (not in Figma): Venco Wallet — balance and transaction history.
+     Modelled on: Orders header (orders-completed), dark-green hero + V pattern rows (support-2),
+     wallet copy "Balance: ₦…" (menu / checkout), filter chips (orders-completed),
+     Quick Access option rows (menu, css/lists.css .opt). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Venco Wallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/orders.css">
+<link rel="stylesheet" href="../css/lists.css">
+<style>
+  .wallet .o-body { gap: 32px; }
+
+  /* Balance card — #11302D with the support-2 hero pattern rows (#052B28 V marks) */
+  .wl-card { position: relative; overflow: clip; border-radius: 12px; background: var(--green-500); padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 28px; }
+  .wl-card .pattern-rows {
+    position: absolute; left: calc(50% + .13px); top: 50%; transform: translate(-50%, -50%);
+    width: 458.749px; display: flex; flex-direction: column; gap: 4.634px; pointer-events: none;
+  }
+  .wl-card .pattern-rows img { width: 458.749px; height: 101.284px; }
+  .wl-card > :not(.pattern-rows) { position: relative; }
+  .wl-bal { display: flex; flex-direction: column; gap: 20px; }
+  .wl-bal p { font: 400 13px/18px var(--font-inter); color: rgba(255, 255, 255, .7); }
+  .wl-bal h2 { font: 600 28px/40px var(--font-sora); letter-spacing: -.56px; color: #fff; white-space: nowrap; }
+  .wl-bal h2 small { font-size: 18px; letter-spacing: -.36px; color: rgba(255, 255, 255, .7); }
+  .wl-foot { display: flex; align-items: center; justify-content: space-between; }
+  .wl-id { font: 400 12px/18px var(--font-inter); color: rgba(255, 255, 255, .7); white-space: nowrap; }
+  .wl-id b { font-weight: 500; color: #fff; }
+  /* lime pill = .o-pill-btn with the promo-card colours (lime ground, green ink) */
+  .wl-fund { display: flex; align-items: center; gap: 6px; padding: 10px 14px 10px 12px; border-radius: 100px; background: var(--lime);
+    font: 600 13px/18px var(--font-inter); color: var(--green-500); white-space: nowrap; }
+  .wl-fund img { width: 16px; height: 16px; }
+
+  /* Transactions */
+  .tx { display: flex; flex-direction: column; gap: 20px; }
+  .tx-head h2 { font: 600 16px/32px var(--font-sora); letter-spacing: -.32px; color: var(--ink); }
+  /* chips — orders-completed filter chips */
+  .f-chips { display: flex; align-items: flex-start; gap: 8px; }
+  .f-chips button { display: flex; align-items: center; justify-content: center; padding: 10px 12px; border: 1px solid #e0e1e4; border-radius: 100px;
+    font: 400 13px/normal var(--font-inter); color: var(--ink); white-space: nowrap; }
+  .f-chips button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); font-weight: 500; color: #010101; }
+  .f-chips button:first-child { width: 65px; align-self: stretch; padding: 8px; }
+
+  .tx-day { display: flex; flex-direction: column; gap: 14px; }
+  .tx-day > h3 { font: 500 13px/18px var(--font-inter); color: #757575; }
+  .tx-day .opts { width: 100%; }
+  .tx-day .opt { width: 100%; }
+  .tx-day div.opt:active { border-color: #e3e8ec; }
+  .opt .amt { flex-shrink: 0; font: 600 14px/24px var(--font-inter); color: var(--ink); white-space: nowrap; }
+  .opt .amt.cr { color: #679a0f; }
+  .tx-empty { font: 400 14px/22px var(--font-inter); color: #757575; text-align: center; padding: 24px 0; }
+  .wallet [hidden] { display: none !important; }
+  .wl-pend { margin-top: -12px; display: flex; align-items: center; gap: 6px; font: 400 12px/16px var(--font-inter); color: rgba(255, 255, 255, .75); }
+  .wl-pend b { font-weight: 600; color: var(--lime); }
+  .wl-pend i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); flex: none; }
+  #txList { display: flex; flex-direction: column; gap: 20px; }
+</style>
+</head>
+<body>
+<main class="screen orders wallet" data-new-screen>
+
+  <header class="o-top">
+    <div class="status-bar"></div>
+    <div class="o-top-row">
+      <div class="o-title">
+        <a class="icon-btn" href="menu.html" onclick="if (history.length > 1) { history.back(); return false; }" aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Venco Wallet</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="o-body">
+    <section class="wl-card" aria-label="Wallet balance">
+      <div class="pattern-rows" aria-hidden="true">
+        <img alt="" src="../assets/figma/29bace1b2d233b31d46affe881ed61fc98511ff8.svg" width="458.749" height="101.284">
+        <img alt="" src="../assets/figma/3c1730853b45b6018038bda4b095a11beae5f972.svg" width="458.749" height="101.284">
+      </div>
+      <div class="wl-bal">
+        <p class="trim">Available balance</p>
+        <h2 class="trim" id="wlBal">₦25,000<small>.00</small></h2>
+      </div>
+      <p class="wl-pend" id="wlPend" hidden></p>
+      <div class="wl-foot">
+        <p class="wl-id trim">Wallet ID <b>VW-0048 1270</b></p>
+        <a class="wl-fund" href="fund-wallet.html%3Ffrom=wallet.html" id="wlFund"><img alt="" src="../assets/figma/35deed24aafc5cf82ea34a38c1f4fb49f6385393.svg" width="16" height="16"><span class="trim">Fund wallet</span></a>
+      </div>
+    </section>
+
+    <section class="tx">
+      <div class="tx-head"><h2 class="trim">Transactions</h2></div>
+      <div class="f-chips" id="chips">
+        <button type="button" data-f="all" aria-pressed="true"><span class="trim">All</span></button>
+        <button type="button" data-f="credit" aria-pressed="false"><span class="trim">Credit</span></button>
+        <button type="button" data-f="debit" aria-pressed="false"><span class="trim">Debit</span></button>
+      </div>
+
+      <div id="txList"></div>
+
+      <p class="tx-empty" id="txEmpty" hidden>No transactions here yet</p>
+    </section>
+  </div>
+
+  <div class="o-home"><div class="home-indicator"></div></div>
+</main>
+<script src="../js/pay.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  // Balance, pending charges and transactions come from the shared wallet (VencoStore.wallet(), RES-020).
+  // "Fund wallet" tops up in place by card (OTP) or bank transfer (js/pay.js); it never places an order.
+  (function () {
+    var S = VencoStore, F = "../assets/figma/", filter = "all";
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+    function esc(v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function day(ms) { var d = new Date(ms), t = new Date(); t.setHours(0, 0, 0, 0); var x = new Date(ms); x.setHours(0, 0, 0, 0); var n = Math.round((t - x) / 864e5); return n === 0 ? "Today" : n === 1 ? "Yesterday" : d.getDate() + " " + MON[d.getMonth()]; }
+    function tm(ms) { var d = new Date(ms), h = d.getHours(), m = d.getMinutes(); return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? "am" : "pm"); }
+    function row(x) {
+      var parts = String(x.label || "").split(" · "), title = parts[0] || (x.type === "credit" ? "Credit" : "Debit"), rest = parts.slice(1).join(" · ");
+      var order = /^Order /.test(title), refund = /refund/i.test(x.label || ""), top = /top-up/i.test(title);
+      var ico = refund ? "../assets/new/txn-refund.svg" : order ? F + "1fef42f2cfc19c853b149a10cbf05c473e3db170.svg" : /card/i.test(rest) ? F + "a63398b120d1bde338f11656d6e866855a863f29.svg" : /transfer/i.test(rest) ? F + "771a3278beb582c4dffc3f2b6818c7b7616cc5e6.svg" : F + "b55546efe0928280754563c69ab94393b338b4c0.svg";
+      var t = order ? "Order paid" : refund ? "Refund" : top ? "Wallet top-up" : title;
+      var sub = order ? (rest ? rest + " · " : "") + "#" + title.replace(/^Order /, "") : (rest || title);
+      var tag = order ? 'a href="order-details.html"' : "div";
+      return "<" + tag + ' class="opt" data-dir="' + x.type + '"><span class="ico" style="overflow:clip"><img alt="" src="https://venco-marketplace.vercel.app/screens/'&#32;+&#32;ico&#32;+&#32;'" width="20" height="20"></span>' +
+        '<span class="txt"><b class="trim">' + esc(t) + '</b><small class="trim">' + esc(sub) + " · " + tm(x.at) + "</small></span>" +
+        '<span class="amt trim' + (x.type === "credit" ? " cr" : "") + '">' + (x.type === "credit" ? "+ " : "– ") + S.naira(x.amount) + "</span></" + tag.split(" ")[0] + ">";
+    }
+    function paint() {
+      var w = S.wallet(), bal = document.getElementById("wlBal");
+      bal.innerHTML = S.naira(Math.floor(w.balance)) + "<small>.00</small>";
+      var live = S.orders().filter(function (o) { return /wallet/i.test(o.payment || "") && ["new", "accepted", "packed", "rider_assigned"].indexOf(o.status) > -1; }).length;
+      var pend = document.getElementById("wlPend"); pend.hidden = !w.pending;
+      pend.innerHTML = "<i></i><span>Pending charges <b>" + S.naira(w.pending || 0) + "</b> · " + live + (live === 1 ? " order" : " orders") + " in progress, refunded if declined</span>";
+      var groups = [], by = {};
+      (w.txns || []).slice().sort(function (a, b) { return b.at - a.at; }).forEach(function (x) {
+        if (filter !== "all" && x.type !== filter) return;
+        var k = day(x.at); if (!by[k]) { by[k] = []; groups.push(k); } by[k].push(x);
+      });
+      document.getElementById("txList").innerHTML = groups.map(function (k) { return '<div class="tx-day"><h3 class="trim">' + k + '</h3><div class="opts">' + by[k].map(row).join("") + "</div></div>"; }).join("");
+      document.getElementById("txEmpty").hidden = groups.length > 0;
+    }
+    var chips = document.querySelectorAll("#chips button");
+    chips.forEach(function (b) { b.addEventListener("click", function () { filter = b.dataset.f; chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); paint(); }); });
+    document.getElementById("wlFund").addEventListener("click", function (e) { if (!window.VencoPay) return; e.preventDefault(); VencoPay.topup({ onDone: paint }); });
+    document.addEventListener("wallet:change", paint); window.addEventListener("pageshow", paint); window.addEventListener("storage", function (e) { if (/wallet|orders/.test(e.key || "")) paint(); });
+    paint();
+  })();
+</script>
+</body>
+</html>

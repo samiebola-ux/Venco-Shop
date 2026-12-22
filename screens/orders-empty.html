@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Orders · Empty cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/orders.css">
+<style>
+  /* Figma: "Orders - empty carts" (9:9229) */
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 99.54px; }
+  .empty .art { position: relative; width: 70px; height: 70px; border-radius: 21px; background: var(--lime); overflow: clip; }
+  .empty .art .wave { position: absolute; left: calc(50% - .86px); top: calc(50% + 25.51px); width: 132.162px; height: 126.262px; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center; }
+  .empty .art .wave img { width: 86.53px; height: 102.649px; transform: rotate(60deg); flex: none; }
+  .empty .art .disc { position: absolute; left: calc(50% - .5px); top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 98.214px; background: #fff; overflow: clip; }
+  .empty .art .disc img { position: absolute; left: 10px; top: 10.69px; width: 24px; height: 24px; }
+  .empty .copy { height: 71px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .empty h2 { font: 600 18px/32px var(--font-sora); letter-spacing: -.36px; color: var(--ink); }
+  .empty p { width: 299px; font: 400 14px/22px var(--font-inter); color: #757575; }
+  .start { margin: 32px auto 0; width: 227px; display: flex; align-items: center; justify-content: center; padding: 18px 20px; border: 1px solid #dadede; border-radius: 8px;
+    font: 600 16px/normal var(--font-sora); color: var(--green-500); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="screen orders" data-node-id="9:9229">
+
+  <header class="o-top">
+    <div class="status-bar"></div>
+    <div class="o-top-row">
+      <div class="o-title">
+        <a class="icon-btn" href="home.html" onclick="if (history.length > 1) { history.back(); return false; }" aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Orders</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="o-body" style="gap:0">
+    <nav class="o-tabs" aria-label="Orders">
+      <a href="orders-empty.html" aria-current="page"><span class="trim">My Cart</span></a>
+      <a href="orders-ongoing.html"><span class="trim">Ongoing</span></a>
+      <a href="orders-completed.html"><span class="trim">Completed</span></a>
+    </nav>
+
+    <div class="empty">
+      <div class="art">
+        <span class="wave"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.5304" height="102.649"></span>
+        <span class="disc"><img alt="" src="../assets/figma/62af0ce37b60e9a95d2b6d150d15bbfb79e47a56.svg" width="24" height="24"></span>
+      </div>
+      <div class="copy">
+        <h2 class="trim">Your cart is empty</h2>
+        <p class="trim">Add items from any store and they'll wait here until you check out.</p>
+      </div>
+    </div>
+
+    <a class="start" href="home.html"><span class="trim">Start Shopping</span></a>
+  </div>
+
+  <div class="o-home"><div class="home-indicator"></div></div>
+</main>
+<script src="../js/common.js"></script>
+<script>if (VencoStore.totals().count) location.replace("saved-cart.html");</script>
+<script src="../js/orders-hub.js"></script>
+</body>
+</html>

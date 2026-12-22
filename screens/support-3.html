@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Venco Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/account.css">
+<style>
+  /* Figma: "Venco Support" (25:6164) — the 24:5908 screen under an 80% black + 5px blur scrim, sheet 25:6276 (393 × 508) */
+  .sheet-sp .disc img { left: 10px; top: 10.69px; width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<main class="screen acc sp2 sp3" data-node-id="25:6164">
+
+  <div class="bdrop" aria-hidden="true" inert>
+    <section class="sp2-hero">
+      <div class="pattern-rows" aria-hidden="true">
+        <img alt="" src="../assets/figma/29bace1b2d233b31d46affe881ed61fc98511ff8.svg" width="458.749" height="101.284">
+        <img alt="" src="../assets/figma/3c1730853b45b6018038bda4b095a11beae5f972.svg" width="458.749" height="101.284">
+        <img alt="" src="../assets/figma/8f9ff1af619caabe6cbdff7b0d8863bc0a66b40c.svg" width="458.749" height="101.284">
+        <img alt="" src="../assets/figma/334dbe8f0461edf630e857dd060860760ad40c91.svg" width="458.749" height="101.284">
+        <img alt="" src="../assets/figma/dd62bc5d325430e90f457f5315901e7cedf82f36.svg" width="458.749" height="101.284">
+        <img alt="" src="../assets/figma/e5b8a484da7684040adb62b5c535be292dbd670a.svg" width="458.749" height="101.284">
+      </div>
+      <!-- Light status bar (24:6074) — filled here, so common.js leaves it alone -->
+      <div class="status-bar sb-40" aria-hidden="true">
+        <div class="sb-time"><img alt="9:41" src="../assets/figma/8aa28d19a02b950da5021d6d3feaf8b7dd1bbbad.svg" width="34.584" height="15.72"></div>
+        <div class="sb-icons">
+          <img alt="" src="../assets/figma/b02b5f508b666dd1f7a3eaf5aa97cb1469254f53.svg" width="20.96" height="14.672">
+          <img alt="" src="../assets/figma/0f1f69562fde702806c824e59b2ad0d4adf0f557.svg" width="16.768" height="14.672">
+          <img alt="" src="../assets/figma/38903c596559679a210cc676a7e8ee2b27f1504d.svg" width="26.2" height="12.576">
+        </div>
+        <img class="sb-indicator" alt="" src="../assets/figma/98116a9e50f567ed6cf60b6eeeec15738e86388c.svg" width="6.288" height="6.288">
+      </div>
+      <span class="sp2-close">
+        <img alt="" src="../assets/figma/d88dd5a1e4951ba9d4db4b43120062131c9d9719.svg" width="20" height="20">
+      </span>
+      <h1 class="trim">Hello Samuel<br>How can we help?</h1>
+    </section>
+
+    <div class="faqs">
+      <div class="faq">
+        <h3 class="trim">Where is my order</h3>
+        <p class="trim">Check live status, timestamps, and your delivery code under the Orders tab.</p>
+      </div>
+      <div class="faq h95">
+        <h3 class="trim">How do refunds work?</h3>
+        <p class="trim">If a merchant can't fulfil your order, a refund starts automatically, no charge is ever taken twice.</p>
+      </div>
+      <div class="faq h95">
+        <h3 class="trim">My payment failed, was I charged?</h3>
+        <p class="trim">No. A declined payment never touches your balance; your cart stays exactly as it was.</p>
+      </div>
+    </div>
+
+    <footer class="sp2-foot">
+      <span class="cta"><span class="trim">Chat with Venco Support</span></span>
+      <div class="acc-foot"><div class="home-indicator"></div></div>
+    </footer>
+  </div>
+
+  <a class="dim" href="support-2.html" data-close aria-label="Close"></a>
+
+  <section class="sheet-sp" role="dialog" aria-modal="true" aria-labelledby="spTitle" data-node-id="25:6276">
+    <span class="handle"></span>
+    <form id="spForm" novalidate>
+      <div class="intro">
+        <div class="lime-tile">
+          <span class="swoosh"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.53" height="102.649"></span>
+          <span class="disc"><img alt="" src="../assets/figma/092537aff14f9e66b104ce64fa74ef746d54ee13.svg" width="24" height="24"></span>
+        </div>
+        <div class="copy">
+          <h2 class="trim" id="spTitle">Venco Support</h2>
+          <p class="trim">Kindly describe your issue and our representative will respond to you as early as possible</p>
+        </div>
+      </div>
+      <textarea id="spIssue" placeholder="Describe your issue" aria-label="Describe your issue"></textarea>
+      <p class="sent" role="status">Thanks, your message was received. We’ll reply within 24 hours.</p>
+      <button class="send" type="submit"><span class="trim">Send to support</span></button>
+    </form>
+    <div class="home-indicator"></div>
+  </section>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/support.js"></script>
+<script>
+  (function () {
+    document.querySelector("[data-close]").addEventListener("click", function (e) {
+      if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+    });
+    // Send to support: js/support.js (files a ticket for the Admin Support inbox)
+  })();
+</script>
+</body>
+</html>

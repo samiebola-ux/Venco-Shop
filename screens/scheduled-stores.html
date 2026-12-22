@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Scheduled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/cat-art.js"></script>
+<script src="../js/browse.js"></script>
+<link rel="stylesheet" href="../css/lists.css">
+<!-- Figma: "Scheduled" list (1:2413); layout in css/lists.css -->
+<style>
+  /* Lists built from the stores that deliver to the current estate (FRD RES-002 / RES-004) */
+  .estate-note[hidden], .rows[hidden] { display: none; }
+  .vb-none { padding: 28px 16px; border-radius: 12px; background: #f7f8f7; text-align: center; font: 400 13px/19px var(--font-inter); color: #757575; }
+  .vb-none b { display: block; margin-bottom: 4px; font: 600 14px/20px var(--font-sora); color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="screen list" data-node-id="1:2413">
+
+  <header class="lhead">
+    <div class="status-bar"></div>
+    <div class="lhead-in">
+      <div class="lbar">
+        <div class="lbar-l">
+          <a class="icon-btn" href="home.html" data-back aria-label="Back"><img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20"></a>
+          <h1 class="trim">Scheduled</h1>
+        </div>
+        <div class="lbar-r">
+          <a class="icon-btn" href="search-empty.html" aria-label="Search"><img alt="" src="../assets/figma/106029755b698d143e5ebd07d883d485d4139aaf.svg" width="20" height="20"></a>
+          <a class="icon-btn" href="cart.html" aria-label="Cart, 20 items"><img alt="" src="../assets/figma/d85d59256fb496b3b7ab23bf3cd117fb7e53a23e.svg" width="20" height="20"><span class="l-badge"><span class="trim">20</span></span></a>
+        </div>
+      </div>
+      <div class="lfilters">
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="Categories">
+            <button data-cat="all" class="tab is-on" role="tab" aria-selected="true"><span class="i16"><img alt="" src="../assets/figma/65f60084096fb20776e82e28d55f968f494a288b.svg" data-on="../assets/figma/65f60084096fb20776e82e28d55f968f494a288b.svg" data-off="../assets/new/tab-all-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">All</span></button>
+            <button data-cat="groceries" class="tab" role="tab" aria-selected="false"><span class="i16"><img alt="" src="../assets/figma/9dfffffe79ed7d28727acc949cf50af44d0b7fcf.svg" data-on="../assets/new/tab-groceries-on.svg" data-off="../assets/figma/9dfffffe79ed7d28727acc949cf50af44d0b7fcf.svg" style="left:1.014px;top:.834px;width:14.1533px;height:14.1334px"></span><span class="trim">Groceries</span></button>
+            <button data-cat="electronics" class="tab" role="tab" aria-selected="false"><span class="i16"><img alt="" src="../assets/figma/e1511bb53559c5509c42d791bbd51a18a7f1c983.svg" data-on="../assets/new/tab-electronics-on.svg" data-off="../assets/figma/e1511bb53559c5509c42d791bbd51a18a7f1c983.svg" style="left:2.833px;top:.834px;width:10.3333px;height:14.3333px"></span><span class="trim">Electronics</span></button>
+            <button data-cat="pharmacy" class="tab" role="tab" aria-selected="false"><span class="i16"><img alt="" src="../assets/figma/644f6c548523d87e08559914c72a4b53165e949a.svg" data-on="../assets/new/tab-pharmacy-on.svg" data-off="../assets/figma/644f6c548523d87e08559914c72a4b53165e949a.svg" style="left:.842px;top:.842px;width:14.3138px;height:14.3138px"></span><span class="trim">Pharmacy</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="baby"><span class="i16"><img alt="" src="../assets/new/tab-baby-off.svg" data-on="../assets/new/tab-baby-on.svg" data-off="../assets/new/tab-baby-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">Baby &amp; Kids</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="drinks"><span class="i16"><img alt="" src="../assets/new/tab-drinks-off.svg" data-on="../assets/new/tab-drinks-on.svg" data-off="../assets/new/tab-drinks-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">Drinks</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="beauty"><span class="i16"><img alt="" src="../assets/new/tab-beauty-off.svg" data-on="../assets/new/tab-beauty-on.svg" data-off="../assets/new/tab-beauty-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">Health &amp; Beauty</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="gadgets"><span class="i16"><img alt="" src="../assets/new/tab-gadgets-off.svg" data-on="../assets/new/tab-gadgets-on.svg" data-off="../assets/new/tab-gadgets-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">Gadgets</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="home"><span class="i16"><img alt="" src="../assets/new/tab-home-off.svg" data-on="../assets/new/tab-home-on.svg" data-off="../assets/new/tab-home-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">Home &amp; Living</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="fashion"><span class="i16"><img alt="" src="../assets/new/tab-fashion-off.svg" data-on="../assets/new/tab-fashion-on.svg" data-off="../assets/new/tab-fashion-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">Fashion</span></button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="gas"><span class="i16"><img alt="" src="../assets/new/tab-gas-off.svg" data-on="../assets/new/tab-gas-on.svg" data-off="../assets/new/tab-gas-off.svg" style="left:0;top:0;width:16px;height:16px"></span><span class="trim">Gas</span></button>
+          </div>
+        </div>
+        <div class="chips" role="radiogroup" aria-label="Delivery speed">
+          <button class="chip any" data-speed="any" role="radio" aria-checked="false"><span class="trim">Any Speed</span></button>
+          <a class="chip" data-speed="swift" href="stores-near-you.html" role="radio" aria-checked="false"><img class="ic-on" alt="" src="../assets/figma/f16e6b98a0338518272856d6cf24e63b682e9624.svg" width="14" height="14"><img class="ic-off" alt="" src="../assets/figma/0366b1e38de02a4ed5d991bc528646f7b66ae7c8.svg" width="14" height="14"><span class="trim">Swift</span></a>
+          <a class="chip is-on" data-speed="sched" href="scheduled-stores.html" role="radio" aria-checked="true"><img class="ic-on" alt="" src="../assets/figma/b6e4eba7bf22d4a8d0a5dff70abb2468781f50dd.svg" width="14" height="14"><img class="ic-off" alt="" src="../assets/figma/8da443776c0700b9da6cc7153b83fbf374bd94ef.svg" width="14" height="14"><span class="trim">Scheduled</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="lbody">
+    <div class="estate-note" data-estate-note hidden></div>
+    <div class="cards" data-cards></div>
+    <div class="rail lads">
+      <a class="lad lad--fashion fashion-art" href="search-results.html">
+        <div class="lad-copy">
+          <h3 class="trim">Shop your clothes at <em>50% Discount</em></h3>
+          <span class="lad-cta trim">Shop Now!</span>
+        </div>
+        <img class="e3" alt="" src="../assets/figma/3ed5051bc469c61bdbd1b09e19163a2dd8edc6e8.svg" width="261.26" height="262.66">
+        <img class="model" alt="" src="../assets/figma/8fdb3015de51adf105bf4ba046a31c4cf4598aad.png">
+        <span class="promo-tag"><span class="trim">Ad</span></span>
+      </a>
+      <a class="lad lad--doorstep" href="search-results.html">
+        <div class="pattern"><div></div></div>
+        <img class="e1" alt="" src="../assets/figma/2e051c158a51996a94e1db1bace3022bdf838edb.svg" width="156" height="157">
+        <img class="e2" alt="" src="../assets/figma/0f7b74a12c36b488071f36bb0ee46d8085b69d36.svg" width="172" height="172">
+        <div class="lad-copy">
+          <h3 class="trim">Essential items delivered to <em>your Doorstep</em></h3>
+          <span class="lad-cta trim">Shop Now!</span>
+        </div>
+        <img class="courier" alt="" src="../assets/figma/adbc86041a0b029ab284a908450251a73b8d8c21.png">
+        <span class="promo-tag"><span class="trim">Ad</span></span>
+      </a>
+    </div>
+    <div class="rows" data-rows></div>
+  </div>
+
+  <div class="home-indicator"></div>
+</main>
+<script src="../js/common.js"></script>
+<script>
+  // Back: previous page when there is one, otherwise the href (home).
+  document.querySelector("[data-back]").addEventListener("click", function (e) {
+    if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+  });
+  // Category tabs toggle.
+  document.querySelector(".tabs").addEventListener("click", function (e) {
+    var t = e.target.closest(".tab"); if (!t) return;
+    this.querySelectorAll(".tab").forEach(function (x) {
+      x.classList.toggle("is-on", x === t); x.setAttribute("aria-selected", x === t);
+      // active tab takes the dark (#1A1A1A) icon, the others the grey one (dark/grey pairs in assets/new/)
+      var i = x.querySelector("img[data-on]"); if (i) i.src = i.getAttribute(x === t ? "data-on" : "data-off");
+    });
+    // keep the selected category in view in the scrolling row
+    var wrap = this.closest(".tabs-wrap"); if (wrap) var to = Math.max(0, t.offsetLeft - (wrap.clientWidth - t.offsetWidth) / 2); if (e.isTrusted) wrap.scrollTo({ left: to, behavior: "smooth" }); else setTimeout(function () { wrap.scrollLeft = to; }, 0);
+  });
+  // Speed chips: "Any Speed" toggles here; Quick / Scheduled link to their own lists
+  // (tapping the chip that is already on while Any Speed is selected just re-selects it).
+  (function () {
+    var chips = document.querySelectorAll(".chip");
+    function select(c) { chips.forEach(function (x) { x.classList.toggle("is-on", x === c); x.setAttribute("aria-checked", x === c); }); }
+    chips.forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        if (c.tagName === "BUTTON") { select(c); return; }
+        if (c.getAttribute("href") === location.pathname.split("/").pop()) { e.preventDefault(); select(c); }
+      });
+    });
+  })();
+  // Doorstep ad pattern: 5 columns × 4 tiles of the Figma "Vector".
+  document.querySelectorAll(".pattern > div").forEach(function (el) {
+    var col = "<div>" + Array(5).join('<img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969">') + "</div>";
+    el.innerHTML = Array(6).join(col);
+  });
+</script>
+<script>
+  // Cards and rows come from the shared model: only stores that deliver to this estate, at this speed.
+  (function () {
+    var B = window.VencoBrowse, S = window.VencoStore, STORES = B.stores, MODE = "sched";
+    var speed = MODE, tab = "all", shown = null;
+    function catOk(sid) {
+      if (tab === "all") return true;
+      var sc = S.catByName ? S.catByName(STORES[sid].cat) : null; if ((sc ? sc.key : String(STORES[sid].cat).toLowerCase()) === tab) return true;
+      return B.ids(function (p) { return p.sid === sid && p.cat === tab; }).length > 0;
+    }
+    function timeFor(sid) { var sp = B.speed(sid); return speed === "swift" ? sp.swift : speed === "sched" ? sp.sched : (sp.swift || sp.sched); }
+    function render() {
+      shown = S.currentEstate();
+      var dist = function (k) { var d = S.storeDistance(k); return d == null ? 99 : d; };
+      var sids = B.visibleStores(function (st, k) { return !!timeFor(k) && catOk(k); }).sort(function (a, b) { return dist(a) - dist(b); });
+      var cards = document.querySelector("[data-cards]"), rows = document.querySelector("[data-rows]"), rule = rows.dataset.rule;
+      cards.innerHTML = sids.length ? sids.slice(0, 3).map(function (k) { return B.listCard(k, { time: timeFor(k), dk: speed === "sched" }); }).join("")
+        : B.emptyStores({ speed: speed, tab: tab, estate: shown, other: speed === MODE ? { speed: "swift", href: "stores-near-you.html" + (tab !== "all" ? "?c=" + tab : ""),
+            n: B.visibleStores(function (st, k) { return !!B.speed(k).swift && catOk(k); }).length } : null });
+      var rest = sids.slice(3);
+      rows.innerHTML = rest.map(function (k) { return rule + B.listRow(k, { time: timeFor(k) }); }).join("");
+      rows.hidden = !rest.length;
+      var note = document.querySelector("[data-estate-note]"); note.innerHTML = B.emptyEstate() || B.cityNote(); note.hidden = !note.innerHTML;
+    }
+    document.querySelector("[data-rows]").dataset.rule = '<img class="rule" alt="" src="https://venco-marketplace.vercel.app/screens/'&#32;+&#32;B.A&#32;+&#32;'59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">';
+    document.querySelector(".tabs").addEventListener("click", function (e) {
+      var t = e.target.closest(".tab"); if (!t) return;
+      tab = t.dataset.cat || t.textContent.trim().toLowerCase(); render(); B.redecorate();
+    });
+    document.querySelectorAll(".chip[data-speed]").forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        if (c.dataset.speed !== MODE && c.dataset.speed !== "any") return;   // the other speed has its own list
+        speed = c.dataset.speed; render(); B.redecorate();
+      });
+    });
+    document.querySelector("[data-cards]").addEventListener("click", function (e) {
+      if (e.target.closest("[data-es-all]")) document.querySelector(".tab").click();
+    });
+    // ?c=fashion opens on that category (links from the other speed's empty state)
+    var want = new URLSearchParams(location.search).get("c");
+    if (want) [].forEach.call(document.querySelectorAll(".tab"), function (t) { if ((t.dataset.cat || t.textContent.trim().toLowerCase()) === want) t.click(); });
+    render();
+    document.addEventListener("estate:change", function () { render(); B.redecorate(); });
+    window.addEventListener("pageshow", function () { if (S.currentEstate() !== shown) { render(); B.redecorate(); } });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — My Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/checkout.css">
+<style>
+  /* Figma: "My Cart" (1:3377) */
+  .ck-body--cart { gap: 32px; }
+  .ck-body--cart .receipt { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+</style>
+</head>
+<body>
+<main class="screen ck" data-node-id="1:3377">
+
+  <header class="ck-top">
+    <div class="status-bar"></div>
+    <div class="ck-row">
+      <a class="icon-btn" href="home.html" data-back aria-label="Back"><img class="i24" alt="" src="../assets/figma/dd22e1a3e7917c6b9021972693fa8dad357486c8.svg" width="24" height="24"></a>
+      <h1 class="trim" data-count-title>My Cart (2 items)</h1>
+    </div>
+  </header>
+
+  <div class="ck-body ck-body--cart">
+    <div data-bag-alerts></div>
+    <div data-free hidden></div>
+    <div class="ci-list" data-cart-list="cart"></div>
+    <section data-quick hidden aria-label="Quick add"></section>
+
+    <div class="receipt">
+      <div class="zig"><i></i><img alt="" src="../assets/figma/271df8e4ba0a0b4585d237a720ce9132e394e68e.svg" width="403.594" height="11"></div>
+      <div class="sum">
+        <div class="sum-row"><span class="trim">Item Subtotal</span><b class="trim" data-sum="subtotal">₦3,535</b></div>
+        <div class="rule"><img alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1"></div>
+        <div class="sum-row"><span class="trim">Delivery fee</span><b class="trim" data-sum="delivery">₦1,800</b></div>
+        <div class="rule"><img alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1"></div>
+        <div class="sum-row"><span class="trim">Service fee</span><b class="trim" data-sum="service">₦800</b></div>
+        <div class="rule"><img alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1"></div>
+        <div class="sum-row sum-row--total"><span class="trim">Total</span><b class="trim" data-sum="total">₦6,135</b></div>
+        <div class="deal-save" data-deal-save hidden role="status"></div>
+        <div class="rule"><img alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="ck-bar">
+    <a class="btn btn--dark" href="checkout.html" data-needs-items><span class="trim">Proceed to Checkout</span></a>
+    <div class="home-indicator"></div>
+  </footer>
+</main>
+<script src="../js/bag.js"></script>
+<script src="../js/checkout.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  // An empty cart shows the Orders "Your cart is empty" state.
+  (function () {
+    function check() { if (!VencoStore.totals().count) location.replace("orders-empty.html"); }
+    check(); document.addEventListener("cart:change", check);
+  })();
+</script>
+</body>
+</html>

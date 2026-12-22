@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- New screen (not in Figma): "Chat with rider" (Musa Qaudri).
+     Header: the checkout / support page header (1:3455, 13:2172 — 40px status bar, 36px back button,
+     16/32 Sora title) carrying the tracking rider card's avatar + call ring (Frame 1597884198).
+     Quick replies: the tracking feedback chips; input: the search field (1:2092); send: the dark CTA colours. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Chat with Rider</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/tracking.css">
+<style>
+  .rc { display: flex; flex-direction: column; }
+
+  /* Header — checkout/support header with the rider card's identity block */
+  .rc-top {
+    position: sticky; top: 0; z-index: 5; background: #fff;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .05));
+    display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 16px;
+  }
+  .rc-top .status-bar { height: 40px; }
+  .rc-row { width: 353px; max-width: calc(100% - 40px); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .rc-row .lead { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .rc-row .icon-btn > img { width: 24px; height: 24px; }
+  .rc-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .rc-who .txt { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .rc-who h1 { margin-block: -3.91px; font: 600 16px/18px var(--font-sora); letter-spacing: -.32px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rc-who .lbl { display: flex; align-items: center; gap: 6px; line-height: normal; letter-spacing: -.24px; white-space: nowrap; }
+  .rc-who .lbl i { width: 6px; height: 6px; border-radius: 100px; background: #6ea60c; flex-shrink: 0; }
+
+  /* Order strip — the lime tracking strip, linking back to the order */
+  .rc-strip { width: 353px; max-width: calc(100% - 40px); }
+
+  /* Thread */
+  .thread { width: 353px; max-width: calc(100% - 40px); margin: 20px auto 0; padding-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .day { align-self: center; margin-bottom: 8px; padding: 6px 12px; border-radius: 100px; background: var(--chip-bg); font: 500 11px/16px var(--font-inter); color: #757575; }
+  .msg { max-width: 264px; display: flex; flex-direction: column; gap: 6px; }
+  .msg + .msg.me, .msg.me + .msg:not(.me) { margin-top: 8px; }
+  .msg p { padding: 12px 14px; border-radius: 16px; font: 400 14px/20px var(--font-inter); letter-spacing: -.14px; color: var(--ink); overflow-wrap: anywhere; }
+  .msg time { font: 400 11px/16px var(--font-inter); color: #9b9b9b; }
+  .msg.them { align-self: flex-start; }
+  .msg.them p { background: #f2f4f7; border-bottom-left-radius: 4px; }
+  .msg.me { align-self: flex-end; align-items: flex-end; }
+  .msg.me p { background: var(--lime); border-bottom-right-radius: 4px; }
+
+  /* Composer */
+  .rc-foot { position: sticky; bottom: 0; z-index: 5; margin-top: auto; background: #fff; padding-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 -2px 2px rgba(0, 0, 0, .03); }
+  .quick { width: 100%; gap: 8px; padding: 0 var(--gutter); scroll-padding-inline: var(--gutter); flex-wrap: nowrap; }
+  .quick .chip { flex-shrink: 0; cursor: pointer; }
+  .compose { width: 353px; max-width: calc(100% - 40px); display: flex; align-items: center; gap: 10px; }
+  .field {
+    flex: 1 0 0; min-width: 1px; height: 48px; display: flex; align-items: center;
+    padding: 0 15px; background: var(--field-bg); border: 1px solid var(--field-border); border-radius: 12px;
+  }
+  .field:focus-within { border-color: var(--green-500); }
+  .field input { flex: 1; min-width: 0; height: 24px; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; font: 500 14px/24px var(--font-inter); letter-spacing: -.14px; color: var(--ink); caret-color: var(--ink); }
+  .field input::placeholder { color: var(--placeholder); opacity: 1; }
+  .send { flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: var(--green-500); display: grid; place-items: center; transition: opacity .15s; }
+  .send img { width: 20px; height: 20px; }
+  .send[disabled] { opacity: .5; cursor: default; }
+  .rc-foot .home-indicator { margin-top: -2px; }
+  /* RES-019: chat opens only once the order is out for delivery */
+  .rc-lock { width: 353px; max-width: calc(100% - 40px); padding: 14px 16px; border-radius: 12px; background: #f2f4f7; font: 400 13px/18px var(--font-inter); color: #3c3c3c; }
+  .rc-lock b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .rc-lock a { color: var(--green-500); font-weight: 600; }
+  .rc.locked .quick, .rc.locked .compose { display: none; }
+  .rc.locked .ring[aria-disabled] { opacity: .38; }
+  .msg[hidden] { display: none; }
+  .rc.locked:not(.done) .day { display: none; }
+</style>
+</head>
+<body>
+<main class="screen rc" data-node-id="93:18570">
+
+  <header class="rc-top">
+    <div class="status-bar"></div>
+    <div class="rc-row">
+      <div class="lead">
+        <a class="icon-btn" href="track-on-the-way.html" data-back aria-label="Back"><img alt="" src="../assets/figma/dd22e1a3e7917c6b9021972693fa8dad357486c8.svg" width="24" height="24"></a>
+        <div class="rc-who">
+          <span class="avatar"><span class="trim">MQ</span></span>
+          <div class="txt"><h1>Musa Qaudri</h1><span class="lbl trim"><i></i>Your rider · On his way</span></div>
+        </div>
+      </div>
+      <a class="ring" href="tel:+2348000000000" aria-label="Call rider"><img alt="" src="../assets/figma/7ae65ff381c1f1f5421c1a5e3fc4b9d2f40f52c7.svg" width="18" height="18"></a>
+    </div>
+    <a class="eta rc-strip" href="track-timeline.html" aria-label="Open order timeline">
+      <span class="v1"><img alt="" src="../assets/figma/a6b94250f57d987b1b302d7a20d9e54ad4d9823c.svg" width="58.505" height="69.403"></span>
+      <span class="v2"><img alt="" src="../assets/figma/553607dc7465d725599e419adabac84c68e80ac2.svg" width="58.505" height="69.403"></span>
+      <img alt="" src="../assets/figma/65455bab2224e228b1fe77925393a0bbc1b2daef.svg" width="12" height="12">
+      <span class="txt"><span class="trim">Arriving in</span><b class="trim">15 - 20 minutes</b></span>
+    </a>
+  </header>
+
+  <div class="thread" id="thread" aria-live="polite">
+    <span class="day trim">Today</span>
+    <div class="msg them"><p>Hello, this is Musa. I’ve picked up your order from PricePally.</p><time class="trim">7:42pm</time></div>
+    <div class="msg them"><p>I’m heading to Parkview Estate now. Which gate should I use?</p><time class="trim">7:42pm</time></div>
+    <div class="msg me"><p>Hi Musa, please use the main gate on Admiralty Way. Block B is the second building on the left.</p><time class="trim">7:44pm</time></div>
+    <div class="msg them"><p>Okay, noted. I’ll call you when I get to the gate. Please have your delivery code ready.</p><time class="trim">7:45pm</time></div>
+  </div>
+
+  <footer class="rc-foot">
+    <div class="chips quick rail" id="quick" aria-label="Quick replies">
+      <button type="button" class="chip">I’m at the gate</button>
+      <button type="button" class="chip">Please call when you arrive</button>
+      <button type="button" class="chip">Leave it with security</button>
+      <button type="button" class="chip">How far are you?</button>
+    </div>
+    <form class="compose" id="compose" novalidate>
+      <label class="field"><input id="msg" placeholder="Message Musa..." autocomplete="off" aria-label="Message Musa"></label>
+      <button type="submit" class="send" id="send" aria-label="Send" disabled><img alt="" src="../assets/new/send.svg" width="20" height="20"></button>
+    </form>
+    <p class="rc-lock" id="lock" hidden></p>
+    <div class="home-indicator"></div>
+  </footer>
+</main>
+<script src="../js/common.js"></script>
+<script>
+  (function () {
+    var thread = document.getElementById("thread"), input = document.getElementById("msg"), send = document.getElementById("send");
+    document.querySelector("[data-back]").addEventListener("click", function (e) {
+      if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+    });
+    function now() {
+      var d = new Date(), h = d.getHours(), m = d.getMinutes();
+      return ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? "am" : "pm");
+    }
+    // Local only: the bubble is appended on this page, nothing is sent anywhere.
+    function post(text) {
+      text = text.trim(); if (!text) return;
+      var m = document.createElement("div"); m.className = "msg me";
+      var p = document.createElement("p"); p.textContent = text;
+      var t = document.createElement("time"); t.className = "trim"; t.textContent = now();
+      m.appendChild(p); m.appendChild(t); thread.appendChild(m);
+      window.scrollTo(0, document.documentElement.scrollHeight); // the composer is in flow, so the newest bubble lands just above it
+    }
+    input.addEventListener("input", function () { send.disabled = !input.value.trim(); });
+    document.getElementById("compose").addEventListener("submit", function (e) {
+      e.preventDefault(); post(input.value); input.value = ""; send.disabled = true; input.focus();
+    });
+    document.getElementById("quick").addEventListener("click", function (e) {
+      var c = e.target.closest(".chip"); if (c) post(c.textContent);
+    });
+
+    // Live order (?o= or the latest): the rider's name + number, the store's promise, and chat only while out for delivery.
+    var S = window.VencoStore; if (!S) return;
+    var id = (new URLSearchParams(location.search).get("o") || new URLSearchParams(location.search).get("id")), o = id ? S.orders().filter(function (x) { return x.id === id; })[0] : S.latestOrder();
+    if (!o) return;
+    var PAGE = { new: "track-confirmed.html", accepted: "track-rider-assigned.html", packed: "track-packed.html", rider_assigned: "track-packed.html", on_the_way: "track-on-the-way.html", delivered: "track-on-the-way-2.html" };
+    function hm(ms) { var d = new Date(ms), h = d.getHours(), m = d.getMinutes(); return ((h % 12) || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? "am" : "pm"); }
+    // what the store is doing right now, by the real stage (Placed: not accepted yet; only say preparing once accepted)
+    function stageLine(o, who) {
+      var sg = S.stage(o);
+      if (sg.ended) return (o.status === "rejected" ? who + " declined this order. " : "This order was cancelled. ");
+      if (o.status === "new") return who + " hasn’t accepted it yet. ";
+      if (o.status === "packed" || o.status === "rider_assigned") return who + " has packed it, waiting for pickup. ";
+      return who + " is still preparing it. ";
+    }
+    function paint() {
+      o = S.orders().filter(function (x) { return x.id === o.id; })[0] || o;
+      var r = o.rider || {}, name = r.name || "Your rider", first = name.split(" ")[0], back = (PAGE[o.status] || "track-confirmed.html") + "?o=" + encodeURIComponent(o.id);
+      document.querySelector("[data-back]").href = back;
+      document.querySelector(".rc-who h1").textContent = name;
+      document.querySelector(".rc-who .avatar .trim").textContent = name.split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join("").toUpperCase();
+      input.placeholder = "Message " + first + "..."; input.setAttribute("aria-label", "Message " + first);
+      document.querySelectorAll(".msg p").forEach(function (m) { m.textContent = m.textContent.replace(/^Hi Musa,/, "Hi " + first + ","); });
+      var st = S.stores[o.home || o.sid] || {}, out = o.status === "on_the_way";
+      document.querySelector(".rc-who .lbl").innerHTML = "<i></i>" + (out ? "Your rider · On the way" : o.status === "delivered" ? "Your rider · Delivered" : "Your rider");
+      var strip = document.querySelector(".rc-strip .txt"), sl = o.slot;
+      var sp = S.speedFor(o.home || o.sid, (o.customer && o.customer.estate) || S.currentEstate());
+      strip.innerHTML = sl && sl.start && sl.window ? '<span class="trim">Arrives by:</span><b class="trim">' + new Date(sl.end).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + ", " + hm(sl.end) + "</b>"
+        : sl && sl.start ? '<span class="trim">Delivery slot:</span><b class="trim">' + hm(sl.start) + "–" + hm(sl.end) + "</b>" : out ? '<span class="trim">Arriving in</span><b class="trim">15 - 20 minutes</b>' : '<span class="trim">Delivery Time:</span><b class="trim">' + String(sp.swift || "20–30 min").replace(/\s*min.*$/, "").replace(/[–-]/, " - ") + " minutes</b>";   // Figma 93:18570
+      document.querySelector(".rc-strip").href = "track-timeline.html?o=" + encodeURIComponent(o.id);
+      var call = document.querySelector(".rc-row > .ring");
+      if (out && r.phone) { call.setAttribute("href", "tel:" + String(r.phone).replace(/[^\d+]/g, "")); call.removeAttribute("aria-disabled"); call.setAttribute("aria-label", "Call " + name + " on " + r.phone); }
+      else { call.removeAttribute("href"); call.setAttribute("aria-disabled", "true"); }
+      document.querySelector("main").classList.toggle("locked", !out);
+      var lock = document.getElementById("lock"); lock.hidden = out;
+      if (!out) {
+        lock.innerHTML = o.status === "delivered" ? "<b>This order has been delivered</b>Chat with the rider closes after handover. <a href="https://venco-marketplace.vercel.app/screens/\&quot;support.html\&quot;">Need help?</a>"
+          : "<b>Chat opens once your order is out for delivery</b>" + stageLine(o, st.short || st.name || "The store") + "<a href="https://venco-marketplace.vercel.app/screens/\&quot;&quot;" + back + "\">Back to tracking</a>";
+        if (o.status !== "delivered") thread.querySelectorAll(".msg").forEach(function (m) { m.hidden = true; });
+      } else thread.querySelectorAll(".msg").forEach(function (m) { m.hidden = false; });
+      var st0 = st.short || st.name; if (st0) thread.querySelectorAll(".msg.them p").forEach(function (p) { p.textContent = p.textContent.replace("PricePally", st0).replace(/^Hello, this is Musa/, "Hello, this is " + first); });
+    }
+    paint();
+    window.addEventListener("storage", function (e) { if (e.key === "venco:orders") paint(); });
+  })();
+</script>
+</body>
+</html>

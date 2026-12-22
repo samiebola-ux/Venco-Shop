@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- New screen (router only, no UI): the Orders hub entry. Modelled on the Orders tabs (orders-empty / orders-ongoing).
+     FRD RES-014: opens on "My Cart" when a draft cart exists (saved-cart.html), otherwise on "Ongoing". -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Orders</title>
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<script>location.replace(window.VencoStore && VencoStore.draft() ? "saved-cart.html" : "orders-ongoing.html");</script>
+</head>
+<body>
+<main class="screen" data-new-screen><noscript><a href="orders-ongoing.html">Open your orders</a></noscript></main>
+</body>
+</html>

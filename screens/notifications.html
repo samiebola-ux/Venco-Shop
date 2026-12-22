@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Notifications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/account.css">
+<style>
+  /* Figma: "Notifications - Active" (13:1752) — list 13:1760 at y 122, 5 cards, 2 unread */
+</style>
+</head>
+<body>
+<main class="screen acc" data-node-id="13:1752">
+
+  <header class="acc-top">
+    <div class="status-bar"></div>
+    <div class="acc-row">
+      <div class="lead">
+        <a class="icon-btn" href="home.html" data-back aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Notifications</h1>
+      </div>
+      <div class="nt-more">
+        <button class="icon-btn" type="button" id="moreBtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false">
+          <img alt="" src="../assets/figma/de078f70e446c5e41d0c693d62d7f1c3cc2beefb.svg" width="20" height="20">
+        </button>
+        <div class="nt-pop" id="morePop" role="menu" hidden>
+          <button type="button" role="menuitem" id="markAll">Mark all as read</button>
+          <a role="menuitem" href="notifications-empty.html">Clear all</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nt-list">
+    <article class="nt unread" data-node-id="13:1930" data-read-icon="../assets/new/notif-rider-read.svg">
+      <span class="tile"><img alt="" src="../assets/figma/237bfbfcce886cef5ada26484e049b7e46184b64.svg" width="20" height="20"><i class="dot"></i></span>
+      <div class="body">
+        <div class="txt">
+          <h3 class="trim">Your rider is 5 minutes away</h3>
+          <p class="trim">Musa is bringing your PricePally order</p>
+        </div>
+        <div class="meta"><span class="ago">20 min ago</span><i></i><a href="track-on-the-way.html">Track order</a></div>
+      </div>
+    </article>
+
+    <article class="nt unread" data-node-id="13:1920" data-read-icon="../assets/figma/378df7e7c284535841d0f9d3272c11074faf0cd4.svg">
+      <span class="tile"><img alt="" src="../assets/figma/135296ce0050c0c581895e6acebd0f6738c38ca2.svg" width="20" height="20"><i class="dot"></i></span>
+      <div class="body">
+        <div class="txt">
+          <h3 class="trim">MedPlus Pharmacy restocked</h3>
+          <p class="trim">Hand Sanitizer Gel, 300ml is back in stock</p>
+        </div>
+        <div class="meta"><span class="ago">20 min ago</span><i></i><a href="product.html">View item</a></div>
+      </div>
+    </article>
+
+    <article class="nt" data-node-id="13:1828">
+      <span class="tile"><img alt="" src="../assets/figma/378df7e7c284535841d0f9d3272c11074faf0cd4.svg" width="20" height="20"><i class="dot"></i></span>
+      <div class="body">
+        <div class="txt">
+          <h3 class="trim">MedPlus Pharmacy restocked</h3>
+          <p class="trim">Hand Sanitizer Gel, 500ml is back in stock</p>
+        </div>
+        <div class="meta"><span class="ago">20 min ago</span><i></i><a href="product.html">View item</a></div>
+      </div>
+    </article>
+
+    <article class="nt" data-node-id="13:1860">
+      <span class="tile"><img alt="" src="../assets/figma/b77ba21345cad5ddaf37d7a2a4a7bd110df1cb86.svg" width="20" height="20"><i class="dot"></i></span>
+      <div class="body">
+        <div class="txt">
+          <h3 class="trim">10% off your first GreenBasket order</h3>
+          <p class="trim">Use code WELCOME10 at checkout</p>
+        </div>
+        <div class="meta"><span class="ago">20 min ago</span><i></i><a href="store.html">Shop with code</a></div>
+      </div>
+    </article>
+
+    <article class="nt" data-node-id="13:1893">
+      <span class="tile"><img alt="" src="../assets/figma/c9fffcfb35f3e1eab39975567f180c9a32754a1c.svg" width="20" height="20"><i class="dot"></i></span>
+      <div class="body">
+        <div class="txt">
+          <h3 class="trim">Order VE-0346 delivered</h3>
+          <p class="trim">PricePally, Lekki</p>
+        </div>
+        <div class="meta"><span class="ago">20 min ago</span><i></i><a href="orders-completed.html">Rate your order</a></div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="acc-foot"><div class="home-indicator"></div></footer>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/resident-sync.js"></script>
+<script>
+  (function () {
+    document.querySelector("[data-back]").addEventListener("click", function (e) {
+      if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+    });
+
+    // Tapping a notification marks it read: light tile + the #1A1A1A icon (the rider icon's read variant is drawn in assets/new/).
+    function markRead(card) {
+      if (!card.classList.contains("unread")) return;
+      card.classList.remove("unread");
+      var icon = card.getAttribute("data-read-icon");
+      if (icon) card.querySelector(".tile > img").src = icon;
+    }
+    document.querySelectorAll(".nt").forEach(function (card) {
+      card.addEventListener("click", function () { markRead(card); });
+    });
+
+    var btn = document.getElementById("moreBtn"), pop = document.getElementById("morePop");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      pop.hidden = !pop.hidden;
+      btn.setAttribute("aria-expanded", String(!pop.hidden));
+    });
+    document.addEventListener("click", function (e) {
+      if (!pop.hidden && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    });
+    document.getElementById("markAll").addEventListener("click", function () {
+      document.querySelectorAll(".nt.unread").forEach(markRead);
+      pop.hidden = true; btn.setAttribute("aria-expanded", "false");
+    });
+  })();
+</script>
+</body>
+</html>

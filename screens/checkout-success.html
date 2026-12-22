@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Order placed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/checkout.css">
+<style>
+  /* Figma: "Checkout - Success State" (3752:4533): content from y=116, 32px between hero, order card and the 90px ad rail */
+  .sx-main, .sx-main:has(.sx-order:not([hidden])) { margin-top: 22px; gap: 32px; }
+</style>
+</head>
+<body>
+<main class="screen sx" data-node-id="3752:4533">
+  <div class="status-bar" data-ink></div>
+  <div class="sx-close">
+    <a class="icon-btn" href="home.html" aria-label="Close"><img class="i24" alt="" src="../assets/figma/268d1fcedf65b96b84b79d12394eac067e02611c.svg" width="24" height="24"></a>
+  </div>
+
+  <div class="sx-main">
+    <div class="hero">
+      <div class="tile">
+        <span class="tile-pat"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.53" height="102.649"></span>
+        <span class="tile-disc"><img class="cart" alt="" src="../assets/figma/04683d6d185129d8be57e3f7536ad051526bdbca.svg" width="24" height="24"></span>
+      </div>
+      <div class="hero-copy">
+        <h1 class="trim">Order placed!</h1>
+        <div class="sx-msg">
+          <p class="trim">We’ve sent it to <span data-o-store>the store</span>. We’ll let you know when they accept it.</p>
+          <div class="deal-save" data-o-saved hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="sx-order" data-order-card hidden>
+      <div class="sx-order-row"><span>Order</span><b data-o-id>#VE-00000</b></div>
+      <div class="sx-gate" data-o-gate-row>
+        <span class="sx-gate-ic"><img alt="" src="../assets/figma/db8dc1854eb5127203f8fb9d3ac6258f3a250def.svg" width="18" height="18"></span>
+        <p><b>Estate Access Code<span data-o-code></span></b><span>We’ll share your gate access code with the rider. Nothing for you to do.</span></p>
+      </div>
+      <a class="sx-track" href="track-confirmed.html" data-o-track><span>Track your order</span><img alt="" src="../assets/figma/cd12d13af3724f6f567476eb85fe3721a5a86a47.svg" width="6.5" height="13"></a>
+    </div>
+    <div class="ads">
+      <div class="rail promo-rail" id="promoRail">
+        <a class="promo promo--sm promo--fashion" href="stores-near-you.html">
+          <div class="promo-copy">
+            <h3 class="trim">Shop your clothes at <b>50% Discount</b></h3>
+            <span class="promo-cta trim">Shop Now!</span>
+          </div>
+          <img class="e3" alt="" src="../assets/figma/3ed5051bc469c61bdbd1b09e19163a2dd8edc6e8.svg" width="261.26" height="262.66">
+          <img class="model" alt="" src="../assets/figma/8fdb3015de51adf105bf4ba046a31c4cf4598aad.png">
+          <span class="promo-tag">Ad</span>
+        </a>
+        <a class="promo promo--sm promo--doorstep" href="stores-near-you.html">
+          <img class="e1" alt="" src="../assets/figma/2e051c158a51996a94e1db1bace3022bdf838edb.svg" width="156" height="157">
+          <img class="e2" alt="" src="../assets/figma/0f7b74a12c36b488071f36bb0ee46d8085b69d36.svg" width="172" height="172">
+          <div class="promo-copy">
+            <h3 class="trim">Essential items delivered to <em>your Doorstep</em></h3>
+            <span class="promo-cta trim">Shop Now!</span>
+          </div>
+          <img class="courier" alt="" src="../assets/figma/23257343e7e3eede225b87e34d74042dd969b3ce.png">
+          <span class="promo-tag">Ad</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="sx-foot">
+    <div class="sx-actions">
+      <a class="btn btn--dark" href="home.html"><span class="trim">Continue Shopping</span></a>
+      <a class="btn-link trim" href="track-confirmed.html" data-o-track>Track your order</a>
+    </div>
+    <div class="home-indicator"></div>
+  </footer>
+</main>
+<script src="../js/checkout.js"></script>
+<script src="../js/common.js"></script>
+</body>
+</html>

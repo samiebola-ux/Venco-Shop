@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Order Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/tracking.css">
+<style>
+  /* Figma: "Order Tracking - Timeline" (1:5149), 393 × 858. The tracking screen behind the
+     80% scrim only shows above the sheet (top 105px), so only its header chrome is rendered. */
+  .timeline { min-height: max(858px, 100vh); overflow: clip; }
+  @media (min-width: 500px) { .timeline { min-height: max(858px, calc(100vh - 48px)); } }
+  .timeline .trk-top { position: relative; }
+</style>
+</head>
+<body>
+<main class="screen trk timeline" data-node-id="1:5149">
+
+  <header class="trk-top" aria-hidden="true">
+    <div class="trk-chrome">
+      <div class="status-bar"></div>
+      <div class="trk-bar">
+        <span class="icon-btn"><img alt="" src="../assets/figma/268d1fcedf65b96b84b79d12394eac067e02611c.svg" width="24" height="24"></span>
+        <span class="trk-help trim">Need help?</span>
+      </div>
+    </div>
+  </header>
+
+  <a class="tl-scrim" href="track-on-the-way.html" data-close aria-label="Close timeline" data-node-id="1:5321"></a>
+
+  <section class="tl-sheet" role="dialog" aria-modal="true" aria-labelledby="tl-title" data-node-id="1:5322">
+    <a class="tl-handle" href="track-on-the-way.html" data-close aria-label="Close timeline"></a>
+    <div class="tl-body">
+      <div class="tl-intro">
+        <div class="tl-badge">
+          <span class="v"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.53" height="102.649"></span>
+          <span class="clock"><img alt="" src="../assets/figma/739f17e7e94e528ce1831ffb408c2a5c4418dbcd.svg" width="24" height="24"></span>
+        </div>
+        <div class="tl-titles">
+          <h1 class="trim" id="tl-title">Order Timeline</h1>
+          <div class="tl-pill">
+            <img alt="" src="../assets/figma/65455bab2224e228b1fe77925393a0bbc1b2daef.svg" width="12" height="12">
+            <span><span class="trim">Swift delivery ·</span><b class="trim">usually 30–45 min</b></span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="tl-list">
+        <li>
+          <div class="tl-row"><span class="tl-ic"><img alt="" src="../assets/figma/3947548af37ac81828bc54a049af5727cc9bd7e6.svg" width="20" height="62"></span>
+            <div class="txt"><h3 class="trim">Order Received</h3><time class="trim">8:15pm</time></div></div>
+          <p class="tl-note trim">Waiting for vendor to confirm your order</p>
+        </li>
+        <li>
+          <div class="tl-row"><span class="tl-ic"><img alt="" src="../assets/figma/3947548af37ac81828bc54a049af5727cc9bd7e6.svg" width="20" height="62"></span>
+            <div class="txt"><h3 class="trim">Preparing Your Order</h3><time class="trim">8:15pm</time></div></div>
+          <p class="tl-note trim">The store is packing your order</p>
+        </li>
+        <li>
+          <div class="tl-row"><span class="tl-ic"><img alt="" src="../assets/figma/3947548af37ac81828bc54a049af5727cc9bd7e6.svg" width="20" height="62"></span>
+            <div class="txt"><h3 class="trim">Rider Accepted Order</h3><time class="trim">8:15pm</time></div></div>
+          <p class="tl-note trim">Your order has been assigned to a rider</p>
+        </li>
+        <li>
+          <div class="tl-row"><span class="tl-ic"><img alt="" src="../assets/figma/3947548af37ac81828bc54a049af5727cc9bd7e6.svg" width="20" height="62"></span>
+            <div class="txt"><h3 class="trim">Rider At The Vendor</h3><time class="trim">8:15pm</time></div></div>
+          <p class="tl-note trim">Rider is waiting to pick up your order</p>
+        </li>
+        <li>
+          <div class="tl-row"><span class="tl-ic"><img alt="" src="../assets/figma/3947548af37ac81828bc54a049af5727cc9bd7e6.svg" width="20" height="62"></span>
+            <div class="txt"><h3 class="trim">Rider Picked Up Order</h3><time class="trim">8:15pm</time></div></div>
+          <p class="tl-note trim">Your order is on its way</p>
+        </li>
+        <li class="todo">
+          <div class="tl-row"><span class="tl-ic"><span class="ring2"><img alt="" src="../assets/figma/760a3432865bf14349d06138d8b8b9ac82b37fb2.svg" width="10.079" height="10.079"></span><i class="line"></i></span>
+            <div class="txt"><h3 class="trim">Order Arrived</h3><time class="trim">–</time></div></div>
+          <p class="tl-note trim">Your rider is around to deliver your order</p>
+        </li>
+        <li class="todo">
+          <div class="tl-row"><span class="tl-ic"><span class="ring2"><img alt="" src="../assets/figma/760a3432865bf14349d06138d8b8b9ac82b37fb2.svg" width="10.079" height="10.079"></span></span>
+            <div class="txt"><h3 class="trim">Order Delivered</h3><time class="trim">–</time></div></div>
+          <p class="tl-note trim">Your order has been delivered</p>
+        </li>
+      </ol>
+    </div>
+    <div class="home-indicator"></div>
+  </section>
+
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/tracking.js"></script>
+<script src="../js/resident-sync.js"></script>
+</body>
+</html>

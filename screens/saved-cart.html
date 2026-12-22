@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Orders · My Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/orders.css">
+<style>
+  /* Figma: "Saved Cart" (1:921) */
+  .clear { display: flex; align-items: center; justify-content: center; padding: 12px; border-radius: 100px; background: #fff2ef;
+    font: 500 13px/24px var(--font-inter); color: #e43d1c; white-space: nowrap; }
+
+  /* Cart card 3:7625 */
+  .sc-head { background: var(--chip-bg); padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .sc-store { display: flex; align-items: center; gap: 16px; }
+  .sc-store .o-logo { width: 44px; height: 44px; border: .917px solid #e1e3e6; border-radius: 110px; }
+  .sc-store .o-logo img { width: 53.9px; height: 35.933px; transform: translate(calc(-50% + .55px), -50%); }
+  .sc-store > div { width: 144px; display: flex; flex-direction: column; gap: 12px; }
+  .sc-store h2 { font: 600 14px/18px var(--font-inter); color: var(--ink); white-space: nowrap; }
+  .sc-store p { font: 500 12px/18px var(--font-inter); color: #757575; }
+  .chev { position: relative; width: 6.25px; height: 12.5px; transform: scaleX(-1); flex-shrink: 0; }
+  .chev img { position: absolute; left: -.75px; top: -.75px; width: 7.75px; height: 14px; }
+
+  .sc-body { background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .sc-items { display: flex; flex-direction: column; gap: 16px; }
+  .sc-item { display: flex; align-items: center; gap: 16px; }
+  .sc-item .o-thumb { width: 44px; height: 44px; border: .786px solid #e5e8ef; border-radius: 10px; }
+  .sc-item .info { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+  .sc-item .name { width: 181px; max-width: 100%; font: 500 14px/18px var(--font-inter); color: var(--ink); }
+  .qty { display: flex; align-items: center; gap: 6px; color: #757575; white-space: nowrap; font: 500 12px/18px var(--font-inter); }
+  .qty .x { font-size: 8px; font-weight: 400; }
+  .sc-item .amt { font: 600 14px/18px var(--font-inter); color: var(--ink); white-space: nowrap; }
+  .sc-checkout { display: flex; align-items: center; justify-content: center; padding: 16px 20px; border-radius: 8px; background: var(--lime);
+    font: 600 14px/normal var(--font-sora); color: var(--green-500); }   /* Figma 1:921: lime button, green text */
+
+  /* Notice 4:8856 */
+  .note { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; background: #edf9d9;
+    font: 400 13px/16px var(--font-inter); letter-spacing: -.13px; color: var(--ink); white-space: nowrap; margin-top: -19.45px; }
+  .note img { width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+<main class="screen orders" data-node-id="1:921">
+
+  <header class="o-top">
+    <div class="status-bar"></div>
+    <div class="o-top-row">
+      <div class="o-title">
+        <a class="icon-btn" href="home.html" onclick="if (history.length > 1) { history.back(); return false; }" aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Orders</h1>
+      </div>
+      <a class="clear" href="orders-empty.html" onclick="VencoStore.clear()"><span class="trim">Clear cart</span></a>
+    </div>
+  </header>
+
+  <div class="o-body">
+    <nav class="o-tabs" aria-label="Orders">
+      <a href="saved-cart.html" aria-current="page"><span class="trim">My Cart</span></a>
+      <a href="orders-ongoing.html"><span class="trim">Ongoing</span></a>
+      <a href="orders-completed.html"><span class="trim">Completed</span></a>
+    </nav>
+
+    <div data-bag-alerts></div>
+    <div data-free hidden></div>
+
+    <section class="o-card">
+      <a class="sc-head" href="cart-full.html">
+        <div class="sc-store">
+          <span class="o-logo"><img style="width:62%;height:62%;object-fit:contain" alt="PricePally" src="../assets/stores/pricepally/logo.svg"></span>
+          <div>
+            <h2 class="trim">PricePally, Lekki</h2>
+            <p class="ell" id="scMeta">₦3,535 · 2 items</p>
+          </div>
+        </div>
+        <span class="chev"><img alt="" src="../assets/figma/ca8b8e937ca9381658a81ee01dad7922645f70a0.svg" width="7.75" height="14"></span>
+      </a>
+      <div class="sc-body">
+        <div class="sc-items" id="scItems"></div>
+        <a class="sc-checkout" href="checkout-2.html"><span class="trim">Checkout</span></a>
+      </div>
+    </section>
+
+    <p class="note">
+      <img alt="" src="../assets/figma/1bcb81bf1f8373180733dd6c29e1bdaecf779b11.svg" width="12" height="12">
+      <span class="trim">You can only add orders from one store at a time</span>
+    </p>
+
+    <section data-quick hidden aria-label="Quick add"></section>
+  </div>
+
+  <div class="o-home"><div class="home-indicator"></div></div>
+</main>
+<script src="../js/bag.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  // Saved cart lists whatever is in the shared cart; an empty cart shows the empty state.
+  (function () {
+    var S = VencoStore, list = document.getElementById("scItems"), meta = document.getElementById("scMeta");
+    var RULE = '<img class="o-rule" alt="" src="../assets/figma/eabd0db311f04139ee9e85ec569a7adb91f4febe.svg" width="321" height="1">';
+    function render() {
+      var t = S.totals();
+      if (!t.count) { location.replace("orders-empty.html"); return; }
+      meta.textContent = S.naira(t.subtotal) + " · " + t.count + (t.count === 1 ? " item" : " items");
+      // Header names the store the cart is from (logo too when it is a single store)
+      var sids = S.lines().map(function (l) { return l.item.sid; }).filter(function (s, i, a) { return s && a.indexOf(s) === i; });
+      var st = sids.length === 1 && S.stores && S.stores[sids[0]], h = document.querySelector(".sc-store h2"), logo = document.querySelector(".sc-store .o-logo img");
+      if (sids.length > 1) h.textContent = sids.length + " stores";
+      else if (st) {
+        h.textContent = st.name;
+        if (sids[0] !== "unilever") { logo.src = "../assets/figma/" + st.logo; logo.style.cssText = "width:36px;height:36px;object-fit:contain;transform:translate(-50%,-50%)"; }
+      }
+      list.innerHTML = S.lines().map(function (l) {
+        var r = l.item.box ? l.item.box[0] / l.item.box[1] : 1;
+        var th = S.thumb(l.id, r >= 1 ? 33 : 39).replace('style="', 'style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);');
+        return '<a class="sc-item" href="cart-full.html" data-id="' + l.id + '"><span class="o-thumb">' + th + '</span>' +
+          '<div class="info"><p class="name ell">' + l.item.name + '</p>' +
+          '<div class="qty"><span class="trim">' + S.naira(l.item.price) + '</span><span class="x trim">X</span><span class="trim">' + l.qty + '</span></div></div>' +
+          '<span class="amt trim">' + S.naira(l.item.price * l.qty) + '</span></a>';
+      }).join(RULE);
+    }
+    render(); document.addEventListener("cart:change", render);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- New screen (not in Figma): completed order details / receipt, opened from a completed order card.
+     Modelled on: order tracking screens (css/tracking.css — close/help bar, store + address boxes,
+     Order Summary, Payment method, sticky CTA bar), timeline status pill (track-timeline .tl-pill)
+     and the checkout totals. Items and totals come from the shared store (VencoStore.order()). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Order Details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/tracking.css">
+<style>
+  .od .trk-top { gap: 0; }
+  .od .trk-bar .icon-btn > img { width: 24px; height: 24px; }
+  .od .trk-body { padding-bottom: 28px; }
+
+  /* Title row: order number + "Delivered" pill (tl-pill look) */
+  .od-head { display: flex; flex-direction: column; gap: 16px; }
+  .od-head .top { display: flex; align-items: center; justify-content: space-between; }
+  .od-head h1 { font: 600 20px/32px var(--font-sora); letter-spacing: -.4px; color: var(--ink); white-space: nowrap; }
+  .od-head p { font: 400 14px/18px var(--font-inter); color: var(--muted-2); white-space: nowrap; }
+  .od-pill { display: flex; align-items: center; gap: 6px; padding: 8px 12px 8px 8px; border-radius: 100px; background: #edf9d9;
+    font: 600 13px/16px var(--font-inter); letter-spacing: -.13px; color: var(--ink); white-space: nowrap; }
+  .od-pill img { width: 16px; height: 16px; }
+
+  /* Items rendered from the store: fitted thumbnail centred in the 44px tile */
+  .od .thumb { display: grid; place-items: center; }
+  .od .logo40 img.sq { width: 35px; height: 35px; }
+
+  .od .trk-foot .cta { gap: 20px; }
+  .od .btn-lime { border: 0; cursor: pointer; }
+  .od .btn-text { cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="screen trk od" data-node-id="3543:3657">
+
+  <header class="trk-top">
+    <div class="trk-chrome">
+      <div class="status-bar"></div>
+      <div class="trk-bar">
+        <a class="icon-btn" href="orders-completed.html" data-back aria-label="Close"><img alt="" src="../assets/figma/268d1fcedf65b96b84b79d12394eac067e02611c.svg" width="24" height="24"></a>
+        <a class="trk-help trim" href="support.html">Need help?</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="trk-body">
+    <section class="od-head">
+      <div class="top">
+        <h1 class="trim">Order #VE-01101</h1>
+        <span class="od-pill"><img alt="" src="../assets/figma/25b279a3821f5e6d431f5667019cf5873cb72601.svg" width="16" height="16"><span class="trim">Delivered</span></span>
+      </div>
+      <p class="trim">18 Oct 2026 · Delivered 1:46pm</p>
+    </section>
+
+    <div class="trk-group">
+      <section class="box addr">
+        <span class="disc40"><img alt="" src="../assets/figma/62717f36d30760be0f58184eb9de2c3d896f913f.svg" width="24" height="24"></span>
+        <div class="txt"><p class="lbl trim">Delivery Address</p><p class="trim">House 24, Block B, Parkview Estate, Lekki. Lagos</p></div>
+      </section>
+      <section class="box shop">
+        <div class="shop-who">
+          <span class="logo40" id="odLogo"><img alt="PricePally" src="../assets/stores/pricepally/logo.svg" width="28" height="33" style="object-fit:contain"></span>
+          <div class="txt">
+            <h3 id="odStore">PricePally...</h3>
+            <div class="shop-meta"><span class="trim">1.3km away</span><i class="sep"></i><span class="cat"><span class="ico"><img alt="" src="../assets/figma/8bce5f60a20303ec8abaff08af1aa02ddbfd1686.svg" width="10.776" height="10.762"></span><span class="trim" id="odCat">Groceries</span></span></div>
+          </div>
+        </div>
+        <a class="view-store" href="store.html"><span class="trim">View store</span><span class="chev"><img alt="" src="../assets/figma/9d3f09a0a8012cc052647477dc14326f380fe726.svg" width="5" height="9"></span></a>
+      </section>
+    </div>
+
+    <section class="summary">
+      <button type="button" class="sum-head" aria-expanded="true"><span class="trim">Order Summary</span><span class="chev"><i><img alt="" src="../assets/figma/6bdbf8a9c027f7f04dd5681de4092beac2888438.svg" width="7.5" height="13.5"></i></span></button>
+      <div id="odItems" style="display:flex;flex-direction:column;gap:20px"></div>
+      <div class="totals">
+        <div class="rule"><img alt="" src="../assets/figma/626654453ebbb6c4e36810127f3ac4a27618aa4a.svg" width="311" height="1"></div>
+        <div class="row"><span class="trim">Item Subtotal</span><b class="trim" data-t="subtotal">₦1,840</b></div>
+        <div class="row"><span class="trim">Delivery fee</span><b class="trim" data-t="delivery">₦1,800</b></div>
+        <div class="row"><span class="trim">Service fee</span><b class="trim" data-t="service">₦800</b></div>
+        <div class="row"><span class="trim">Discount</span><b class="trim" data-t="discount">– ₦400</b></div>
+        <div class="rule"><img alt="" src="../assets/figma/626654453ebbb6c4e36810127f3ac4a27618aa4a.svg" width="311" height="1"></div>
+        <div class="row total"><span class="trim">Total</span><b class="trim" data-t="total">₦4,040</b></div>
+      </div>
+    </section>
+
+    <section class="box pay">
+      <span class="ic"><img alt="" src="../assets/figma/b55546efe0928280754563c69ab94393b338b4c0.svg" width="20" height="20"></span>
+      <div class="txt"><span class="lbl trim">Payment method</span><b class="trim" id="odPay">Venco Wallet</b></div>
+      <span class="amt trim" data-t="total">₦4,040</span>
+    </section>
+  </div>
+
+  <footer class="trk-foot">
+    <div class="cta">
+      <button type="button" class="btn-lime" id="repeat"><span class="trim">Repeat order</span></button>
+      <button type="button" class="btn-text" id="receipt"><span class="trim">Download receipt</span></button>
+    </div>
+    <div class="home-indicator"></div>
+  </footer>
+
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/tracking.js"></script>
+<script src="../js/resident-sync.js"></script>
+<script>
+  (function () {
+    var S = window.VencoStore; if (!S) return;
+    // ?o=<order id>: a real order from venco:orders (Completed tab). Otherwise the last placed order, shown as delivered.
+    var id = (new URLSearchParams(location.search).get("o") || new URLSearchParams(location.search).get("id")), real = id && S.orders().filter(function (x) { return x.id === id; })[0];
+    var snap = S.order();
+    var o = real ? { id: real.id, status: real.status, at: real.at, payment: real.payment, totals: real.totals || {}, sid: real.home || real.sid, reason: real.reason, refund: real.refund, history: real.history || [],
+      lines: (real.lines || []).filter(function (l) { return S.catalog[l.id]; }).map(function (l) { return { id: l.id, qty: l.qty, item: Object.assign({}, S.catalog[l.id], { price: l.price != null ? l.price : S.catalog[l.id].price, name: l.name || S.catalog[l.id].name }) }; }), real: real }
+      : { id: "VE-00981", status: "delivered", payment: snap.payment, totals: snap.totals, lines: snap.lines, sid: snap.lines.length ? snap.lines[0].item.sid : "unilever" };
+    // ?pick=1 with no real order: the Figma pickup receipt (Cash 'N' Carry, two TVs)
+    var pickQ = new URLSearchParams(location.search).get("pick") === "1";
+    if (!real && pickQ) o = { id: "VE-01101", status: "delivered", payment: "Venco Wallet", sid: "cashncarry", totals: { subtotal: 277245, delivery: 0, service: 800, discount: 400, total: 277645 },
+      lines: ["j-electronics-2", "j-electronics-1"].map(function (id) { return { id: id, qty: 1, item: S.catalog[id] }; }) };
+    var t = o.totals;
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function hm(ms) { var d = new Date(ms), h = d.getHours(), m = d.getMinutes(); return ((h % 12) || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? "am" : "pm"); }
+
+    // Items (tracking .item rows)
+    document.getElementById("odItems").innerHTML = o.lines.map(function (l) {
+      return '<div class="item"><span class="thumb">' + S.thumb(l.id, 34) + '</span><div class="txt">' +
+        '<h4>' + l.item.name + '</h4>' +
+        '<div class="qty"><span class="trim">' + S.naira(l.item.price) + '</span><small class="trim">X</small><span class="trim">' + l.qty + '</span></div>' +
+        '</div></div>';
+    }).join("");
+
+    // Totals: subtotal + delivery + service − discount = total
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var k = el.dataset.t, v = t[k] || 0;
+      el.textContent = k === "discount" ? "– " + S.naira(v) : S.naira(v);
+    });
+    document.getElementById("odPay").textContent = o.payment;
+
+    // Store box follows the order's store
+    var st = S.stores[o.sid] || S.stores.unilever;
+    document.getElementById("odStore").textContent = st.short || st.name;
+    document.getElementById("odCat").textContent = st.cat || "Groceries";
+    if (o.sid !== "unilever" && st.logo) document.getElementById("odLogo").innerHTML = '<img class="sq" alt="' + (st.short || "") + '" src="https://venco-marketplace.vercel.app/assets/figma/'&#32;+&#32;st.logo&#32;+&#32;'" width="35" height="35" style="object-fit:contain">';
+    document.querySelector(".view-store").href = "store-profile.html?s=" + encodeURIComponent(o.sid);
+
+    // Header: order number, status pill, date; declined / cancelled orders carry the refund note
+    if (real) {
+      var d = new Date(o.at), end = o.history.filter(function (h) { return h.status === o.status; }).pop() || {};
+      document.querySelector(".od-head h1").textContent = "Order #" + o.id;
+      var tag = { delivered: "Delivered", rejected: "Declined", cancelled: "Cancelled" }[o.status] || S.stage(real).label;
+      document.querySelector(".od-pill .trim").textContent = tag;
+      document.querySelector(".od-head p").textContent = d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear() + " · " + tag + (end.at ? " " + hm(end.at) : "");
+      if (o.status === "rejected" || o.status === "cancelled") {
+        var pill = document.querySelector(".od-pill"); pill.style.background = "#fff2ef"; pill.style.color = "#c22a0f"; pill.querySelector("img").remove();
+        var amt = S.naira(o.refund != null ? o.refund : t.total || 0), w = /wallet/i.test(o.payment || "");
+        var note = document.createElement("div"); note.className = "trk-stop"; note.setAttribute("role", "status");
+        note.style.cssText = "display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:#fff2ef;color:#c22a0f;font:500 13px/18px Inter,system-ui,sans-serif";
+        note.innerHTML = '<i style="width:8px;height:8px;border-radius:50%;background:#e33516;flex:none;margin-top:5px"></i><div><b style="display:block;font-weight:600;margin-bottom:2px">' + (w ? amt + " refunded to your Venco Wallet" : amt + " refund on its way") + "</b>" +
+          (o.reason ? "Reason: " + String(o.reason).replace(/[<>&]/g, "") + ". " : "") + (w ? "It’s ready to use on your next order." : "It goes back to your " + String(o.payment).toLowerCase() + " within 3–5 working days.") + "</div>";
+        document.querySelector(".od-head").insertAdjacentElement("afterend", note);
+      }
+    }
+
+    // Pickup orders: where it was collected instead of a delivery address (Figma 3737:3709)
+    if (real ? real.fulfil === "pickup" : pickQ) {
+      var pp = (real && real.pickup) || { name: "Victoria Island", addr: "23 Adeola Odeku Street" };
+      document.querySelector(".box.addr .txt").innerHTML = '<p class="lbl trim">Pickup Location</p><p class="trim">' + (st.short || st.name) + (pp.name ? " · " + pp.name : "") + '</p><small style="font:400 12px/16px var(--font-inter);color:#6e7073">' + (pp.addr || pp.area || "") + "</small>";
+      if (!real || real.status === "delivered") {
+        var done = real && (real.history || []).filter(function (h) { return h.status === "delivered"; }).pop(), dd = real ? new Date(real.at) : new Date(2026, 9, 18);
+        document.querySelector(".od-pill .trim").textContent = "Picked";
+        document.querySelector(".od-head p").textContent = dd.getDate() + " " + MON[dd.getMonth()] + " " + dd.getFullYear() + " · Picked up at " + (done ? hm(done.at) : "1:46pm");
+      }
+      if (!real) document.querySelector("main").setAttribute("data-node-id", "3737:3709");
+      var km = S.storeDistance ? S.storeDistance(o.sid, (real && real.customer && real.customer.estate) || S.currentEstate()) : null, mt = document.querySelector(".shop-meta > .trim");
+      if (mt && km != null) mt.textContent = km + "km away";
+    }
+
+    // Repeat order (RES-007): refill the cart with this order and go straight to checkout
+    document.getElementById("repeat").addEventListener("click", function () {
+      if (!S.reorder({ lines: o.lines.map(function (l) { return { id: l.id, qty: l.qty }; }) })) { S.toast("These items aren’t available right now"); return; }
+      location.href = "checkout.html";
+    });
+    // Download receipt: no file in the prototype — confirm with a toast.
+    document.getElementById("receipt").addEventListener("click", function () { S.toast("Receipt saved to Downloads"); });
+  })();
+</script>
+</body>
+</html>

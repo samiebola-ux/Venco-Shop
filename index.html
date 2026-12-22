@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venco Shop · Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #11302d; --deep: #03211e; --lime: #c1f16d; --mint: #d9f6e4;
+    --text: #ffffff; --soft: rgba(255,255,255,.66); --faint: rgba(255,255,255,.1);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--deep); color: var(--text); font: 15px/1.5 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2 { font-family: "Sora", sans-serif; letter-spacing: -.025em; margin: 0; }
+
+  .page { position: relative; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px;
+    max-width: 1440px; margin: 0 auto; padding: 40px clamp(24px, 5vw, 80px); }
+
+  /* left: the pitch and the two ways in */
+  .intro { display: flex; flex-direction: column; gap: 28px; max-width: 520px; }
+  .logo { position: absolute; right: clamp(24px, 5vw, 80px); bottom: 32px; height: 18px; width: auto; opacity: .9; }
+  .intro h1 { font-size: clamp(36px, 4.4vw, 60px); font-weight: 600; line-height: 1.04; }
+  .intro h1 em { font-style: normal; color: var(--lime); }
+  .lede { margin: -8px 0 0; color: var(--soft); font-size: 17px; max-width: 42ch; }
+
+  .ways { display: grid; gap: 12px; margin-top: 8px; }
+  .way { display: grid; grid-template-columns: 48px 1fr 24px; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 12px;
+    background: var(--faint); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: background .2s ease, box-shadow .2s ease; }
+  .way:hover { background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(193,241,109,.5); }
+  .way:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .way .ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--lime); color: var(--green); }
+  .way.mer .ic { background: #e2d9fb; }
+  .way.adm .ic { background: #c9e9f7; }
+  .way .ic svg { width: 22px; height: 22px; }
+  .way b { display: block; font: 600 17px/1.3 "Sora"; }
+  .way small { display: block; margin-top: 2px; color: var(--soft); font-size: 13.5px; }
+  .way .arr { width: 20px; height: 20px; color: var(--soft); transition: translate .25s cubic-bezier(.2, .8, .2, 1), color .2s; }
+  .way:hover .arr { translate: 4px 0; color: var(--lime); }
+  .note { margin: 0; color: rgba(255,255,255,.5); font-size: 13px; }
+
+  /* right: both sides of one order, the portal behind and the phone in front */
+  .scene { position: relative; height: min(78vh, 720px); min-height: 480px; }
+  .win { position: absolute; right: 0; top: 6%; width: 92%; aspect-ratio: 1440 / 900; border-radius: 12px; overflow: hidden; background: #fff;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 80px -30px rgba(0,0,0,.7); }
+  .win i { display: flex; gap: 6px; padding: 10px 12px; background: #f6f7f5; border-bottom: 1px solid #e5e8e4; }
+  .win i b { width: 9px; height: 9px; border-radius: 50%; background: #dcdfdb; }
+  .win img { display: block; width: 100%; }
+  .phone { position: absolute; left: 0; bottom: 0; height: 86%; aspect-ratio: 417 / 876; padding: 1.4%; border-radius: 13% / 6.2%; background: #0a1a18;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 40px 70px -24px rgba(0,0,0,.75); }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 11.6% / 5.4%; }
+  .tag { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--green);
+    font: 600 12.5px/1 "Inter"; box-shadow: 0 12px 28px -12px rgba(0,0,0,.5); white-space: nowrap; }
+  .tag i { width: 8px; height: 8px; border-radius: 50%; background: #2fb36b; }
+  .tag.t1 { left: 31%; bottom: 14%; }
+  .tag.t2 { right: 4%; top: 0; }
+
+  @media (max-width: 960px) {
+    .page { grid-template-columns: 1fr; gap: 48px; padding: 32px 20px 88px; }
+    .logo { right: 20px; bottom: 32px; }
+    .intro { max-width: none; }
+    .scene { height: 440px; min-height: 0; }
+    .win { width: 88%; }
+  }
+  @media (max-width: 520px) { .scene { height: 340px; } .tag.t2 { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="intro">
+    <h1>Venco Shop, from <em>both sides</em> of the order.</h1>
+    <p class="lede" id="lede">A working prototype. Order as a resident, then run the store that receives it. Every page works and the data is shared.</p>
+
+    <nav class="ways" aria-label="Platforms">
+      <a class="way res" href="app.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+        <span><b>Resident App</b><small>Browse estate stores, pay from the wallet, track the rider</small></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="way mer" href="merchant/index.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M9 20v-6h6v6"/></svg></span>
+        <span><b>Merchant Portal</b><small>Accept orders, manage stock, storefront and settlements</small></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="way adm" href="https://venco-marketplace.vercel.app/admin/index.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></span>
+        <span><b>Venco Admin</b><small>Approve stores, settle disputes, manage estates and fees</small></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <p class="note">Tip: keep the app and the portal open in two tabs to watch an order move between them.</p>
+  </section>
+
+  <img class="logo" src="assets/new/venco-logo.png" alt="Venco">
+  <div class="scene" aria-hidden="true">
+    <div class="win"><i><b></b><b></b><b></b></i><img src="assets/thumbs/app-merchant.jpg" alt=""></div>
+    <div class="phone"><img src="assets/thumbs/app-resident.jpg" alt=""></div>
+    <span class="tag t1"><i></i>Order placed · PricePally</span>
+    <span class="tag t2"><i></i>New order to accept</span>
+  </div>
+</div>
+<script>
+  // Venco Admin is internal: only on this Mac's dev server, never on the public Vercel link (excluded in .vercelignore)
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.querySelector(".way.adm").remove();
+</script>
+</body>
+</html>

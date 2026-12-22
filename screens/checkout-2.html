@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/orders.css">
+<style>
+  /* Figma: "Checkout - Place Order" variant (3:8682) */
+  .o-body { margin-top: 10px; gap: 40px; padding-bottom: 48px; }
+  .label { font: 500 14px/24px var(--font-inter); color: #3c3c3c; white-space: nowrap; }
+  .sec { display: flex; flex-direction: column; gap: 16px; }
+
+  .addr-top { background: #f7f8f7; padding: 16px; border-radius: 12px 12px 0 0; display: flex; align-items: center; justify-content: space-between; }
+  .addr { flex: 1 0 0; min-width: 1px; display: flex; align-items: center; gap: 12px; }
+  .addr img { width: 24px; height: 24px; }
+  .addr > div { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 12px; }
+  .addr b { font: 600 14px/24px var(--font-inter); color: var(--ink); }
+  .addr small { font: 400 13px/18px var(--font-inter); color: #474747; }
+  .change { display: flex; align-items: center; justify-content: center; padding: 8px 10px; border: 1px solid #e5e5e5; border-radius: 100px;
+    font: 500 13px/24px var(--font-inter); color: var(--green-500); white-space: nowrap; }
+  .eta { background: #d2f390; border-radius: 0 0 12px 12px; padding: 12px 20px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    font: 400 12px/16px var(--font-inter); letter-spacing: -.12px; color: var(--ink); white-space: nowrap; }
+  .eta img { width: 12px; height: 12px; }
+  .eta > span { display: flex; gap: 4px; }
+  .eta b { font-weight: 600; }
+
+  .instr { display: flex; flex-direction: column; gap: 20px; }
+  .note { display: block; width: 100%; height: 67px; padding: 16px; border: 1px solid #e1e1e1; border-radius: 12px; background: #fff; resize: none; outline: none;
+    font: 400 14px/18px var(--font-inter); letter-spacing: -.28px; color: var(--ink); }
+  .note::placeholder { color: #757575; opacity: 1; }
+  .note:focus { border-color: var(--green-500); }
+  .save { display: flex; align-items: center; justify-content: center; padding: 22px 20px; border-radius: 12px; background: #eff1f6;
+    font: 600 16px/normal var(--font-sora); color: var(--green-500); }
+  .save[data-done] { background: var(--lime); }
+
+  .pay { display: flex; flex-direction: column; gap: 18px; }
+  .opts { display: flex; flex-direction: column; gap: 14px; }
+  .opt { height: 64px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 0 15px; background: #fff; border: 1px solid #e3e8ec; border-radius: 12px; text-align: left; }
+  .opt[aria-checked="true"] { border-color: var(--green-500); box-shadow: 0 0 0 3px var(--lime); }
+  .opt .tile { position: relative; flex-shrink: 0; width: 32px; height: 32px; border-radius: 6.194px; background: #efeff1; overflow: clip; }
+  .opt .tile img { position: absolute; left: 50%; top: calc(50% + .52px); width: 20px; height: 20px; transform: translate(-50%, -50%); }
+  .opt .tile img.lm { left: 6px; top: 6px; transform: none; }
+  .opt .txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 12px; }
+  .opt .txt b { font: 600 14px/24px var(--font-inter); color: var(--ink); }
+  .opt .txt small { font: 400 12px/18px var(--font-inter); color: #474747; }
+  .opt .txt small.err { color: #e42a2a; }
+  .radio { position: relative; flex-shrink: 0; width: 20px; height: 20px; border-radius: 62.992px; border: 1.181px solid #c9cacd; }
+  .radio img { position: absolute; left: 3.78px; top: 3.78px; width: 10.079px; height: 10.079px; }
+  .radio .on { display: none; left: 2.82px; top: 2.82px; width: 12px; height: 12px; }
+  .opt[aria-checked="true"] .radio { border-color: var(--green-500); }
+  .opt[aria-checked="true"] .radio .on { display: block; }
+  .opt[aria-checked="true"] .radio .off { display: none; }
+  /* one CSS dot tied to aria-checked (no hidden images), so the selected method is unambiguous everywhere */
+  .opt .radio img { display: none !important; }
+  .opt .radio::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #11302d; transform: scale(0); }
+  .opt[aria-checked="true"] .radio::after { transform: scale(1); }
+
+  .summary { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .cart-link { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; }
+  .cart-link > div { display: flex; flex-direction: column; gap: 18px; }
+  .cart-link .what { display: flex; align-items: center; gap: 8px; font: 500 14px/24px var(--font-inter); color: var(--ink); white-space: nowrap; }
+  .cart-link .what i { width: 4px; height: 4px; border-radius: 40px; background: var(--ink); opacity: .2; }
+  .chev { position: relative; width: 6.5px; height: 13px; transform: scaleY(-1); flex-shrink: 0; }
+  .chev img { position: absolute; left: -.8125px; top: -.8125px; width: 8.125px; height: 14.625px; }
+  /* Black Friday savings (5162:8278): lime-wash row under Total (same as css/checkout.css) */
+  .deal-save { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 8px; background: #f1ffe8; overflow: clip; }
+  .deal-save[hidden] { display: none; }
+  .deal-save-t { font: 500 13px/normal var(--font-inter); color: #063935; white-space: nowrap; }
+  .deal-save-ic { position: relative; flex: none; width: 13.714px; height: 16px; overflow: clip; }
+  .deal-save-ic > span { position: absolute; top: -.549px; right: -.121px; bottom: .203px; left: .152px; display: flex; align-items: center; justify-content: center; }
+  .deal-save-ic img { flex: none; width: 9.48571px; height: 13.9429px; transform: rotate(20deg); }
+</style>
+</head>
+<body>
+<main class="screen orders" data-node-id="3:8682">
+
+  <header class="o-top">
+    <div class="status-bar"></div>
+    <div class="o-top-row" style="justify-content:flex-start">
+      <div class="o-title">
+        <a class="icon-btn" href="cart-full.html" onclick="if (history.length > 1) { history.back(); return false; }" aria-label="Back">
+          <img class="i24" alt="" src="../assets/figma/dd22e1a3e7917c6b9021972693fa8dad357486c8.svg" width="24" height="24">
+        </a>
+        <h1 class="trim">Checkout</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="o-body">
+    <div data-bag-alerts></div>
+    <section class="sec">
+      <h2 class="label trim">Delivery To</h2>
+      <div>
+        <div class="addr-top">
+          <div class="addr">
+            <img alt="" src="../assets/figma/ab8f101544f07e8832fb34582acba629bb27414c.svg" width="24" height="24">
+            <div><b class="trim">Block C, Flat 4</b><small class="trim">Parkview Estate, Lagos</small></div>
+          </div>
+          <a class="change" href="delivery-address.html"><span class="trim">Change</span></a>
+        </div>
+        <div class="eta">
+          <img alt="" src="../assets/figma/65455bab2224e228b1fe77925393a0bbc1b2daef.svg" width="12" height="12">
+          <span><span class="trim">Delivery Time:</span><b class="trim">20 - 30 minutes</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk di" data-di>
+      <div class="di-head">
+        <label class="lbl trim" for="note">Delivery Instructions</label>
+        <span class="di-saved" data-di-saved aria-live="polite"></span>
+      </div>
+      <textarea class="note" id="note" maxlength="160" placeholder="Add access code, best entrance"></textarea>
+    </section>
+
+    <section class="pay">
+      <h2 class="label trim">Payment Method</h2>
+      <div class="opts" role="radiogroup" aria-label="Payment Method" id="opts">
+        <button class="opt" type="button" role="radio" aria-checked="true" data-pay-opt="wallet">
+          <span class="tile"><img alt="" src="../assets/figma/b55546efe0928280754563c69ab94393b338b4c0.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Venco Wallet</b><small class="trim" data-pay-sub>Balance: ₦2,560,600</small></span>
+          <span class="radio"><img class="on" alt="" src="../assets/figma/0812269738677c8a1322e518207403f8143db4f8.svg" width="12" height="12"><img class="off" alt="" src="../assets/figma/760a3432865bf14349d06138d8b8b9ac82b37fb2.svg" width="32" height="32"></span>
+        </button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-pay-opt="card">
+          <span class="tile"><img alt="" src="../assets/figma/a63398b120d1bde338f11656d6e866855a863f29.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Debit Card</b><small class="trim" data-pay-sub>Secure gateway checkout</small></span>
+          <span class="radio"><img class="on" alt="" src="../assets/figma/0812269738677c8a1322e518207403f8143db4f8.svg" width="12" height="12"><img class="off" alt="" src="../assets/figma/760a3432865bf14349d06138d8b8b9ac82b37fb2.svg" width="32" height="32"></span>
+        </button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-pay-opt="bank">
+          <span class="tile"><img class="lm" alt="" src="../assets/figma/771a3278beb582c4dffc3f2b6818c7b7616cc5e6.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Bank Transfer</b><small class="trim" data-pay-sub>Secure gateway checkout</small></span>
+          <span class="radio"><img class="on" alt="" src="../assets/figma/0812269738677c8a1322e518207403f8143db4f8.svg" width="12" height="12"><img class="off" alt="" src="../assets/figma/760a3432865bf14349d06138d8b8b9ac82b37fb2.svg" width="32" height="32"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="sec" data-promo-slot="label trim"></section>
+
+    <section class="summary">
+      <a class="cart-link" href="cart-full.html">
+        <div>
+          <h2 class="label trim">Your Cart Summary</h2>
+          <p class="what"><span class="trim">PricePally</span><i></i><span class="trim" id="c2count">2 items</span></p>
+        </div>
+        <span class="chev"><img alt="" src="../assets/figma/379af62c9665766c53564796204cb844c3e0dad1.svg" width="8.125" height="14.625"></span>
+      </a>
+      <div class="o-zig"><i></i><img alt="" src="../assets/figma/271df8e4ba0a0b4585d237a720ce9132e394e68e.svg" width="403.594" height="11"></div>
+      <div class="o-rows">
+        <div class="o-row"><span class="trim">Item Subtotal</span><b class="trim" id="c2sub">₦3,535</b></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <div class="o-row"><span class="trim">Delivery fee</span><b class="trim" data-sum="delivery">₦1,800</b></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <div class="o-row"><span class="trim">Service fee</span><b class="trim" data-fee>₦800</b></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <div class="o-row" data-sum-row="discount" hidden><span class="trim">Discount</span><b class="trim" data-sum="discount">– ₦0</b></div>
+        <img class="o-rule" data-sum-rule="discount" hidden alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <div class="o-row total"><span class="trim">Total</span><b class="trim" data-total>₦5,735</b></div>
+        <div class="deal-save" id="dealSave" hidden role="status"><span class="deal-save-ic" aria-hidden="true"><span><img alt="" src="../assets/figma/3b776a6c93edecdd6ad3b47507a75ee7729adeee.svg" width="9.48571" height="13.9429"></span></span><span class="deal-save-t"></span></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+      </div>
+    </section>
+  </div>
+
+  <footer class="o-cta-bar">
+    <a class="o-cta" href="checkout-success.html" id="c2place" data-place><span class="trim" data-cta-label>Place Order</span><i></i><span class="trim" data-total>₦5,735</span></a>
+    <div class="home-indicator"></div>
+  </footer>
+</main>
+<script src="../js/delivery-time.js"></script>
+<script src="../js/bag.js"></script>
+<script src="../js/pay.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  // Black Friday savings: (normal price − deal price) × qty over the cart's Flash Deal / item-sale lines
+  (function () {
+    var S = VencoStore, ds = document.getElementById("dealSave");
+    function paint() {
+      var n = Math.round(S.lines().reduce(function (a, l) { return a + (l.item.dealWas > l.item.price ? (l.item.dealWas - l.item.price) * l.qty : 0); }, 0));
+      ds.hidden = !(n > 0); ds.querySelector(".deal-save-t").textContent = "You save " + S.naira(n) + (window.VENCO_BF ? " with Black Friday deals" : " on deals");
+    }
+    paint(); document.addEventListener("cart:change", paint);
+  })();
+</script>
+<script>
+  (function () {
+    // Summary follows the shared cart; Place Order snapshots it for the tracking screens.
+    var S = VencoStore;
+    function render() {
+      var t = S.totals();
+      document.getElementById("c2count").textContent = t.count + (t.count === 1 ? " item" : " items");
+      var stores = S.lines().map(function (l) { return l.item.store; }).filter(function (s, i, a) { return s && a.indexOf(s) === i; });
+      if (stores.length) document.querySelector(".summary .what > span").textContent = stores.length > 1 ? stores.length + " stores" : stores[0];
+      document.getElementById("c2sub").textContent = S.naira(t.subtotal);
+      document.querySelectorAll("[data-total]").forEach(function (el) { el.textContent = S.naira(t.total); });
+    }
+    render(); document.addEventListener("cart:change", render);
+    // Delivery To shows the address picked on delivery-address.html
+    var addr = S.address(), box = document.querySelector(".addr-top .addr");
+    box.querySelector("b").textContent = addr.title; box.querySelector("small").textContent = addr.sub;
+    // Payment (wallet / card + OTP / transfer), promo code, fee rows and Place Order: js/pay.js
+    VencoPay.checkout({});
+    // Payment options behave as a radio group.
+    var opts = document.querySelectorAll("#opts .opt");
+    opts.forEach(function (o) {
+      o.addEventListener("click", function () { opts.forEach(function (x) { x.setAttribute("aria-checked", String(x === o)); }); });
+    });
+  })();
+</script>
+</body>
+</html>

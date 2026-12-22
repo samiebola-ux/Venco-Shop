@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · Venco Merchant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="css/portal.css">
+<link rel="stylesheet" href="css/auth-panel.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/store.js"></script>
+<script src="js/merchant.js"></script>
+<style>
+  /* Sign-in: the shared photo panel (css/auth-panel.css, js/auth-panel.js) on the left, a clean form on the right */
+  body { background: #fff; }
+  .auth { min-height: 100vh; display: grid; grid-template-columns: minmax(420px, 43%) minmax(0, 1fr); background: #fff; }
+  .auth-form { display: flex !important; flex-direction: column; align-items: center; padding: 28px 56px 48px !important; }
+  .si-top { width: min(400px, 100%); height: 44px; display: flex; align-items: center; }
+  .ob-lock { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .ob-lock img { height: 21px; width: auto; }
+  .ob-lock .sep { width: 1px; height: 18px; background: #dfe2df; flex: none; }
+  .ob-lock .nm { font: 500 15px var(--m-display); letter-spacing: -.2px; color: #5d6462; }
+  .si-mid { flex: 1; width: 100%; display: grid; place-items: center; }
+  .af-in { width: min(400px, 100%); }
+  .auth-form form { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+  .auth-form form .field + .field { margin-top: 6px; }   /* a little more air between email/phone and password */
+  .auth-form .btn svg { width: 16px; height: 16px; }
+  .auth-form .back-l { align-self: center; display: inline-flex; align-items: center; gap: 4px; color: var(--m-muted); font-size: 13px; }
+  .auth-form .back-l svg { width: 15px; height: 15px; }
+  .auth-form .va-note a, .auth-form .va-note button { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .auth-form [data-ferr]:empty { display: none; }
+  .auth-form h1 { font: 600 28px/1.15 var(--m-display); letter-spacing: -1px; }
+  .auth-form .lead { color: var(--m-muted); margin-top: 6px; font-size: 14px; }
+  .auth-form .head { margin-bottom: 22px; }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--m-faint); font-size: 12px; margin: 4px 0; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--m-line); }
+  .cant { text-align: center; font-size: 12.5px; color: var(--m-muted); margin-top: 4px; }
+  .cant .btn-text { font-size: 12.5px; padding: 0; color: var(--m-muted); }
+  .cant p { margin-top: 8px; line-height: 1.5; text-align: left; padding: 10px 12px; border-radius: 8px; background: var(--m-sunk); border: 1px solid var(--m-line); }
+  .cant b { color: var(--m-ink); font-weight: 600; }
+  .auth-form .back-l svg { width: 15px; height: 15px; }
+  @media (max-width: 900px) {
+    .auth { grid-template-columns: 1fr; }
+    .auth-form { padding: calc(18px + env(safe-area-inset-top, 0px)) 20px calc(32px + env(safe-area-inset-bottom, 0px)) !important; }
+    .si-mid { place-items: start center; padding-top: 28px; }
+    .auth-form h1 { font-size: 25px; }
+  }
+  /* premium form look, shared with onboarding */
+  .auth-form h1 { font: 600 32px/1.12 var(--m-display); letter-spacing: -1.2px; color: #15191b; }
+  .auth-form .lead { font-size: 15px; color: #6b7270; margin-top: 8px; }
+  .auth-form .head { margin-bottom: 26px; }
+  .auth-form .field label { font: 500 13px var(--m-ui); color: #3a403e; }
+  .auth-form .input { height: 50px; border-radius: 8px; border: 1px solid #e3e6e3; box-shadow: 0 1px 2px rgba(16,24,20,.04); font-size: 15px; transition: border-color .15s, box-shadow .15s; }
+  .auth-form .input:hover { border-color: #cdd3cf; }
+  .auth-form .input:focus { border-color: var(--v-green); box-shadow: var(--m-ring); outline: 0; }
+  .auth-form .btn-lg { height: 52px; border-radius: 10px; font-size: 15px; }
+  .auth-form .btn-primary { background: var(--m-btn); color: var(--v-lime); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 10px 20px -12px rgba(17,48,45,.75); }
+  .auth-form .btn-secondary { background: #fff; border: 1px solid #e3e6e3; color: #15191b; box-shadow: 0 1px 2px rgba(16,24,20,.04); }
+  .auth-form .btn-secondary:hover { border-color: #cdd3cf; }
+  .auth-form .field:has(.bad) > .hint, .auth-form .field:has(.f-err:not(:empty):not([hidden])) > .hint { display: none; }
+  .pw-lbl { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pw-lbl .btn-text { padding: 0; font: 500 12.5px var(--m-ui); color: #3a403e; text-decoration: underline; text-underline-offset: 3px; }
+  /* the logo lives on the photo panel; the form header only shows it on phones, where the panel is hidden */
+  @media (min-width: 901px) { .ob-top .ob-lock, .si-top .ob-lock { display: none !important; } .ob-top { justify-content: flex-end; } }
+  .ob-lock { gap: 10px !important; }
+  .ob-lock .nm { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 6px; background: #e8f0ec; color: var(--v-green); font: 700 10.5px/1 var(--m-ui) !important; letter-spacing: .1em !important; text-transform: uppercase; }
+  /* spacing: one rhythm for every view (8px base) */
+  .auth-form .head { margin-bottom: 32px; }
+  .auth-form .lead { margin-top: 8px; }
+  .auth-form form { gap: 0; }
+  .auth-form form > * + * { margin-top: 20px; }
+  .auth-form .field { gap: 8px; }
+  .auth-form form .field + .field { margin-top: 20px; }
+  .auth-form form > .forgot { margin-top: 10px; display: flex; justify-content: flex-end; }
+  .forgot .btn-text { padding: 0; font: 500 13px var(--m-ui); color: #3a403e; text-decoration: underline; text-underline-offset: 3px; }
+  .forgot .btn-text:hover { color: var(--v-green); }
+  .auth-form form > [data-ferr] { margin-top: 16px; }
+  .auth-form form > .btn-primary { margin-top: 28px; }
+  .auth-form form > .forgot + .btn-primary, .auth-form form > .forgot + [data-ferr] + .btn-primary { margin-top: 24px; }
+  .auth-form form > .back-l { margin-top: 16px; }
+  .auth-form form > .or { margin: 28px 0 0; }
+  .auth-form form > .or + .btn { margin-top: 20px; }
+  /* sign-in and onboarding: flat buttons, no shadows (the keyboard focus ring stays) */
+  .btn:not(:focus-visible) { box-shadow: none !important; }
+</style>
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-art" data-panel></aside>
+  <section class="auth-form">
+    <header class="si-top"><a class="ob-lock" href="index.html" aria-label="Venco Merchant"><img src="../assets/new/venco-logo-green.png" alt="Venco"><span class="nm">Merchant</span></a></header>
+    <div class="si-mid"><div class="af-in" id="auth" aria-live="polite"></div></div>
+  </section>
+</div>
+<script src="js/auth-panel.js"></script>
+<script src="js/account.js"></script>
+<script src="js/auth.js"></script>
+<script>
+// Sign in: "Email or phone" → a 4-digit code to the account's phone → signed in. Accounts with a password set can use it
+// instead ("Use a password instead"), with the wrong-password count and the 1-minute lock. The code path also covers a
+// forgotten password, so there's no separate reset flow.
+(function () {
+  var root = document.getElementById("auth"), esc = VM.esc, q = new URLSearchParams(location.search), NEXT = q.get("next");
+  // view: "pw" (default: email or phone + password) · "code" (a one-time code; also the forgot-password path) · "setpw"
+  var view = "pw", sub = "id", who = "", acc = null, box = null, tick = null, keep = true, help = false, reset = false;
+  try { var pre = sessionStorage.getItem("venco:m:prefill"); if (pre) { who = pre; sessionStorage.removeItem("venco:m:prefill"); } } catch (e) {}
+  function I(n) { return ACC.icon(n); }
+  function go(url) { location.href = url; }
+  function formErr(html, tone) { var el = root.querySelector("[data-ferr]"); if (!el) return; el.innerHTML = html ? '<div class="va-note ' + (tone || "bad") + '">' + I("alert") + "<span>" + html + "</span></div>" : ""; }
+  function lockMsg(ms) { return "Too many wrong passwords. Try again in " + Math.ceil(ms / 1000) + "s, or sign in with a code."; }
+  function head(h, p) { return '<div class="head"><h1>' + h + '</h1><p class="lead">' + p + "</p></div>"; }
+  function idField() { return '<div class="field"><label for="who">Email or phone</label><input class="input" id="who" autocomplete="username" inputmode="email" placeholder="you@store.com or 0803 123 4567" value="' + esc(who) + '"></div>'; }
+  function destination(a) { return '<div class="va-to">' + VM.icon("phone") + "<span>Code sent to <b>" + esc(VAUTH.maskPhone(a.phone)) + '</b></span><button type="button" class="btn-text" data-change>Change</button></div>'; }
+  function keepBox() { return ""; }   // no "Keep me signed in" option: vendors stay signed in on this device (keep = true)
+  // "Use a password instead" only shows for an account that has a password set
+  function pwLink(a) { return a && a.pw && !reset ? '<button type="button" class="btn-text back-l" data-view="pw">' + I("lock") + "Use your password instead</button>" : ""; }
+  function helpLine() {
+    return '<div class="cant"><button type="button" class="btn-text" data-help aria-expanded="' + help + '">Can’t sign in?</button>' +
+      (help ? '<p>We text the code to the phone on your account. If you no longer have that phone, email <b>merchants@venco.co</b> from your account email and we’ll help you back in.</p>' : "") + "</div>";
+  }
+  function stopTick() { clearInterval(tick); tick = null; }
+  function kill() { if (box) box.destroy(); box = null; stopTick(); }
+
+  function paint() {
+    kill();
+    var h = "";
+    if (view === "code" && sub === "id") {
+      h = head(reset ? "Reset your password" : "Sign in with a code", reset ? "We’ll text a code to the phone on your account, then you’ll set a new password." : "We’ll text a 4-digit code to the phone on your account.") +
+        '<form id="f" class="af" novalidate>' + idField() + '<div data-ferr></div>' +
+        '<button class="btn btn-primary btn-lg btn-block" type="submit" data-go>Send code</button>' +
+        '<button type="button" class="btn-text back-l" data-view="pw">' + I("lock") + "Back to password sign in</button>" + "</form>";
+    } else if (view === "code") {
+      h = head("Enter your code", reset ? "Then you’ll choose a new password." : "Welcome back, " + esc(acc.name.split(" ")[0]) + ".") + '<form id="f" class="af" novalidate>' + destination(acc) + '<div id="code"></div><div data-ferr></div>' +
+        (reset ? "" : keepBox()) + '<button class="btn btn-primary btn-lg btn-block" type="submit" data-go>' + (reset || !acc.pw ? "Continue" : "Sign in") + "</button>" + pwLink(acc) + "</form>";
+    } else if (view === "setpw") {
+      h = head(acc.pw ? "Choose a new password" : "Create a password", "You’ll sign in with your email or phone and this password.") + '<form id="f" class="af" novalidate>' +
+        '<div class="field"><label for="npw">New password</label>' + VAUTH.pwField("npw", "At least 8 characters", "new-password") + VAUTH.meterHtml("npwM") + "</div>" + keepBox() +
+        '<div data-ferr></div><button class="btn btn-primary btn-lg btn-block" type="submit" data-go>Save and sign in</button></form>';
+    } else {
+      h = head("Welcome back", "Sign in to manage your store.") + '<form id="f" class="af" novalidate>' + idField() +
+        '<div class="field"><label for="pw">Password</label>' + VAUTH.pwField("pw", "Enter your password") + "</div>" +
+        '<div class="forgot"><button type="button" class="btn-text" data-forgot>Forgot password?</button></div>' + keepBox() +
+        '<div data-ferr></div><button class="btn btn-primary btn-lg btn-block" type="submit" data-go>Sign in</button>' +
+        '<div class="or">New to Venco?</div><a class="btn btn-secondary btn-lg btn-block" href="onboarding.html">Register your store</a></form>';
+    }
+    root.innerHTML = h;
+    var f = root.querySelector("#f"); ACC.liveClear(f); VAUTH.wirePw(f);
+    f.addEventListener("submit", submit);
+    f.addEventListener("input", function (e) {
+      if (e.target.id === "who") { who = e.target.value; formErr(""); if (view === "pw") { stopTick(); root.querySelector("[data-go]").disabled = false; showLock(); } }
+      if (e.target.id === "pw") formErr("");
+      if (e.target.id === "npw") { formErr(""); VAUTH.paintMeter("npwM", e.target.value); }
+    });
+    f.addEventListener("change", function (e) { if (e.target.id === "keep") keep = e.target.checked; });
+    if (root.querySelector("#code")) box = VAUTH.codeBox(root.querySelector("#code"), { channel: "sms", to: VAUTH.maskPhone(acc.phone), onDone: codeOk });
+    if (innerWidth > 900) { var fw = f.querySelector("#who") && !who ? f.querySelector("#who") : f.querySelector("#pw"); if (fw) fw.focus(); }
+    if (view === "pw" && who) showLock();
+  }
+  function showLock() {
+    var a = VAUTH.find(who), ms = a ? VAUTH.lockedFor(a.email) : 0, b = root.querySelector("[data-go]");
+    if (!ms || !b) return;
+    b.disabled = true; formErr(lockMsg(ms));
+    stopTick(); tick = setInterval(function () { var m2 = VAUTH.lockedFor(a.email); if (!m2) { stopTick(); b.disabled = false; formErr(""); return; } formErr(lockMsg(m2)); }, 1000);
+  }
+  function busy(on, label) { var b = root.querySelector("[data-go]"); if (!b) return; b.disabled = on; if (on) { b.dataset.l = b.textContent; b.innerHTML = '<span class="acc-spin" style="border-color:rgba(193,241,109,.35);border-top-color:var(--v-lime)"></span>' + label; } else if (b.dataset.l) b.textContent = b.dataset.l; }
+  // who is signing in: returns the account, or shows why not
+  function lookup(f) {
+    var el = f.querySelector("#who"), v = el.value.trim(); who = v;
+    if (!v) { ACC.err(el, "Enter your email or phone"); return null; }
+    if (v.indexOf("@") > -1 ? !ACC.validEmail(v) : VAUTH.normPhone(v).length !== 11) { ACC.err(el, v.indexOf("@") > -1 ? "Enter a valid email address" : "Enter a valid email or an 11-digit phone number"); return null; }
+    var a = VAUTH.find(v);
+    if (!a) { formErr('No account uses that email or phone. <a class="btn-text" href="onboarding.html">Register your store</a>'); return null; }
+    var why = VAUTH.blocked(a); if (why) { formErr(esc(why)); return null; }
+    return a;
+  }
+  function done(a) { VM.toast("<b>Signed in</b> · welcome back, " + esc(a.name.split(" ")[0])); var to = VAUTH.signIn(a, keep, NEXT); setTimeout(function () { go(to); }, 350); }
+  // after the code: a reset or an account with no password yet goes on to set one
+  function codeOk() { if (reset || !acc.pw) { view = "setpw"; paint(); return; } done(acc); }
+  function submit(e) {
+    e.preventDefault(); var f = e.target; ACC.clear(f); formErr("");
+    if (view === "pw") {
+      var a = lookup(f); if (!a) return;
+      var ms = VAUTH.lockedFor(a.email); if (ms) return showLock();
+      var pw = f.querySelector("#pw");
+      if (!a.pw) return formErr('This account doesn’t have a password yet. <button type="button" class="btn-text" data-send>Text me a code</button> to sign in and create one.', "warn");
+      if (!pw.value) return ACC.err(pw, "Enter your password");
+      busy(true, "Signing in…");
+      VAUTH.checkPw(a, pw.value).then(function (ok) {
+        busy(false);
+        if (ok) return done(a);
+        var x = VAUTH.fail(a.email);
+        if (x.until) return showLock();
+        var left = VAUTH.MAX_FAILS - x.fails;
+        ACC.err(pw, "That password isn’t right" + (left <= 2 ? " · " + left + " " + (left === 1 ? "try" : "tries") + " left" : ""));
+        pw.select();
+      });
+      return;
+    }
+    if (view === "setpw") {
+      var np = f.querySelector("#npw"), v2 = np.value;
+      if (VAUTH.strength(v2) < 3) return ACC.err(np, VAUTH.pwMissing(v2));
+      busy(true, "Saving…");
+      VAUTH.setPassword(acc.email, v2).then(function (a2) { VAUTH.clearFails(acc.email); VM.toast("<b>Password saved</b>"); done(a2 || acc); });
+      return;
+    }
+    if (sub === "id") { var b = lookup(f); if (!b) return; acc = b; sub = "code"; paint(); VM.toast("Code sent to <b>" + esc(VAUTH.maskPhone(acc.phone)) + "</b>"); return; }
+    if (box) box.check();
+  }
+  root.addEventListener("click", function (e) {
+    var t;
+    if ((t = e.target.closest("[data-view]"))) { if (acc && !who) who = acc.email; view = t.dataset.view; sub = "id"; reset = false; formErr(""); paint(); return; }
+    if (e.target.closest("[data-forgot]")) { var wi = root.querySelector("#who"); if (wi) who = wi.value.trim(); view = "code"; sub = "id"; reset = true; formErr(""); paint(); return; }
+    if (e.target.closest("[data-change]")) { sub = "id"; paint(); return; }
+    if (e.target.closest("[data-help]")) { help = !help; var c = root.querySelector(".cant"); if (c) c.outerHTML = helpLine(); return; }
+    if (e.target.closest("[data-send]")) { var a = VAUTH.find(who); if (!a) return; acc = a; view = "code"; sub = "code"; paint(); VM.toast("Code sent to <b>" + esc(VAUTH.maskPhone(acc.phone)) + "</b>"); }
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

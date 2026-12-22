@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Help &amp; Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/account.css">
+<style>
+  /* Figma: "Venco Support" (13:2098) — content 18:5754 at x 20, y 122 */
+  .sheet-sp .disc img { left: 10px; top: 10.69px; width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<main class="screen acc" data-node-id="13:2098">
+
+  <header class="acc-top">
+    <div class="status-bar"></div>
+    <div class="acc-row">
+      <div class="lead">
+        <a class="icon-btn" href="home.html" data-back aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Help &amp; Support</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="sp-body">
+    <h2 class="trim">Some frequently asked questions</h2>
+    <div class="faqs">
+      <div class="faq" role="button" tabindex="0" aria-expanded="true">
+        <h3 class="trim">Where is my order</h3>
+        <p class="trim">Check live status, timestamps, and your delivery code under the Orders tab.</p>
+      </div>
+      <div class="faq h95" role="button" tabindex="0" aria-expanded="true">
+        <h3 class="trim">How do refunds work?</h3>
+        <p class="trim">If a merchant can't fulfil your order, a refund starts automatically, no charge is ever taken twice.</p>
+      </div>
+      <div class="faq h95" role="button" tabindex="0" aria-expanded="true">
+        <h3 class="trim">My payment failed, was I charged?</h3>
+        <p class="trim">No. A declined payment never touches your balance; your cart stays exactly as it was.</p>
+      </div>
+    </div>
+    <a class="cta" href="support-3.html" data-open-support><span class="trim">Chat with Venco Support</span></a>
+  </div>
+
+  <footer class="acc-foot"><div class="home-indicator"></div></footer>
+
+  <!-- Figma 18:5775: the Venco Support sheet over this page -->
+  <div class="sp-sheet" hidden>
+    <div class="dim" aria-hidden="true"></div>
+  <section class="sheet-sp" role="dialog" aria-modal="true" aria-labelledby="spTitle1" data-node-id="18:5775">
+    <span class="handle"></span>
+    <form id="spForm" novalidate>
+      <div class="intro">
+        <div class="lime-tile">
+          <span class="swoosh"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.53" height="102.649"></span>
+          <span class="disc"><img alt="" src="../assets/figma/092537aff14f9e66b104ce64fa74ef746d54ee13.svg" width="24" height="24"></span>
+        </div>
+        <div class="copy">
+          <h2 class="trim" id="spTitle1">Venco Support</h2>
+          <p class="trim">Kindly describe your issue and our representative will respond to you as early as possible</p>
+        </div>
+      </div>
+      <textarea id="spIssue" placeholder="Describe your issue" aria-label="Describe your issue"></textarea>
+      <p class="sent" role="status">Thanks, your message was received. We’ll reply within 24 hours.</p>
+      <button class="send" type="submit"><span class="trim">Send to support</span></button>
+    </form>
+    <div class="home-indicator"></div>
+  </section>
+  </div>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/support.js"></script>
+<script>
+  document.querySelector("[data-back]").addEventListener("click", function (e) {
+    if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+  });
+  // FAQ cards collapse / expand their answer.
+  document.querySelectorAll(".faq").forEach(function (f) {
+    f.addEventListener("click", function () {
+      var closed = f.classList.toggle("closed");
+      f.setAttribute("aria-expanded", String(!closed));
+    });
+  });
+</script>
+</body>
+</html>

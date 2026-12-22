@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — My Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/orders.css">
+<style>
+  /* Figma: "My Cart - Full view" (3:8247) */
+  .o-body { margin-top: 10px; }
+  .items { display: flex; flex-direction: column; gap: 20px; }
+  .item { display: flex; align-items: center; gap: 12px; }
+  .item .o-thumb { width: 56px; height: 56px; border: 1px solid #e5e8ef; border-radius: 12px; }
+  .item .info { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+  .item .name { width: 181px; max-width: 100%; font: 500 14px/18px var(--font-inter); color: var(--ink); }
+  .qty { display: flex; align-items: center; gap: 6px; color: #757575; white-space: nowrap; font: 500 13px/18px var(--font-inter); }
+  .qty .x { font-size: 8px; font-weight: 400; }
+  .step { display: flex; align-items: center; gap: 10.23px; }
+  .step button { display: flex; align-items: center; justify-content: center; padding: 5.115px; border: 1.066px solid #e5e8ef; border-radius: 85.246px; }
+  .step button img { width: 14px; height: 14px; }
+  .step output { font: 500 15px/normal var(--font-inter); letter-spacing: -.3px; color: #010101; text-align: center; }
+  .o-cta { width: 353px; }
+  /* Black Friday savings (5162:8149): struck normal price on deal lines, lime-wash row under Total (same as css/checkout.css) */
+  .qty .was { color: #a6acb7; text-decoration: line-through; }
+  .deal-save { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 8px; background: #f1ffe8; overflow: clip; }
+  .deal-save[hidden] { display: none; }
+  .deal-save-t { font: 500 13px/normal var(--font-inter); color: #063935; white-space: nowrap; }
+  .deal-save-ic { position: relative; flex: none; width: 13.714px; height: 16px; overflow: clip; }
+  .deal-save-ic > span { position: absolute; top: -.549px; right: -.121px; bottom: .203px; left: .152px; display: flex; align-items: center; justify-content: center; }
+  .deal-save-ic img { flex: none; width: 9.48571px; height: 13.9429px; transform: rotate(20deg); }
+</style>
+</head>
+<body>
+<main class="screen orders" data-node-id="3:8247">
+
+  <header class="o-top">
+    <div class="status-bar"></div>
+    <div class="o-top-row" style="justify-content:flex-start">
+      <div class="o-title">
+        <a class="icon-btn" href="saved-cart.html" onclick="if (history.length > 1) { history.back(); return false; }" aria-label="Back">
+          <img class="i24" alt="" src="../assets/figma/dd22e1a3e7917c6b9021972693fa8dad357486c8.svg" width="24" height="24">
+        </a>
+        <h1 class="trim">My Cart (<span id="count">2</span> items)</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="o-body">
+    <div data-bag-alerts></div>
+    <div data-free hidden></div>
+    <div class="items" id="items"></div>
+    <section data-quick hidden aria-label="Quick add"></section>
+
+    <div class="o-sum">
+      <div class="o-zig"><i></i><img alt="" src="../assets/figma/271df8e4ba0a0b4585d237a720ce9132e394e68e.svg" width="403.594" height="11"></div>
+      <div class="o-rows">
+        <div class="o-row"><span class="trim">Item Subtotal</span><b class="trim" id="sub">₦3,535</b></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <div class="o-row"><span class="trim">Delivery fee</span><b class="trim" data-sum="delivery">₦1,800</b></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <div class="o-row"><span class="trim">Service fee</span><b class="trim" data-sum="service">₦800</b></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+        <div class="o-row total"><span class="trim">Total</span><b class="trim" id="total">₦6,135</b></div>
+        <div class="deal-save" id="dealSave" hidden role="status"><span class="deal-save-ic" aria-hidden="true"><span><img alt="" src="../assets/figma/3b776a6c93edecdd6ad3b47507a75ee7729adeee.svg" width="9.48571" height="13.9429"></span></span><span class="deal-save-t"></span></div>
+        <img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">
+      </div>
+    </div>
+  </div>
+
+  <footer class="o-cta-bar">
+    <a class="o-cta" href="checkout-2.html"><span class="trim">Proceed to Checkout</span></a>
+    <div class="home-indicator"></div>
+  </footer>
+</main>
+<script src="../js/bag.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  // Lines come from the shared cart (js/store.js). + adds one, − removes one, the bin (at qty 1) removes the line.
+  (function () {
+    var S = VencoStore, box = document.getElementById("items");
+    var RULE = '<img class="o-rule" alt="" src="../assets/figma/59ba75949a10e5a3f1332f80ce424d9879264ae6.svg" width="353" height="1">';
+    function render() {
+      var t = S.totals();
+      if (!t.count) { location.replace("orders-empty.html"); return; }
+      box.innerHTML = S.lines().map(function (l) {
+        var r = l.item.box ? l.item.box[0] / l.item.box[1] : 1;
+        var th = S.thumb(l.id, r >= 1 ? 42 : 50).replace('style="', 'style="position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% - .5px));');
+        var many = l.qty > 1;
+        return '<div class="item" data-id="' + l.id + '"><span class="o-thumb">' + th + '</span>' +
+          '<div class="info"><p class="name ell">' + l.item.name + '</p>' +
+          '<div class="qty"><span class="trim">' + S.naira(l.item.price) + '</span>' + (l.item.dealWas > l.item.price ? '<s class="was trim">' + S.naira(l.item.dealWas) + '</s>' : '') + '<span class="x trim">X</span><span class="trim n">' + l.qty + '</span></div></div>' +
+          '<div class="step"><button type="button" class="dec" aria-label="' + (many ? "Remove one" : "Remove item") + '"><img alt="" src="' +
+          (many ? "../assets/new/stepper-minus.svg" : "../assets/figma/303bdc993fd2892fe0322bb623088bc22c8c7fa1.svg") + '" width="14" height="14"></button>' +
+          '<output class="trim">' + l.qty + '</output>' +
+          '<button type="button" class="inc" aria-label="Add one"><img alt="" src="../assets/figma/d6d547973b60851624a2732083932715658e6755.svg" width="14" height="14"></button></div></div>';
+      }).join(RULE);
+      document.getElementById("sub").textContent = S.naira(t.subtotal);
+      document.getElementById("total").textContent = S.naira(t.totalNoDiscount);
+      document.getElementById("count").textContent = t.count;
+      // what live Flash Deals / item sales take off: (normal price − charged price) × qty
+      var save = Math.round(S.lines().reduce(function (n, l) { return n + (l.item.dealWas > l.item.price ? (l.item.dealWas - l.item.price) * l.qty : 0); }, 0)), ds = document.getElementById("dealSave");
+      ds.hidden = !(save > 0); ds.querySelector(".deal-save-t").textContent = "You save " + S.naira(save) + (window.VENCO_BF ? " with Black Friday deals" : " on deals");
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var id = b.closest(".item").dataset.id;
+      S.set(id, S.get(id) + (b.classList.contains("inc") ? 1 : -1));
+    });
+    render(); document.addEventListener("cart:change", render);
+  })();
+</script>
+</body>
+</html>

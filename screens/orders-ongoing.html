@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Orders · Ongoing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/services.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/orders.css">
+<style>
+  /* Figma: "Ongoing Orders" (3:8091) */
+  .list { display: flex; flex-direction: column; gap: 16px; }
+  .og-top { background: #fff; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px; }
+  .og-row { display: flex; align-items: center; justify-content: space-between; }
+  .og-store { display: flex; align-items: center; gap: 12px; }
+  .og-store > div { width: 144px; display: flex; flex-direction: column; gap: 12px; font-weight: 500; white-space: nowrap; }
+  .og-store small { display: block; font-size: 12px; color: #757575; }
+  .og-store b { font: 500 14px/18px var(--font-inter); color: var(--ink); }
+  .eta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font: 400 12px/16px var(--font-inter); letter-spacing: -.12px; color: var(--ink); white-space: nowrap; }
+  .eta span { display: flex; align-items: center; gap: 5px; padding: 5px 6px; border-radius: 10px; background: #edf9d9; font-weight: 600; }
+  .eta img { width: 10px; height: 10px; }
+  .bars { display: flex; gap: 12px; }
+  .bars i { flex: 1 0 0; min-width: 1px; height: 3px; border-radius: 2px; background: var(--chip-bg); }
+  .bars i.done { background: var(--green-500); }
+  .bars i.now { background: #9fdb36; }
+  .og-note { display: flex; align-items: center; gap: 12px; font: 400 12px/15px var(--font-inter); letter-spacing: -.24px; color: var(--ink); white-space: nowrap; }
+  .og-note img { width: 20px; height: 20px; }
+  .og-note .who { display: flex; align-items: center; gap: 6px; }
+  .og-note .who i { width: 3px; height: 3px; border-radius: 100px; background: #757575; }
+  .og-actions { display: flex; align-items: center; gap: 8px; }
+  .call { position: relative; width: 32px; height: 32px; border-radius: 80px; background: #fff; border: .667px solid #dedfe2; overflow: clip; }
+  .call img { position: absolute; left: calc(50% + .57px); top: calc(50% + .29px); width: 16px; height: 16px; transform: translate(-50%, -50%); }
+  .o-pill-btn.tall { padding: 12px 10px; }
+  a.call { display: block; }
+  /* empty state — Orders - empty carts (9:9229) */
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 67.54px; }
+  .empty .art { position: relative; width: 70px; height: 70px; border-radius: 21px; background: var(--lime); overflow: clip; }
+  .empty .art .wave { position: absolute; left: calc(50% - .86px); top: calc(50% + 25.51px); width: 132.162px; height: 126.262px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; }
+  .empty .art .wave img { width: 86.53px; height: 102.649px; transform: rotate(60deg); flex: none; }
+  .empty .art .disc { position: absolute; left: calc(50% - .5px); top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 98.214px; background: #fff; overflow: clip; }
+  .empty .art .disc img { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; }
+  .empty .copy { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .empty h2 { font: 600 18px/32px var(--font-sora); letter-spacing: -.36px; color: var(--ink); }
+  .empty p { width: 299px; font: 400 14px/22px var(--font-inter); color: #757575; }
+  .start { margin-top: 8px; width: 227px; display: flex; align-items: center; justify-content: center; padding: 18px 20px; border: 1px solid #dadede; border-radius: 8px; font: 600 16px/normal var(--font-sora); color: var(--green-500); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="screen orders" data-node-id="3:8091">
+
+  <header class="o-top">
+    <div class="status-bar"></div>
+    <div class="o-top-row">
+      <div class="o-title">
+        <a class="icon-btn" href="home.html" onclick="if (history.length > 1) { history.back(); return false; }" aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Orders</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="o-body">
+    <nav class="o-tabs" aria-label="Orders">
+      <a href="saved-cart.html"><span class="trim">My Cart</span></a>
+      <a href="orders-ongoing.html" aria-current="page"><span class="trim">Ongoing</span></a>
+      <a href="orders-completed.html"><span class="trim">Completed</span></a>
+    </nav>
+
+    <!-- RES-014: the resident's orders in progress (js/orders-hub.js renders them from venco:orders) -->
+    <!-- Service bookings (js/services.js) -->
+    <div class="list bk-group" data-bookings hidden></div>
+    <div class="list" data-ongoing hidden></div>
+
+    <div class="empty" data-ongoing-empty hidden>
+      <div class="art">
+        <span class="wave"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.5304" height="102.649"></span>
+        <span class="disc"><img alt="" src="../assets/figma/876a1dead08ea6eb224796ac287939e5a8fdcd04.svg" width="24" height="24"></span>
+      </div>
+      <div class="copy">
+        <h2 class="trim">No ongoing orders</h2>
+        <p class="trim">When you place an order, you can follow every step here.</p>
+      </div>
+      <a class="start" href="home.html"><span class="trim">Start Shopping</span></a>
+    </div>
+  </div>
+
+  <div class="o-home"><div class="home-indicator"></div></div>
+</main>
+<script src="../js/resident-sync.js"></script>
+<script src="../js/orders-hub.js"></script>
+<script src="../js/services.js"></script>
+<script src="../js/common.js"></script>
+</body>
+</html>

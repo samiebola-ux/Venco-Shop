@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Figma: "Category view" (3752:5497) and "Category- no store match" (3752:4790), ?c=<category key>&speed=any|quick|scheduled.
+     Every store that sells the category and delivers to the resident's estate: its row (store, SLA, rating), a rail of
+     its products in that category, a sponsored banner after the third store. Built by js/search.js (browse view). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Category — Venco Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/browse.js"></script>
+<link rel="stylesheet" href="../css/lists.css">
+<link rel="stylesheet" href="../css/search.css">
+<style>
+  /* Header: lists.css .lhead (1:2331) with the speed chips (117:18873) under the title row */
+  /* 3752:5497 puts every store's rail on the page; the ad sits after the third store */
+  .catv .rbody { margin-top: 32px; gap: 40px; padding-bottom: 40px; }
+  .catv .rbody .rgroup + .rgroup { margin-top: 0; }
+  .catv > .home-indicator { margin-top: auto; }
+</style>
+</head>
+<body>
+<main class="screen list srch catv" data-node-id="3752:5497" data-cat-view data-cat="groceries" data-speed="any">
+  <header class="lhead">
+    <div class="status-bar"></div>
+    <div class="lhead-in">
+      <div class="lbar">
+        <div class="lbar-l">
+          <a class="icon-btn" href="home.html" data-back aria-label="Back"><img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20"></a>
+          <h1 class="trim" data-title>Groceries</h1>
+        </div>
+        <div class="lbar-r">
+          <a class="icon-btn" href="search-empty.html" aria-label="Search"><img alt="" src="../assets/figma/106029755b698d143e5ebd07d883d485d4139aaf.svg" width="20" height="20"></a>
+          <a class="icon-btn" href="cart.html" aria-label="Cart"><img alt="" src="../assets/figma/d85d59256fb496b3b7ab23bf3cd117fb7e53a23e.svg" width="20" height="20"><span class="badge">20</span></a>
+        </div>
+      </div>
+      <div class="chips" role="radiogroup" aria-label="Delivery speed">
+        <button class="chip any is-on" type="button" data-speed-chip="any" role="radio" aria-checked="true"><span class="trim">Any Speed</span></button>
+        <button class="chip" type="button" data-speed-chip="quick" role="radio" aria-checked="false"><img class="ic-on" alt="" src="../assets/figma/f16e6b98a0338518272856d6cf24e63b682e9624.svg" width="14" height="14"><img class="ic-off" alt="" src="../assets/figma/0366b1e38de02a4ed5d991bc528646f7b66ae7c8.svg" width="14" height="14"><span class="trim">Swift</span></button>
+        <button class="chip" type="button" data-speed-chip="scheduled" role="radio" aria-checked="false"><img class="ic-on" alt="" src="../assets/figma/b6e4eba7bf22d4a8d0a5dff70abb2468781f50dd.svg" width="14" height="14"><img class="ic-off" alt="" src="../assets/figma/8da443776c0700b9da6cc7153b83fbf374bd94ef.svg" width="14" height="14"><span class="trim">Scheduled</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="rbody">
+      <div class="rail promo-rail">
+        <a class="sad sad--fashion" href="stores-near-you.html">
+          <div class="sad-copy">
+            <h3 class="trim">Shop your clothes at<br><b>50% Discount</b></h3>
+            <span class="sad-cta trim">Shop Now!</span>
+          </div>
+          <img class="e3" alt="" src="../assets/figma/3ed5051bc469c61bdbd1b09e19163a2dd8edc6e8.svg" width="261.26" height="262.66">
+          <img class="model" alt="" src="../assets/figma/8fdb3015de51adf105bf4ba046a31c4cf4598aad.png">
+          <span class="sad-tag"><span class="trim">Ad</span></span>
+        </a>
+        <a class="sad sad--doorstep shift" href="stores-near-you.html">
+          <div class="pattern"><div class="tiles"><span><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"></span><span><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"></span><span><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"></span><span><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"></span><span><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"><img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969"></span></div></div>
+          <img class="e1" alt="" src="../assets/figma/2e051c158a51996a94e1db1bace3022bdf838edb.svg" width="156" height="157">
+          <img class="e2" alt="" src="../assets/figma/0f7b74a12c36b488071f36bb0ee46d8085b69d36.svg" width="172" height="172">
+          <div class="sad-copy">
+            <h3 class="trim">Essential items delivered to <em>your Doorstep</em></h3>
+            <span class="sad-cta trim">Shop Now!</span>
+          </div>
+          <img class="courier" alt="" src="../assets/figma/adbc86041a0b029ab284a908450251a73b8d8c21.png">
+          <span class="sad-tag"><span class="trim">Ad</span></span>
+        </a>
+      </div>
+  </div>
+  <div class="home-indicator"></div>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/cat-art.js"></script>
+<script src="../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Venco Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/account.css">
+<style>
+  /* Figma: "Venco Support" (24:5908) — dark hero 24:5991 (393 × 275 at y −5), FAQ 24:5926 at y 222, CTA 24:5940 at y 743 */
+</style>
+</head>
+<body>
+<main class="screen acc sp2" data-node-id="24:5908">
+
+  <section class="sp2-hero">
+    <div class="pattern-rows" aria-hidden="true">
+      <img alt="" src="../assets/figma/29bace1b2d233b31d46affe881ed61fc98511ff8.svg" width="458.749" height="101.284">
+      <img alt="" src="../assets/figma/3c1730853b45b6018038bda4b095a11beae5f972.svg" width="458.749" height="101.284">
+      <img alt="" src="../assets/figma/8f9ff1af619caabe6cbdff7b0d8863bc0a66b40c.svg" width="458.749" height="101.284">
+      <img alt="" src="../assets/figma/334dbe8f0461edf630e857dd060860760ad40c91.svg" width="458.749" height="101.284">
+      <img alt="" src="../assets/figma/dd62bc5d325430e90f457f5315901e7cedf82f36.svg" width="458.749" height="101.284">
+      <img alt="" src="../assets/figma/e5b8a484da7684040adb62b5c535be292dbd670a.svg" width="458.749" height="101.284">
+    </div>
+    <!-- Light status bar (24:6074) — filled here, so common.js leaves it alone -->
+    <div class="status-bar sb-40" aria-hidden="true">
+      <div class="sb-time"><img alt="9:41" src="../assets/figma/8aa28d19a02b950da5021d6d3feaf8b7dd1bbbad.svg" width="34.584" height="15.72"></div>
+      <div class="sb-icons">
+        <img alt="" src="../assets/figma/b02b5f508b666dd1f7a3eaf5aa97cb1469254f53.svg" width="20.96" height="14.672">
+        <img alt="" src="../assets/figma/0f1f69562fde702806c824e59b2ad0d4adf0f557.svg" width="16.768" height="14.672">
+        <img alt="" src="../assets/figma/38903c596559679a210cc676a7e8ee2b27f1504d.svg" width="26.2" height="12.576">
+      </div>
+      <img class="sb-indicator" alt="" src="../assets/figma/98116a9e50f567ed6cf60b6eeeec15738e86388c.svg" width="6.288" height="6.288">
+    </div>
+    <a class="sp2-close" href="home.html" data-back aria-label="Close">
+      <img alt="" src="../assets/figma/d88dd5a1e4951ba9d4db4b43120062131c9d9719.svg" width="20" height="20">
+    </a>
+    <h1 class="trim">Hello Samuel<br>How can we help?</h1>
+  </section>
+
+  <div class="faqs">
+    <div class="faq" role="button" tabindex="0" aria-expanded="true">
+      <h3 class="trim">Where is my order</h3>
+      <p class="trim">Check live status, timestamps, and your delivery code under the Orders tab.</p>
+    </div>
+    <div class="faq h95" role="button" tabindex="0" aria-expanded="true">
+      <h3 class="trim">How do refunds work?</h3>
+      <p class="trim">If a merchant can't fulfil your order, a refund starts automatically, no charge is ever taken twice.</p>
+    </div>
+    <div class="faq h95" role="button" tabindex="0" aria-expanded="true">
+      <h3 class="trim">My payment failed, was I charged?</h3>
+      <p class="trim">No. A declined payment never touches your balance; your cart stays exactly as it was.</p>
+    </div>
+  </div>
+
+  <footer class="sp2-foot">
+    <a class="cta" href="support-3.html"><span class="trim">Chat with Venco Support</span></a>
+    <div class="acc-foot"><div class="home-indicator"></div></div>
+  </footer>
+</main>
+<script src="../js/common.js"></script>
+<script>
+  document.querySelector("[data-back]").addEventListener("click", function (e) {
+    if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+  });
+  document.querySelectorAll(".faq").forEach(function (f) {
+    f.addEventListener("click", function () {
+      var closed = f.classList.toggle("closed");
+      f.setAttribute("aria-expanded", String(!closed));
+    });
+  });
+</script>
+</body>
+</html>

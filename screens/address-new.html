@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- New screen (not in Figma): "Add new address".
+     Modelled on delivery-address.html (1:1732 — dimmed home backdrop + bottom sheet, lists.css),
+     the checkout sheet header (title + 32px X, 1:3797 / 1:4163), checkout "Delivery Instructions"
+     field and labels (1:3474), the speed chips (1:2398) and the dark CTA (1:4163 "Fund Wallet"). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Add New Address</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/lists.css">
+<style>
+  /* Figma: "Venco Marketplace - Delivery Address" (4098:6193) — "Add New Address Dialog" 4098:6450, 393 × 623, over the 4098:3550 homepage */
+  .an { --sheet-h: 623px; }
+  .an .sheet { align-items: stretch; }
+  .an form { width: 353px; max-width: calc(100% - 40px); margin: 0 auto; padding-top: 32px; display: flex; flex-direction: column; gap: 28px; }
+
+  /* Sheet header — checkout sheets (1:3797): 20/32 Sora title + 32px grey X */
+  .an-head { display: flex; align-items: center; justify-content: space-between; }
+  .an-head h2 { font: 600 20px/32px var(--font-sora); letter-spacing: -.4px; color: var(--ink); white-space: nowrap; }
+  .x-btn { width: 32px; height: 32px; border-radius: 16px; background: #f2f4f5; display: grid; place-items: center; flex-shrink: 0; }
+  .x-btn > img { width: 14.118px; height: 14.118px; }
+
+  .an-fields { display: flex; flex-direction: column; gap: 28px; }
+  .fld { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .fld-row { display: flex; gap: 12px; }
+  .fld-row > .fld { flex: 1 0 0; }
+  /* label — checkout "Delivery Instructions" (500 14/24 #3C3C3C) */
+  .lbl { font: 500 14px/24px var(--font-inter); color: #3c3c3c; white-space: nowrap; }
+  .lbl small { font: inherit; font-weight: 400; color: #757575; }
+
+  /* inputs — the checkout note field (white, #E1E1E1, 12 radius, 14/18 −.28) */
+  .inp {
+    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 15px;
+    background: #fff; border: 1px solid #e1e1e1; border-radius: 12px;
+  }
+  .inp:focus-within { border-color: var(--green-500); }
+  .inp > img { width: 20px; height: 20px; flex-shrink: 0; }
+  .inp input {
+    flex: 1; min-width: 0; height: 24px; margin: 0; padding: 0; border: 0; outline: 0; background: transparent;
+    font: 400 14px/18px var(--font-inter); letter-spacing: -.28px; color: var(--ink); caret-color: var(--ink);
+  }
+  .inp input::placeholder, .note::placeholder { color: #757575; opacity: 1; }
+  .note {
+    display: block; width: 100%; height: 67px; resize: none; margin: 0;
+    background: #fff; border: 1px solid #e1e1e1; border-radius: 12px; padding: 12.09px 15px 0;
+    font: 400 14px/18px var(--font-inter); letter-spacing: -.28px; color: var(--ink); outline: none;
+  }
+  .note:focus { border-color: var(--green-500); }
+  /* RES-017: gate codes are automatic, the resident never types one */
+  .gate-note { margin-top: -4px; padding: 12px 14px; border-radius: 12px; background: #edf9d9; font: 400 13px/18px var(--font-inter); color: #3c3c3c; }
+  .gate-note b { font-weight: 600; color: var(--ink); }
+  .inp.err { border-color: #e42a2a; }
+  /* Estate is a dropdown (4098:6461): pin, the estate, a chevron */
+  .inp.sel { position: relative; }
+  .inp.sel select { flex: 1; min-width: 0; height: 24px; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; appearance: none; -webkit-appearance: none;
+    font: 400 14px/18px var(--font-inter); letter-spacing: -.28px; color: var(--ink); cursor: pointer; }
+  .inp.sel .dchev { flex: none; width: 12px; height: 6px; display: grid; place-items: center; pointer-events: none; }
+  .inp.sel .dchev span { position: relative; width: 6px; height: 12px; transform: rotate(90deg); flex: none; }
+  .inp.sel .dchev img { position: absolute; inset: -6.25% -12.5%; width: 125%; height: 112.5%; }
+
+  /* label chips — speed chips 1:2398 (selected = deep teal + lime) */
+  .an .chips { gap: 8px; }
+  .an .chip { padding: 10px 16px; cursor: pointer; }
+
+  /* Set-as-default row: title + helper (txt2 type) with a switch in the palette */
+  .dflt { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; text-align: left; }
+  .dflt .txt { display: flex; flex-direction: column; gap: 8px; }
+  .dflt .txt .trim { text-box: none; }
+  .dflt b { font: 600 14px/24px var(--font-inter); color: var(--ink); }
+  .dflt small { font: 400 13px/18px var(--font-inter); color: #757575; }
+  .switch { position: relative; flex-shrink: 0; width: 44px; height: 26px; border-radius: 100px; background: var(--dot-off); border: .8px solid transparent; transition: background-color .15s; }
+  .switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 100px; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .15); transition: transform .15s, background-color .15s; }
+  /* 4098:6489: on = lime track, #9DDC30 edge, olive knob */
+  .dflt[aria-checked="true"] .switch { background: var(--lime); border-color: #9ddc30; }
+  .dflt[aria-checked="true"] .switch::after { left: 2.2px; top: 2.2px; transform: translateX(18px); background: #4c720a; }
+
+  /* CTA — the dark 56px button (checkout .btn--dark), 46 above the frame bottom like 1:4163 */
+  .save {
+    position: absolute; left: 50%; top: 517px; transform: translateX(-50%);
+    width: 353px; max-width: calc(100% - 40px); height: 52px; padding: 0 20px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--lime); color: var(--deep-teal); font: 600 16px/normal var(--font-sora); white-space: nowrap;
+  }
+  .bd-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<main class="screen sheet-screen an" data-node-id="4098:6193">
+
+  <!-- Backdrop: the live homepage (4098:3550) drawn under the scrim, inert -->
+  <iframe class="bd-frame" src="home.html%3Fbg=1.html" tabindex="-1" aria-hidden="true" title=""></iframe>
+
+  <a class="scrim" href="delivery-address.html" data-close aria-label="Close"></a>
+
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="anTitle">
+    <span class="handle"></span>
+    <form id="anForm" novalidate>
+      <div class="an-head">
+        <h2 class="trim" id="anTitle">Add new address</h2>
+        <a class="x-btn" href="delivery-address.html" data-close aria-label="Close"><img alt="" src="../assets/figma/315bae7493199141c38f635f41d563abb96924b2.svg" width="14.118" height="14.118"></a>
+      </div>
+
+      <div class="an-fields">
+        <div class="fld">
+          <label class="lbl trim" for="estate">Estate</label>
+          <div class="inp sel"><img alt="" src="../assets/figma/e355d5ee13b21bdf4e857332386d2a95761c7956.svg" width="20" height="20"><select id="estate"><option>Parkview Estate</option></select><span class="dchev"><span><img alt="" src="../assets/figma/9692d68a4682feb381e8e095fb466aafadd7e519.svg"></span></span></div>
+        </div>
+
+        <div class="fld-row">
+          <div class="fld">
+            <label class="lbl trim" for="block">Block / Street</label>
+            <div class="inp"><input id="block" placeholder="e.g. Block A" autocomplete="off"></div>
+          </div>
+          <div class="fld">
+            <label class="lbl trim" for="unit">Flat / House no.</label>
+            <div class="inp"><input id="unit" placeholder="e.g. Flat 2" autocomplete="off"></div>
+          </div>
+        </div>
+
+        <div class="fld">
+          <label class="lbl trim" for="landmark">Landmark or notes <small>(optional)</small></label>
+          <textarea class="note" id="landmark" placeholder="Nearest landmark, gate or access code"></textarea>
+        </div>
+
+        <button type="button" class="dflt" role="switch" aria-checked="true" id="dflt">
+          <span class="txt"><b class="trim">Set as default address</b><small class="trim">We’ll deliver here unless you change it</small></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <button type="submit" class="save"><span class="trim">Save address</span></button>
+    </form>
+    <div class="home-indicator"></div>
+  </section>
+</main>
+<script src="../js/common.js"></script>
+<script>
+  (function () {
+    // Ad backdrop pattern: 5 columns × 4 tiles of the Figma "Vector" (1:1494).
+    document.querySelectorAll(".pattern > div").forEach(function (el) {
+      var col = '<div>' + Array(5).join('<img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969">') + '</div>';
+      el.innerHTML = Array(6).join(col);
+    });
+    var fromList = document.referrer.indexOf(location.origin) === 0 && /delivery-address\.html/.test(document.referrer);
+    function back() { if (fromList && history.length > 1) history.back(); else location.href = "delivery-address.html"; }
+    document.querySelectorAll("[data-close]").forEach(function (el) {
+      el.addEventListener("click", function (e) { e.preventDefault(); back(); });
+    });
+
+    // Estate dropdown: every estate on the network, the current one selected (RES-001).
+    var est = document.getElementById("estate"), S = window.VencoStore;
+    if (S && S.estates) {
+      var cur = S.currentEstate ? S.currentEstate() : "Parkview Estate";
+      est.innerHTML = S.estates().map(function (e) { return "<option" + (e.name === cur ? " selected" : "") + ">" + String(e.name).replace(/</g, "&lt;") + "</option>"; }).join("");
+    }
+    // Default switch.
+    var dflt = document.getElementById("dflt");
+    dflt.addEventListener("click", function () { dflt.setAttribute("aria-checked", dflt.getAttribute("aria-checked") !== "true"); });
+
+    // Save: keep the address in this tab only, then return to the list with it selected.
+    var form = document.getElementById("anForm");
+    form.addEventListener("input", function (e) { var box = e.target.closest(".inp"); if (box) box.classList.remove("err"); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var missing = ["estate", "block", "unit"].filter(function (id) { return !v(id); });
+      missing.forEach(function (id) { document.getElementById(id).closest(".inp").classList.add("err"); });
+      if (missing.length) { document.getElementById(missing[0]).focus(); return; }
+      var addr = {
+        title: v("block") + ", " + v("unit"),
+        sub: v("estate") + ", Lagos",
+        label: "Home",
+        note: v("landmark"),
+        isDefault: dflt.getAttribute("aria-checked") === "true"
+      };
+      try { sessionStorage.setItem("venco-new-address", JSON.stringify(addr)); } catch (err) {}
+      back();
+    });
+  })();
+</script>
+</body>
+</html>

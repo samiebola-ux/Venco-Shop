@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- New screen (not in Figma): "Profile/IDs" bottom-tab destination.
+     Modelled on: home header + bottom tab bar (home), rider avatar (tracking), dark-green hero with
+     V pattern rows (support-2), Quick Access option rows (menu, css/lists.css .opt).
+     The tab bar is rebuilt as HTML from the flattened Figma image f255d986…png (sizes/colours sampled
+     from it) with Profile/IDs active; icons are assets/new/nav-*.svg. -->
+<html lang="en">
+<head>
+<script>
+  // Public Vercel link: only Venco Shop is open, so Profile goes back to the Shop home
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace("home.html");
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Profile &amp; IDs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/lists.css">
+<link rel="stylesheet" href="../css/tabbar.css">
+<style>
+  .profile { display: flex; flex-direction: column; }
+
+  /* Header — home.html .top */
+  .top {
+    position: sticky; top: 0; z-index: 5; background: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, .05);
+    display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 16px;
+  }
+  .top-row { width: 353px; max-width: calc(100% - 40px); display: flex; align-items: center; justify-content: space-between; }
+  .top-row h1 { font: 600 18px/32px var(--font-sora); letter-spacing: -.36px; color: var(--ink); }
+  .top-actions { display: flex; gap: 12px; align-items: center; }
+
+  .body { width: 353px; max-width: calc(100% - 40px); margin: 20px auto 0; display: flex; flex-direction: column; gap: 32px; padding-bottom: 32px; }
+
+  /* Who — rider avatar (tracking .avatar) at 48px */
+  .me { display: flex; align-items: center; gap: 14px; }
+  .me .avatar { position: relative; flex-shrink: 0; width: 48px; height: 48px; border-radius: 100px; background: #ece5ff; display: grid; place-items: center;
+    font: 600 14px/normal var(--font-inter); letter-spacing: -.28px; color: #000; }
+  .me .txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 12px; }
+  .me h2 { font: 600 16px/24px var(--font-sora); letter-spacing: -.32px; color: var(--ink); white-space: nowrap; }
+  .me p { font: 400 13px/18px var(--font-inter); color: #757575; white-space: nowrap; }
+
+  /* Venco resident ID — #11302D card with the support-2 pattern rows */
+  .idc { position: relative; overflow: clip; border-radius: 12px; background: var(--green-500); padding: 20px; display: flex; flex-direction: column; gap: 28px; }
+  .idc .pattern-rows {
+    position: absolute; left: calc(50% + .13px); top: 50%; transform: translate(-50%, -50%);
+    width: 458.749px; display: flex; flex-direction: column; gap: 4.634px; pointer-events: none;
+  }
+  .idc .pattern-rows img { width: 458.749px; height: 101.284px; }
+  .idc > :not(.pattern-rows) { position: relative; }
+  .idc-top { display: flex; align-items: center; justify-content: space-between; }
+  .idc-top p { font: 500 12px/18px var(--font-inter); letter-spacing: .24px; color: rgba(255, 255, 255, .7); text-transform: uppercase; white-space: nowrap; }
+  .idc-ok { display: flex; align-items: center; gap: 4px; padding: 5px 10px 5px 6px; border-radius: 100px; background: var(--lime);
+    font: 600 11px/14px var(--font-inter); color: var(--green-500); white-space: nowrap; }
+  .idc-ok img { width: 14px; height: 14px; }
+  .idc-who { display: flex; flex-direction: column; gap: 16px; }
+  .idc-who h3 { font: 600 20px/32px var(--font-sora); letter-spacing: -.4px; color: #fff; white-space: nowrap; }
+  .idc-who p { font: 400 13px/18px var(--font-inter); color: rgba(255, 255, 255, .7); white-space: nowrap; }
+  .idc-foot { display: flex; align-items: flex-end; justify-content: space-between; }
+  .idc-foot > div { display: flex; flex-direction: column; gap: 12px; }
+  .idc-foot > div:last-child { align-items: flex-end; }
+  .idc-foot small { font: 400 12px/18px var(--font-inter); color: rgba(255, 255, 255, .7); white-space: nowrap; }
+  .idc-foot b { font: 600 16px/24px var(--font-sora); letter-spacing: .32px; color: var(--lime); white-space: nowrap; }
+  .idc-foot b.sm { font: 500 13px/18px var(--font-inter); letter-spacing: 0; color: #fff; }
+
+  /* Quick links — menu Quick Access rows */
+  .links { display: flex; flex-direction: column; gap: 20px; }
+  .links h2 { font: 600 16px/32px var(--font-sora); letter-spacing: -.32px; color: var(--ink); }
+  .opt.out { cursor: pointer; }
+  .opt.out .txt b { color: #e43d1c; }
+  .opt.out .ico { background: #fdece8; }
+
+</style>
+</head>
+<body>
+<main class="screen profile" data-new-screen>
+
+  <header class="top">
+    <div class="status-bar"></div>
+    <div class="top-row">
+      <h1 class="trim">Profile</h1>
+      <div class="top-actions">
+        <a class="icon-btn" href="cart.html" aria-label="Cart">
+          <img alt="" src="../assets/figma/d85d59256fb496b3b7ab23bf3cd117fb7e53a23e.svg" width="20" height="20">
+          <span class="badge">2</span>
+        </a>
+        <a class="icon-btn" href="menu.html" aria-label="Menu">
+          <img alt="" src="../assets/figma/7d6a4984e4ed9f79938bab1a4e0929494abab3a1.svg" width="20" height="20">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="me">
+      <span class="avatar" aria-hidden="true">SO</span>
+      <div class="txt">
+        <h2 class="trim">Samuel Okafor</h2>
+        <p class="trim">Block C, Flat 4 · Parkview Estate</p>
+      </div>
+    </section>
+
+    <section class="idc" aria-label="Venco resident ID">
+      <div class="pattern-rows" aria-hidden="true">
+        <img alt="" src="../assets/figma/29bace1b2d233b31d46affe881ed61fc98511ff8.svg" width="458.749" height="101.284">
+        <img alt="" src="../assets/figma/3c1730853b45b6018038bda4b095a11beae5f972.svg" width="458.749" height="101.284">
+      </div>
+      <div class="idc-top">
+        <p class="trim">Venco Resident ID</p>
+        <span class="idc-ok"><img alt="" src="../assets/figma/2b9a0911ab6f17276fab2195221649ea02456f4d.svg" width="14" height="14"><span class="trim">Verified</span></span>
+      </div>
+      <div class="idc-who">
+        <h3 class="trim">Samuel Okafor</h3>
+        <p class="trim">Parkview Estate, Lekki · Block C, Flat 4</p>
+      </div>
+      <div class="idc-foot">
+        <div><small class="trim">ID number</small><b class="trim">VEN-PKV-00482</b></div>
+        <div><small class="trim">Valid till</small><b class="sm trim">Dec 2026</b></div>
+      </div>
+    </section>
+
+    <section class="links">
+      <h2 class="trim">Quick Access</h2>
+      <nav class="opts">
+        <a class="opt" href="orders.html" data-orders-entry>
+          <span class="ico"><img alt="" src="../assets/figma/1fef42f2cfc19c853b149a10cbf05c473e3db170.svg" width="20" height="20"><span class="cnt one"><span class="trim">2</span></span></span>
+          <span class="txt"><b class="trim">Orders</b><small class="trim">2 ongoing orders</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="saved-cart.html">
+          <span class="ico"><img alt="" src="../assets/figma/d85d59256fb496b3b7ab23bf3cd117fb7e53a23e.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Saved carts</b><small class="trim">Carts you saved for later</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="delivery-address.html">
+          <span class="ico" style="overflow:clip"><img alt="" src="../assets/figma/e5992f36a6ff96031bd860445e9f634130135d0d.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Addresses</b><small class="trim">Parkview Estate, Lagos</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="wallet.html">
+          <span class="ico" style="overflow:clip"><img alt="" src="../assets/figma/b55546efe0928280754563c69ab94393b338b4c0.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Venco Wallet</b><small class="trim" data-wallet-balance>Balance: ₦25,000</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="notifications.html">
+          <span class="ico"><img alt="" src="../assets/figma/378df7e7c284535841d0f9d3272c11074faf0cd4.svg" width="20" height="20"><span class="cnt"><span class="trim">20</span></span></span>
+          <span class="txt"><b class="trim">Notifications</b><small class="trim">20 unreads</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <a class="opt" href="support.html">
+          <span class="ico" style="overflow:clip"><img alt="" src="../assets/figma/60650f118b91b39e77008ddc39c26db8e5ad5252.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Help &amp; Support</b><small class="trim">Venco support.</small></span>
+          <span class="chev"><img alt="" src="../assets/figma/f65e9151dbc674b53ce23efc090aa85b22b10334.svg" width="7.5" height="13.5"></span>
+        </a>
+        <button class="opt out" type="button" id="signOut">
+          <span class="ico" style="overflow:clip"><img alt="" src="../assets/new/sign-out.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Sign out</b><small class="trim">samuel.okafor@parkview.ng</small></span>
+        </button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- Tab bar 5168:8720 (shared styles: css/tabbar.css) -->
+  <footer class="tabbar">
+    <div class="tb-row">
+      <nav aria-label="Main">
+        <a class="tb tb--socials" href="profile.html#" data-soon><span class="pill"></span><span class="ico"></span><span class="lbl">Socials</span></a>
+        <a class="tb tb--wallet" href="wallet.html"><span class="pill"></span><span class="ico"></span><span class="lbl">Wallet</span></a>
+        <a class="tb tb--home" href="profile.html#" data-soon><span class="pill"></span><span class="ico"></span><span class="lbl">Home</span></a>
+        <a class="tb tb--shop" href="home.html"><span class="pill"></span><span class="ico"></span><span class="lbl">Shop</span><span class="new">New</span></a>
+        <a class="tb tb--profile" href="profile.html" aria-current="page"><span class="pill"></span><span class="ico"></span><span class="lbl">Profile</span></a>
+      </nav>
+    </div>
+    <div class="home-indicator"></div>
+  </footer>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/orders-hub.js"></script>
+<script src="../js/order-tracker.js"></script>
+<script>
+  (function () {
+    function say(m) { if (window.VencoStore) VencoStore.toast(m); }
+    // Socials / Home tabs have no screens yet (same as home.html).
+    document.querySelectorAll(".tabbar [data-soon]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); say("Coming soon"); });
+    });
+    // Sign out: confirm with a toast, then return to the start screen.
+    document.getElementById("signOut").addEventListener("click", function () { say("Signed out"); setTimeout(function () { location.href = "../index.html"; }, 900); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Storefront extras (store-profile.html, store-category.html) — Figma section 4098:6529, 27 Oct 2026.
+   Compact header on scroll (3417:2713), in-card quantity stepper (3578:6534 / 3578:6563),
+   floating "View Cart (n)" button (3578:6517) and the offer-carousel dots (3470:4487). */
+
+/* Compact header: appears once the store's own header and chips have scrolled away (3417:2364 / 3641:4241) */
+.sf-head {
+  position: fixed; top: 0; left: 50%; z-index: 30; width: var(--screen-w, 393px); max-width: 100%;
+  transform: translate(-50%, -100%); opacity: 0; pointer-events: none;
+  background: #fff; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .05));
+  display: flex; flex-direction: column; gap: 16px; padding-bottom: 20px;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .16s ease;
+}
+.sf-head.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.sf-head .status-bar { position: relative; height: 40px; flex: none; }
+.sf-head-in { padding: 0 20px; display: flex; flex-direction: column; gap: 20px; }
+.sf-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sf-row .l { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+.sf-row .r { display: flex; align-items: center; gap: 13.5px; flex: none; }
+.sf-name { min-width: 0; max-width: 174px; font: 600 16px/normal var(--font-sora); letter-spacing: -.34px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
+.sf-chips::-webkit-scrollbar { display: none; }
+.sf-chips .chip.all { width: auto; align-self: auto; padding: 10px 12px; }
+@media (prefers-reduced-motion: reduce) { .sf-head { transition: none; } }
+
+/* In-card stepper once a product is in the cart: bin at 1, minus above 1 */
+.product .qstep {
+  position: absolute; right: 8px; top: 135px; z-index: 2; width: 119px; height: 32px;
+  display: flex; align-items: center; gap: 20px; border-radius: 100px; background: var(--lime);
+}
+.product .qstep[hidden] { display: none; }
+.product .qstep button { position: relative; width: 32px; height: 32px; flex: none; border-radius: 49.231px; background: var(--lime); }
+.product .qstep button img { position: absolute; left: calc(50% + .5px); top: calc(50% + .5px); transform: translate(-50%, -50%); }
+.product .qstep button:active { transform: scale(.92); }
+.product .qstep button:focus-visible { outline: 2px solid var(--deep-teal); outline-offset: -2px; }
+.product .qstep output { width: 15px; flex: none; text-align: center; font: 500 17px/normal var(--font-inter); letter-spacing: -.34px; color: #010101; }
+.product .add.sf-hide { display: none; }
+
+/* Floating View Cart (3578:6517): 353 × 56, 42px above the frame's bottom edge */
+.sf-cart {
+  position: fixed; left: 50%; bottom: calc(42px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+  width: 353px; max-width: calc(100% - 40px); height: 56px; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 20px;
+  border-radius: 12px; background: var(--lime); color: var(--deep-teal);
+  font: 600 16px/normal var(--font-sora); letter-spacing: -.32px; white-space: nowrap;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .16s ease;
+}
+.sf-cart[hidden] { display: none; }
+.sf-cart:active { transform: translateX(-50%) scale(.98); }
+.sf-cart:focus-visible { outline: 2px solid var(--deep-teal); outline-offset: 2px; }
+main.screen.has-cartbar { padding-bottom: 98px; }
+
+/* Offer carousel dots (3470:4487): 6px, 6px apart, 12px under the ads */
+.sf-dots { display: flex; justify-content: center; gap: 6px; margin-top: -12px; }
+.sf-dots i { width: 6px; height: 6px; border-radius: 20px; background: #e0e2e2; transition: background .2s; }
+.sf-dots i.on { background: var(--deep-teal); }

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Orders · Completed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/services.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/orders.css">
+<style>
+  /* Figma: "Completed Orders" (3283:3315); the empty state (?empty=1, or no history) is 1:1110 */
+  .tools { display: flex; flex-direction: column; gap: 14px; }
+  .search { display: flex; align-items: center; gap: 6px; padding: 13px 11px 13px 15px; background: var(--field-bg); border: 1px solid var(--field-border); border-radius: 12px; }  /* Figma stroke is inside: 46px tall */
+  .search img { width: 18px; height: 18px; }
+  .search input { flex: 1; min-width: 0; height: 18px; border: 0; padding: 0; background: none; outline: none;
+    font: 500 14px/18px var(--font-inter); letter-spacing: -.14px; color: var(--ink); }
+  .search input::placeholder { color: var(--placeholder); opacity: 1; }
+  .chips { display: flex; align-items: flex-start; gap: 8px; }
+  .chips button { display: flex; align-items: center; justify-content: center; padding: 10px 12px; border: 1px solid #e0e1e4; border-radius: 100px;
+    font: 400 13px/normal var(--font-inter); color: var(--ink); white-space: nowrap; }
+  .chips button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); font-weight: 500; color: #010101; }
+  .chips button:first-child { width: 65px; align-self: stretch; padding: 8px; }
+
+  .list { display: flex; flex-direction: column; gap: 16px; }
+  .co-top { background: #fff; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .co-store { display: flex; align-items: center; gap: 12px; }
+  .co-store > div { width: 171px; display: flex; flex-direction: column; gap: 12px; font-weight: 500; white-space: nowrap; }
+  .co-store b { font: 500 14px/18px var(--font-inter); color: var(--ink); }
+  .co-store small { display: block; font-size: 12px; color: #757575; }
+  .co-price { align-self: stretch; width: 55px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 12px; font-weight: 500; white-space: nowrap; }
+  .co-price b { font: 500 14px/18px var(--font-inter); color: var(--ink); }
+  .co-price b s { color: #757575; }
+  .co-price small { font-size: 12px; line-height: 18px; color: #679a0f; }
+  .co-price small.bad { color: #e43d1c; }
+  .rated { display: flex; align-items: center; gap: 6px; font: 500 14px/28px var(--font-inter); color: #757575; white-space: nowrap; }
+  .rated img { width: 82.236px; height: 13px; }
+  .rate { display: flex; align-items: center; gap: 12px; font: 500 14px/15px var(--font-inter); letter-spacing: -.28px; color: var(--green-500); white-space: nowrap; }
+  .rate img { width: 12.439px; height: 12px; }
+  .reason { font: 400 14px/15px var(--font-inter); letter-spacing: -.28px; color: var(--ink); white-space: nowrap; }
+  #list .o-foot { gap: 12px; }
+  #list .o-foot .reason { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 18px; margin-block: -2px; }
+  #list .o-foot .o-pill-btn { flex-shrink: 0; cursor: pointer; }
+  .co-store b.ell { display: block; max-width: 156px; }
+  /* empty state, same art as "Orders - empty carts" (9:9229) */
+  [data-done-empty] .empty p { width: 230px; }   /* 1:1110 wraps after "orders" */
+  [data-done-empty] .empty { margin-top: 59.54px; }
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 67.54px; }
+  .empty .art { position: relative; width: 70px; height: 70px; border-radius: 21px; background: var(--lime); overflow: clip; }
+  .empty .art .wave { position: absolute; left: calc(50% - .86px); top: calc(50% + 25.51px); width: 132.162px; height: 126.262px; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center; }
+  .empty .art .wave img { width: 86.53px; height: 102.649px; transform: rotate(60deg); flex: none; }
+  .empty .art .disc { position: absolute; left: calc(50% - .5px); top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 98.214px; background: #fff; overflow: clip; }
+  .empty .art .disc img { position: absolute; left: 10px; top: 10.69px; width: 24px; height: 24px; }
+  .empty .copy { height: 71px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .empty h2 { font: 600 18px/32px var(--font-sora); letter-spacing: -.36px; color: var(--ink); }
+  .empty p { width: 299px; font: 400 14px/22px var(--font-inter); color: #757575; }
+  .start { margin: 32px auto 0; width: 227px; display: flex; align-items: center; justify-content: center; padding: 18px 20px; border: 1px solid #dadede; border-radius: 8px;
+    font: 600 16px/normal var(--font-sora); color: var(--green-500); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="screen orders" data-node-id="3283:3315">
+
+  <header class="o-top">
+    <div class="status-bar"></div>
+    <div class="o-top-row">
+      <div class="o-title">
+        <a class="icon-btn" href="home.html" onclick="if (history.length > 1) { history.back(); return false; }" aria-label="Back">
+          <img alt="" src="../assets/figma/923d93ff1a9d852e1dda896f345d4581399b6d20.svg" width="20" height="20">
+        </a>
+        <h1 class="trim">Orders</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="o-body">
+    <nav class="o-tabs" aria-label="Orders">
+      <a href="saved-cart.html"><span class="trim">My Cart</span></a>
+      <a href="orders-ongoing.html"><span class="trim">Ongoing</span></a>
+      <a href="orders-completed.html" aria-current="page"><span class="trim">Completed</span></a>
+    </nav>
+
+    <div class="tools">
+      <label class="search">
+        <img alt="" src="../assets/figma/bd42a2ebcdfa6f2be56a84e134b0329cc01a22e2.svg" width="18" height="18">
+        <input type="search" id="q" placeholder="Search groceries, pharmacy, gas..." aria-label="Search orders">
+      </label>
+      <div class="chips" id="chips">
+        <button type="button" data-f="all" aria-pressed="true"><span class="trim">All</span></button>
+        <button type="button" data-f="delivered" aria-pressed="false"><span class="trim">Delivered</span></button>
+        <button type="button" data-f="cancelled" aria-pressed="false"><span class="trim">Cancelled</span></button>
+      </div>
+    </div>
+
+    <div class="list" id="list">
+      <!-- RES-014: the resident's real completed / declined / cancelled orders (js/orders-hub.js); the designed cards below are sample history -->
+      <div data-bookings-done style="display:contents"></div>
+      <div data-completed style="display:contents"></div>
+      <article class="o-card" data-status="delivered">
+        <a class="co-top" href="order-details.html" aria-label="Order details, PricePally, Lekki">
+          <div class="co-store">
+            <span class="o-logo"><img alt="PricePally" src="../assets/stores/pricepally/logo.svg" style="width:62%;height:62%;object-fit:contain;transform:translate(-50%, -50%)"></span>
+            <div style="width:156px"><b class="trim">PricePally, Lekki</b><small class="ell">22 Sept · Order #VE-00981</small></div>
+          </div>
+          <div class="co-price"><b class="trim" data-last-order-total>₦8,900</b><small class="ell">Delivered</small></div>
+        </a>
+        <div class="o-foot">
+          <div class="rated"><span class="trim">Rated</span><img alt="4.5 stars" src="../assets/figma/267756e6e7a3e035d83ada7a700aa5cae73cd4c2.svg" width="82.2362" height="13"></div>
+          <button type="button" class="o-pill-btn outline" data-repeat="sample-0" data-lines='[{"id":"vas","qty":1},{"id":"rexm","qty":1}]'><span class="trim">Repeat Order</span></button>
+        </div>
+      </article>
+
+      <article class="o-card" data-status="delivered">
+        <div class="co-top">
+          <div class="co-store">
+            <span class="o-logo"><img alt="" src="../assets/figma/971a43a758290fbb30b52fc37876582780f4b20a.png" style="width:35px;height:35px;transform:translate(calc(-50% + .5px), -50%)"></span>
+            <div><b class="trim">Medplus Pharmacy, Lekki</b><small class="ell">22 Sept · Order #VE-00981</small></div>
+          </div>
+          <div class="co-price"><b class="trim">₦8,900</b><small class="ell">Delivered</small></div>
+        </div>
+        <div class="o-foot">
+          <button class="rate" type="button" onclick="location.href='track-on-the-way-2.html'"><img alt="" src="../assets/figma/06f65811b7cee6c3d50dc29562659681f4274bf3.svg" width="12.4392" height="12"><span class="trim">Rate your order</span></button>
+          <button type="button" class="o-pill-btn outline" data-repeat="sample-1" data-lines='[{"id":"sili","qty":1},{"id":"tegr","qty":1}]'><span class="trim">Repeat Order</span></button>
+        </div>
+      </article>
+
+      <article class="o-card" data-status="cancelled">
+        <div class="co-top">
+          <div class="co-store">
+            <span class="o-logo"><img alt="" src="../assets/figma/971a43a758290fbb30b52fc37876582780f4b20a.png" style="width:35px;height:35px;transform:translate(calc(-50% + .5px), -50%)"></span>
+            <div><b class="trim">Medplus Pharmacy, Lekki</b><small class="ell">22 Sept · Order #VE-00981</small></div>
+          </div>
+          <div class="co-price"><b class="trim"><s>₦8,900</s></b><small class="ell bad">Refunded</small></div>
+        </div>
+        <div class="o-foot">
+          <p class="reason trim">Item was bad</p>
+          <button type="button" class="o-pill-btn outline" data-repeat="sample-2" data-lines='[{"id":"sili","qty":2}]'><span class="trim">Repeat Order</span></button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="o-body" data-done-empty hidden style="margin-top:0">
+    <div class="empty">
+      <div class="art">
+        <span class="wave"><img alt="" src="../assets/figma/ce1344f7ee2e50147e22cc1a19ac6ccef0c030a2.svg" width="86.5304" height="102.649"></span>
+        <span class="disc"><img alt="" src="../assets/figma/62af0ce37b60e9a95d2b6d150d15bbfb79e47a56.svg" width="24" height="24"></span>
+      </div>
+      <div class="copy">
+        <h2 class="trim">No orders yet</h2>
+        <p class="trim">Delivered and Cancelled orders will show up here</p>
+      </div>
+    </div>
+    <a class="start" href="home.html"><span class="trim">Start Shopping</span></a>
+  </div>
+
+  <div class="o-home"><div class="home-indicator"></div></div>
+</main>
+<script src="../js/common.js"></script>
+<script src="../js/resident-sync.js"></script>
+<script src="../js/orders-hub.js"></script>
+<script src="../js/services.js"></script>
+<script>
+  // Status chips + search filter the order cards (declined orders count as cancelled). Repeat Order is in js/orders-hub.js.
+  (function () {
+    var chips = document.querySelectorAll("#chips button"), q = document.getElementById("q"), f = "all";
+    function apply() {
+      var term = q.value.trim().toLowerCase();
+      document.querySelectorAll("#list .o-card").forEach(function (c) {
+        c.hidden = !((f === "all" || c.dataset.status === f) && (!term || c.textContent.toLowerCase().indexOf(term) > -1));
+      });
+    }
+    chips.forEach(function (b) {
+      b.addEventListener("click", function () {
+        f = b.dataset.f;
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        apply();
+      });
+    });
+    q.addEventListener("input", apply);
+    // Figma 1:1110: with no completed orders (or ?empty=1 to preview it) the search, chips and cards give way to the empty state
+    function emptyState() {
+      var none = new URLSearchParams(location.search).get("empty") === "1" || !document.querySelector("#list .o-card");
+      document.querySelector(".tools").hidden = none; document.getElementById("list").hidden = none;
+      document.querySelector("[data-done-empty]").hidden = !none;
+      document.querySelector("main.screen").setAttribute("data-node-id", none ? "1:1110" : "3283:3315");
+    }
+    emptyState(); document.addEventListener("orders:painted", emptyState);
+    document.addEventListener("orders:painted", apply);
+  })();
+</script>
+</body>
+</html>

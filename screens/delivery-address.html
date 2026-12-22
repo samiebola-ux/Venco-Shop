@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venco Shop — Delivery Address</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/catalog.js"></script>
+<script src="../js/bf-deals-seed.js"></script>
+<script src="../js/store.js"></script>
+<link rel="stylesheet" href="../css/lists.css">
+<style>
+  /* Figma: "Venco Marketplace - Delivery Address" (4098:5466, over the 4098:3550 homepage) — sheet 4098:5723, 393 × 615 */
+  .addr { --sheet-h: 615px; }
+  .addr .sheet-body { position: absolute; left: 20px; top: 49px; gap: 36px; }
+  .addr-head { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+  .pin-tile { position: relative; width: 70px; height: 70px; border-radius: 21px; overflow: clip; background: var(--lime); }
+  .pin-tile .swoosh { position: absolute; left: calc(50% - .86px); top: calc(50% + 25.51px); transform: translate(-50%, -50%); width: 132.162px; height: 126.262px; display: grid; place-items: center; }
+  .pin-tile .swoosh img { width: 86.53px; height: 102.649px; transform: rotate(60deg); flex: none; }
+  .pin-tile .disc { position: absolute; left: calc(50% - .5px); top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 98.214px; background: #fff; overflow: clip; }
+  .pin-tile .disc img { position: absolute; left: calc(28.57% - .943px); top: calc(24.78% - .943px); width: 20.743px; height: 25.457px; }
+  .addr-copy { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .addr-copy h2 { font: 600 18px/32px var(--font-sora); letter-spacing: -.36px; color: var(--ink); }
+  .addr-copy p { width: 305px; font: 400 15px/24px var(--font-inter); color: #757575; }
+  /* 4098:5738: selected row = dark-green hairline + pale-lime 3px ring, green radio; the pin turns green */
+  .addr .opts { gap: 14px; }
+  .addr .opt .ico { background: #f5f6f6; }
+  .addr .opt .ico .pin-on { display: none; }
+  .addr .opt.is-selected .ico .pin-on { display: block; }
+  .addr .opt.is-selected .ico .pin-off { display: none; }
+  .addr .opt.is-selected { border-color: #11302d; outline: 3px solid #e4ffb4; }
+  .addr .radio { border-color: #c9cacd; }
+  .addr .opt.is-selected .radio { border-color: #5fb200; }
+  .addr-list { width: 100%; display: flex; flex-direction: column; gap: 32px; }
+  .addr-group[hidden] { display: none; }
+  /* Every estate on the network (FRD RES-001) under the saved addresses */
+  .addr-group { width: 353px; display: flex; flex-direction: column; gap: 14px; }
+  .addr-group h3 { font: 600 13px/18px var(--font-inter); letter-spacing: .2px; color: #757575; text-transform: uppercase; }
+  .opts.estates { gap: 10px; }
+  .opts.estates .opt { padding: 11px 15px; }
+  .opts.estates .opt .txt { gap: 8px; }
+  .opts.estates .opt .txt b { line-height: 20px; }
+  .emeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .etag { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 100px; background: #f0f0f1; color: #5c6360; font: 600 11px/14px var(--font-inter); white-space: nowrap; }
+  .etag.none { background: #fff3ef; color: #d6331c; }
+  .etag.city { background: #edf9d9; color: #2f5b1f; }
+  .ehome { margin-left: 6px; font: 500 11px/1 var(--font-inter); color: var(--blue-link); }
+  .add-addr { width: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; border-radius: 12px; background: #eff1f6; font: 600 16px/normal var(--font-sora); color: var(--ink); white-space: nowrap; }
+  .bd-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<main class="screen sheet-screen addr" data-node-id="4098:5466">
+
+  <!-- Backdrop: the live homepage (4098:3550) drawn under the scrim, inert -->
+  <iframe class="bd-frame" src="home.html%3Fbg=1.html" tabindex="-1" aria-hidden="true" title=""></iframe>
+
+  <a class="scrim" href="home.html" data-close aria-label="Close"></a>
+
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="addrTitle">
+    <span class="handle"></span>
+    <div class="sheet-body">
+      <div class="addr-head">
+        <div class="pin-tile">
+          <span class="swoosh"><img alt="" src="../assets/figma/d1ed17bb62939482ae3b0e901e258487522d6f25.svg" width="86.5304" height="102.649"></span>
+          <span class="disc"><img alt="" src="../assets/figma/755f5476d320a1036ce4fbf833e275d223431bc1.svg" width="20.7429" height="25.4571"></span>
+        </div>
+        <div class="addr-copy">
+          <h2 class="trim" id="addrTitle">Where should we deliver?</h2>
+          <p class="trim">Merchants and delivery times are matched to your estate</p>
+        </div>
+      </div>
+      <div class="addr-list">
+        <div class="opts" role="radiogroup" aria-label="Saved addresses" id="addrs">
+        <button type="button" class="opt is-selected" role="radio" aria-checked="true">
+          <span class="ico" style="overflow:clip"><img class="pin-off" alt="" src="../assets/figma/188dd77eba8a198d528064cdc4879bfb05c2770d.svg" width="20" height="20"><img class="pin-on" alt="" src="../assets/figma/0f4a43b37d7adda89c45b3e992aed0cd00e4b88a.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Block C, Flat 4</b><small class="trim">Parkview Estate, Lagos</small></span>
+          <span class="radio"><span><img class="on" alt="" src="../assets/figma/2ca9ec3a4a97b1d48d516c8d5e6d966976859d75.svg" width="12" height="12"><img class="off" alt="" src="../assets/figma/b8a5a98729e4e6ed4a3c90ef0718747ca66810d0.svg" width="32" height="32"></span></span>
+        </button>
+        <button type="button" class="opt" role="radio" aria-checked="false">
+          <span class="ico" style="overflow:clip"><img class="pin-off" alt="" src="../assets/figma/188dd77eba8a198d528064cdc4879bfb05c2770d.svg" width="20" height="20"><img class="pin-on" alt="" src="../assets/figma/0f4a43b37d7adda89c45b3e992aed0cd00e4b88a.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">Block D, House 4</b><small class="trim">Lekki Gardens Estate, Lagos</small></span>
+          <span class="radio"><span><img class="on" alt="" src="../assets/figma/2ca9ec3a4a97b1d48d516c8d5e6d966976859d75.svg" width="12" height="12"><img class="off" alt="" src="../assets/figma/b8a5a98729e4e6ed4a3c90ef0718747ca66810d0.svg" width="32" height="32"></span></span>
+        </button>
+        <button type="button" class="opt" role="radio" aria-checked="false">
+          <span class="ico" style="overflow:clip"><img class="pin-off" alt="" src="../assets/figma/188dd77eba8a198d528064cdc4879bfb05c2770d.svg" width="20" height="20"><img class="pin-on" alt="" src="../assets/figma/0f4a43b37d7adda89c45b3e992aed0cd00e4b88a.svg" width="20" height="20"></span>
+          <span class="txt"><b class="trim">No. 4, Arapaja Street</b><small class="trim">Ikoyi Heights, Lagos</small></span>
+          <span class="radio"><span><img class="on" alt="" src="../assets/figma/2ca9ec3a4a97b1d48d516c8d5e6d966976859d75.svg" width="12" height="12"><img class="off" alt="" src="../assets/figma/b8a5a98729e4e6ed4a3c90ef0718747ca66810d0.svg" width="32" height="32"></span></span>
+        </button>
+        </div>
+        <a class="add-addr" href="address-new.html"><span class="trim">Add a new address</span></a>
+        <!-- Every estate on the network (RES-001) is not in the 4098:5466 sheet; the saved addresses still switch estates -->
+        <div class="addr-group" hidden>
+          <h3>All Venco estates</h3>
+          <div class="opts estates" role="radiogroup" aria-label="Estates on Venco" id="estates"></div>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </section>
+</main>
+<script src="../js/common.js"></script>
+<script>
+  // Ad backdrop pattern: 5 columns × 4 tiles of the Figma "Vector" (1:1494).
+  document.querySelectorAll(".pattern > div").forEach(function (el) {
+    var col = '<div>' + Array(5).join('<img alt="" src="../assets/figma/9a44bec13e2178bbad7bd5cb016507c29d17bfdf.svg" width="134.007" height="158.969">') + '</div>';
+    el.innerHTML = Array(6).join(col);
+  });
+  // Tapping the dimmed backdrop closes the sheet (back to where we came from).
+  document.querySelector("[data-close]").addEventListener("click", function (e) {
+    if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+  });
+  // An address saved on address-new.html (this tab only) joins the list, selected.
+  function addSaved() {
+    var a; try { a = JSON.parse(sessionStorage.getItem("venco-new-address")); } catch (e) { a = null; }
+    var list = document.getElementById("addrs");
+    if (!a || list.querySelector("[data-new]")) return;
+    var tpl = list.querySelector(".opt").cloneNode(true);
+    tpl.setAttribute("data-new", "");
+    tpl.querySelector(".txt b").textContent = a.title;
+    tpl.querySelector(".txt small").textContent = a.sub;
+    list.insertBefore(tpl, list.firstChild);
+    list.querySelectorAll(".opt").forEach(function (o) { o.classList.toggle("is-selected", o === tpl); o.setAttribute("aria-checked", o === tpl); });
+    VencoStore.address({ title: a.title, sub: a.sub });
+  }
+  // RES-001: the saved addresses plus every estate on the network. Picking one switches the delivery estate
+  // (VencoStore.setEstate) and every list in the app re-filters to the stores that deliver there.
+  var S = VencoStore, list = document.getElementById("addrs"), estList = document.getElementById("estates");
+  var ICO = list.querySelector(".opt .ico").outerHTML, RADIO = list.querySelector(".opt .radio").outerHTML;
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function estateName(sub) { var e = (S.estateOnly || S.estateOf)(String(sub || "").split(",")[0]); return e ? e.name : null; }
+  function renderEstates() {
+    var home = S.homeEstate();
+    estList.innerHTML = S.estates().map(function (e) {
+      var count = e.stores ? e.stores + (e.stores === 1 ? " store delivers" : " stores deliver") : "";
+      var tag = !e.stores ? '<span class="etag none">No stores deliver here yet</span>'
+        : !e.local ? '<span class="etag' + (e.cityOnly ? " city" : "") + '">' + (e.cityOnly ? "Citywide stores only" : "No local stores yet") + '</span>' : "";
+      tag = '<span class="emeta"><small class="trim">' + esc(e.area) + (count ? " · " + count : "") + '</small>' + tag + '</span>';
+      return '<button type="button" class="opt" role="radio" aria-checked="false" data-estate="' + esc(e.name) + '">' + ICO +
+        '<span class="txt"><b class="trim">' + esc(e.name) + (e.name === home ? '<span class="ehome">Home</span>' : "") + '</b>' + tag + '</span>' + RADIO + '</button>';
+    }).join("");
+  }
+  function paintSelected() {
+    var cur = S.address(), opts = [].slice.call(document.querySelectorAll("#addrs .opt, #estates .opt"));
+    var hit = opts.filter(function (o) { return !o.dataset.estate && o.querySelector(".txt b").textContent === cur.title; })[0] ||
+      opts.filter(function (o) { return o.dataset.estate && o.dataset.estate === estateName(cur.sub); })[0];
+    opts.forEach(function (o) { var on = o === hit; o.classList.toggle("is-selected", on); o.setAttribute("aria-checked", on); });
+    var b = document.querySelector(".bd-deliver b"); if (b) b.textContent = String(cur.sub || "").split(",")[0];
+  }
+  function fitSheet() {
+    var main = document.querySelector(".addr"), body = document.querySelector(".sheet-body");
+    main.style.setProperty("--sheet-h", Math.max(615, body.offsetTop + body.offsetHeight + 44) + "px");
+  }
+  function close() {
+    setTimeout(function () { if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) history.back(); else location.href = "home.html"; }, 260);
+  }
+  renderEstates(); addSaved(); paintSelected(); fitSheet();
+  window.addEventListener("pageshow", function () { addSaved(); paintSelected(); fitSheet(); });
+  document.querySelector(".sheet").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    if (b.dataset.estate) S.setEstate(b.dataset.estate);
+    else {
+      var title = b.querySelector(".txt b").textContent, sub = b.querySelector(".txt small").textContent, est = estateName(sub);
+      if (est) S.setEstate(est, title); else S.address({ title: title, sub: sub });
+    }
+    paintSelected(); close();
+  });
+</script>
+</body>
+</html>

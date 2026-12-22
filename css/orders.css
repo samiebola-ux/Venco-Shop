@@ -1,0 +1,65 @@
+/* Orders group — Saved Cart, My Cart full view, Orders (empty / ongoing / completed), Checkout variant.
+   Values are the Figma file's own (frames 1:921, 3:8247, 9:9229, 3:8091, 1:1110, 3:8682). */
+
+.orders { display: flex; flex-direction: column; }
+
+/* Header — "Frame 1597884182": 40px status bar, 16 gap, 36px row, 16 bottom padding (108 total) */
+.o-top { position: sticky; top: 0; z-index: 5; background: #fff; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 16px; }
+.o-top .status-bar { height: 40px; }
+.o-top-row { width: 353px; max-width: calc(100% - 40px); display: flex; align-items: center; justify-content: space-between; }
+.o-title { display: flex; align-items: center; gap: 12px; }
+.o-title h1 { font: 600 16px/32px var(--font-sora); letter-spacing: -.32px; color: var(--ink); white-space: nowrap; }
+.o-title .icon-btn > img.i24 { width: 24px; height: 24px; }
+
+.o-body { width: 353px; max-width: calc(100% - 40px); margin: 6px auto 0; display: flex; flex-direction: column; gap: 32px; padding-bottom: 40px; }
+
+/* Single-line text with ellipsis: can't use text-box trim (clips descenders) — pull the
+   line box in to the cap height instead. Inter cap height = .727em. */
+.ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: var(--lh, 18px); margin-block: calc((.727em - var(--lh, 18px)) / 2); }
+
+/* Segmented tabs — 4:9001 */
+.o-tabs { display: flex; gap: 6px; align-items: center; padding: 4px; border: 1px solid #e0e2e6; border-radius: 100px; }
+.o-tabs a { flex: 1 0 0; min-width: 1px; display: flex; align-items: center; justify-content: center; padding: 14px; border-radius: 100px;
+  font: 500 13px/normal var(--font-inter); letter-spacing: -.26px; color: var(--ink); text-align: center; white-space: nowrap; }
+.o-tabs a:last-child { color: #2d2d2d; }
+.o-tabs a[aria-current="page"] { background: var(--lime); color: var(--green-500); font-weight: 600; padding: 14px 12px; }   /* Figma 4:9002: lime pill, green text */
+
+/* Card shell with the stroke drawn over the content, as Figma does */
+.o-card { position: relative; border-radius: 12px; overflow: clip; display: flex; flex-direction: column; }
+.o-card::after { content: ""; position: absolute; inset: 0; border: 1px solid #e3e8ec; border-radius: 12px; pointer-events: none; }
+
+/* Round store logo */
+.o-logo { position: relative; flex-shrink: 0; width: 40px; height: 40px; border-radius: 100px; background: #fff; border: .833px solid #e1e3e6; overflow: clip; }
+.o-logo img { position: absolute; left: 50%; top: 50%; object-fit: cover; }
+
+/* Grey card footer strip */
+.o-foot { background: var(--chip-bg); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+.o-pill-btn { display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 100px; background: var(--green-500);
+  font: 600 11px/24px var(--font-inter); color: var(--lime); white-space: nowrap; }
+.o-pill-btn.outline { background: none; border: 1px solid var(--green-500); color: var(--green-500); }
+
+/* Product thumbnail with cropped product shot */
+.o-thumb { position: relative; flex-shrink: 0; overflow: clip; }
+.o-thumb > span { position: absolute; left: 50%; top: 50%; overflow: hidden; }
+.o-thumb > span img { position: absolute; max-width: none; }
+
+.o-rule { display: block; width: 100%; height: 1px; margin-block: -.5px; }
+
+/* Price-breakdown rows (cart-full, checkout-2) */
+.o-sum { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.o-zig { display: flex; flex-direction: column; flex-shrink: 0; }
+.o-zig i { display: block; width: 403px; height: 8px; background: #ebeef1; }
+.o-zig img { width: 403.594px; height: 11px; }
+.o-rows { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+.o-row { display: flex; align-items: center; justify-content: space-between; font: 400 14px/24px var(--font-inter); color: var(--ink); white-space: nowrap; }
+.o-row b { font-weight: 600; }
+.o-row.total { font-weight: 600; }
+.o-row.total b { font: 600 16px/24px var(--font-sora); }
+
+/* Sticky bottom CTA bar */
+.o-cta-bar { position: sticky; bottom: 0; z-index: 5; margin-top: auto; background: #fff; padding: 10px 0 .37px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.o-cta { width: 353px; max-width: calc(100% - 40px); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 22px 20px; border-radius: 12px;
+  background: var(--lime); font: 600 16px/normal var(--font-sora); color: var(--green-500); text-align: center; white-space: nowrap; }   /* lime CTA, green text (Figma 3:8247 / 3:8682) */
+.o-cta i { width: 3px; height: 3px; border-radius: 100px; background: var(--green-500); }
+.o-home { position: sticky; bottom: 0; margin-top: auto; background: #fff; padding: 10px 0 .37px; }
+.orders [hidden] { display: none !important; }
